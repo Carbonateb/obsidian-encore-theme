@@ -43,11 +43,23 @@ body.is-mobile {
 	}
 	
 	.workspace-drawer-inner {
+		// The drawer's contents paint --mobile-sidebar-background too, which would
+		// cover the blur, so only the drawer itself gets a background
+		--mobile-sidebar-background: transparent;
 		background-color: rgba(var(--grey-900-rgb), 0.6);
 		backdrop-filter: var(--sidebar-filter);
+
+		// ...except the fades Obsidian puts under the drawer's buttons, which keep
+		// the file list from showing through them
+		.nav-buttons-container,
+		.workspace-leaf-content {
+			--mobile-sidebar-background: rgba(var(--grey-900-rgb), 0.9);
+		}
 	}
 	
-	.mobile-navbar {
+	// Obsidian 1.15's floating navbar is already translucent, so only restyle the
+	// full-width one you get with the floating navigation option off
+	&:not(.is-floating-nav) .mobile-navbar {
 		border-top: 1px solid var(--color-base-25);
 		background-color: rgba(var(--grey-900-rgb), 0.66);
 		backdrop-filter: var(--en-acrylic);
