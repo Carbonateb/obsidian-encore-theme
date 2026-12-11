@@ -2,42 +2,22 @@ body.is-mobile {
 	// Drawer rework
 	.workspace-drawer {
 		background: none;
-		
-		.nav-header {
-			
-		}
 	}
-	
+
+	// The drawer keeps Obsidian's --mobile-sidebar-background, which its contents
+	// and fades also use, so they all match
 	.workspace-drawer-inner {
-		background-color: var(--background-primary);
 		margin: 8px;
 		border-radius: 8px;
 		border: 1px solid var(--color-base-20);
 		border-top: 1px solid var(--color-base-25);
 	}
-	
+
 	.workspace-drawer-backdrop {
 		backdrop-filter: brightness(0.75);
 		background: none;
 	}
-	
-	// Style header to look like desktop version
-	.workspace-drawer-active-tab-header {
-		background-color: var(--background-secondary-alt);
-		border-radius: 4px;
-		margin: 0 8px;
-		margin-top: 8px;
-		padding: 0.8rem 1rem;
-	}
-	
-	// Style option list like desktop version
-	.workspace-drawer-tab-option-item {
-		background-color: var(--background-secondary-alt);
-		border-radius: 4px;
-		margin: 8px;
-		padding: 0.8rem 1rem;
-	}
-	
+
 	.workspace-drawer-header {
 		padding: 12px 12px 0;
 	}

@@ -117,8 +117,8 @@ body {
 // Theme engine
 
 body {
-  --italic-color: var(--text-color);
-  --bold-color: var(--text-color);
+  --italic-color: inherit;
+  --bold-color: inherit;
   --bold-weight: 800;
   --inline-title-color: var(--color-accent-2);
   --h1-color: rgba(var(--grey-100-rgb), 0.9);
