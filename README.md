@@ -63,6 +63,9 @@ More available in Style Settings.
 ![](<images/Pasted image 20240331003511.png>)
 **_Style Settings_**
 
+![](<images/preview-checklists.png>)
+**_Checklist Icons_**
+
 ## Development
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, releasing, and testing changes in a live Obsidian.
