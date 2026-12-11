@@ -337,6 +337,21 @@ settings:
     type: class-toggle
 */
 
+body {
+  --tab-outline-width: 0px;
+  --tab-background-active: transparent;
+}
+
+body .workspace-tabs.mod-top,
+body .sidebar-toggle-button {
+  --tab-container-background: transparent;
+  --sidebar-tab-container-background: transparent;
+}
+
+body .workspace-ribbon.mod-primary::before {
+  background-color: transparent;
+}
+
 .view-content,
 .view-header,
 .workspace,

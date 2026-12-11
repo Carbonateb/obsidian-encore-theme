@@ -1,5 +1,24 @@
 // Resets Obsidian's default styles to something very basic
 
+// Newer Obsidian versions style tabs through these variables, which beat the
+// selectors below on specificity. Encore draws its own tab backgrounds.
+body {
+  --tab-outline-width: 0px;
+  --tab-background-active: transparent;
+}
+
+// Obsidian paints the top tab bars (incl. the sidebars') with the titlebar colour
+body .workspace-tabs.mod-top,
+body .sidebar-toggle-button {
+  --tab-container-background: transparent;
+  --sidebar-tab-container-background: transparent;
+}
+
+// ...and the spacer above the ribbon, next to the window buttons
+body .workspace-ribbon.mod-primary::before {
+  background-color: transparent;
+}
+
 .view-content,
 .view-header,
 .workspace,
