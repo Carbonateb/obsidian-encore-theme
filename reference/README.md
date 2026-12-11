@@ -13,6 +13,8 @@ Some classes are built in JavaScript by string concatenation (e.g. `mod-left-spl
 
 # Review against Obsidian 1.15.1 (December 2026)
 
+**Status:** all three steps of the plan below are done (commits after 8381d0e). `reset.scss` is gone; its job is now the variable block at the top of `workspace.scss`. Plugin styles are still unchecked.
+
 Method: every class and selector in the compiled theme was checked against `app.css`, `app.js` and the live DOM in these states: a note in live preview and reading view, canvas, image, graph, vertical split, split sidebar, command palette, quick switcher, the Settings window (Appearance, Community plugins, Editor, Hotkeys, Style Settings), a tooltip, and phone mode with the drawer open. Plugin styles (Dataview, Kanban, Excalidraw, Calendar, MAKE.md, Projects) weren't checked because those plugins aren't installed in the dev vault.
 
 Overall the theme holds up well: almost all core selectors still match. The problems are a handful of dead rules, one rule that never matched, and some mobile drift.
