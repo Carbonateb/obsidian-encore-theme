@@ -1,0 +1,72 @@
+# Developing Encore
+
+Notes on working on the theme, including how to test changes in a running Obsidian. Written while preparing 2.11.1 (December 2026, Obsidian 1.15.1, macOS).
+
+## Setup
+
+1. `npm install` (the old instructions say pnpm, but npm works; `package-lock.json` is gitignored).
+2. In Obsidian, use **Open folder as vault** on this repo. The repo *is* the dev vault.
+3. Trust the vault and install the **Style Settings** community plugin. Leave Appearance → Themes on **Default**.
+4. Copy the Style Settings config into a snippet so Encore's options show up in dev:
+   `cp source/style-settings.yaml .obsidian/snippets/encore-dev-settings.css`
+   (repeat after editing `style-settings.yaml`; `npm run dev` doesn't do this).
+5. `npm run dev` watches `source/` and writes `.obsidian/snippets/encore-dev.css`. Obsidian hot-reloads it on every save.
+
+`.obsidian/appearance.json` already enables the `encore-dev` and `encore-dev-settings` snippets. It's tracked in git even though it's listed in `.gitignore`, and Obsidian rewrites it, so don't commit changes to it by accident.
+
+## Releasing
+
+1. `npm run build`, and enter the new version when prompted. This compiles `theme.css`, prepends the Style Settings YAML, copies it to `obsidian.css` (legacy), and bumps `manifest.json`.
+2. Commit and push to `main`. Obsidian's theme store reads `manifest.json` and `theme.css` from `main`, so pushing *is* the release. There are no tags or GitHub releases.
+
+Before releasing, check that `git diff theme.css` only contains the changes you meant to make. Newer Sass versions emit declarations that come after nested rules into a separate block, which reorders the CSS. Keep declarations above nested rules in `.scss` files so the output stays stable. As of 2.11.1, the source compiles to exactly the released CSS with Sass 1.109.
+
+Contributors' PRs often edit `theme.css` directly. Port those changes into `source/` instead of merging, or the next build will overwrite them.
+
+## Inspecting a running Obsidian (DevTools from the terminal)
+
+Obsidian is Electron, so you can expose the Chrome DevTools Protocol. Quit Obsidian fully, then:
+
+```bash
+open -a Obsidian --args --remote-debugging-port=9222
+```
+
+While it runs like this, any local process can control Obsidian, so only use it for dev sessions. `curl -s http://127.0.0.1:9222/json/list` lists the windows.
+
+Helper scripts (Node 22+, no dependencies):
+
+```bash
+node scripts/obsidian/eval.mjs 'app.vault.getName()'          # run JS in Obsidian, print JSON
+node scripts/obsidian/eval.mjs "$(cat my-test.js)"            # run a longer script
+node scripts/obsidian/screenshot.mjs /tmp/obsidian.png        # screenshot the main window
+```
+
+The `app` global (Obsidian's API) is available. Useful calls:
+
+- `app.customCss.setCssEnabledStatus('encore-dev', false)` toggles the theme snippet, for comparing against the default theme.
+- `app.commands.executeCommandById('editor:focus-right')` runs any command (`Object.keys(app.commands.commands)` lists them).
+- `app.workspace.getLeaf('split', 'vertical')` and `app.workspace.createLeafBySplit(leaf, 'horizontal')` build split layouts; `leaf.detach()` closes them.
+- `app.vault.create(path, text)` and `app.vault.delete(file)` make throwaway test notes. Delete them afterwards.
+
+### Testing techniques that worked
+
+- **"Can't click X" bugs:** use `document.elementFromPoint(x, y)` at the centre of the element's `getBoundingClientRect()`, and check `el.contains(hit)`. If it isn't the element, the result tells you what's on top. Pseudo-elements resolve to their host, so a full-screen `::before` overlay shows up as `BODY` or `.workspace`. Decorative overlays need `pointer-events: none`.
+- **Toggling Style Settings options:** they're just body classes (e.g. `encore-translucency encore-bg-prismatic`). Set `document.body.className` directly for a test, then restore the original value.
+- **Forcing hover-only visuals:** inject a temporary `<style>` that applies the hover styles permanently, take a screenshot, then remove it.
+- **Before/after comparisons:** inject a `<style>` that reverts your fix (e.g. `pointer-events: auto !important`) to confirm the test really detects the bug.
+
+### Settings is a separate window (Obsidian 1.13+)
+
+`app.setting.open()` opens Settings in a popout window, not a modal in the main window. Its DOM is at `app.setting.win.document`, and it has its own `body` and classes. Body classes you set in the main window don't carry over. The theme CSS is injected into the popout too.
+
+### Mobile layout
+
+- `app.emulateMobile(true)` reloads Obsidian in mobile mode. At desktop widths you get **tablet** mode, which hides the bottom navigation bar.
+- For **phone** mode, make the window phone-sized and reload. Either resize it by hand, or:
+  `require('@electron/remote').getCurrentWindow().setSize(390, 844)` and then `location.reload()`. Check that `document.body.classList.contains('is-phone')` is true.
+- CDP's `Emulation.setDeviceMetricsOverride` doesn't help here, because the override is dropped when the script's connection closes.
+- Undo with `app.emulateMobile(false)` and resize the window back.
+
+### Platform limits
+
+On macOS the window buttons are native, so Windows/Linux titlebar bugs can't be click-tested. Check what element covers `.titlebar` instead.
