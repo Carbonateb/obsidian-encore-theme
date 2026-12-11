@@ -43,6 +43,8 @@ body:not(.encore-no-calendar) #calendar-container {
 	td {
 		height: 32px;
 		padding: unset;
+		border-right: unset;
+		background-color: var(--background-primary);
 		>* {
 			border-radius: 0;
 		}
@@ -51,10 +53,6 @@ body:not(.encore-no-calendar) #calendar-container {
 		}
 	}
 	
-	td.svelte-egt0yd {
-		border-right: unset;
-		background-color: var(--background-primary);
-	}
 	.day {
 		background-color: var(--background-primary);
 	}
