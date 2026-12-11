@@ -26,13 +26,19 @@
 	background-color: var(--interactive-accent) !important;
 }
 
-.workspace-split.mod-vertical.mod-root .workspace-leaf-resize-handle {
-	right: -6px;
+// Centre the hover indicator in the gap between panes. Only the indicator moves:
+// offsetting the handle itself made it overlap the next pane, which broke the
+// "Focus on tab group to the left/right/above/below" commands (#45).
+.workspace-leaf-resize-handle::after {
+	pointer-events: none;
 }
 
-.workspace-split.mod-vertical>.workspace-leaf-resize-handle,
-.mod-root .workspace-split.mod-horizontal :not(.mod-vertical) .workspace-leaf-resize-handle {
-	bottom: -6px;
+:is(.mod-root, .mod-root .workspace-split).mod-vertical > .workspace-tabs > .workspace-leaf-resize-handle::after {
+	transform: translateX(6px);
+}
+
+:is(.mod-root, .mod-root .workspace-split).mod-horizontal > .workspace-tabs > .workspace-leaf-resize-handle::after {
+	transform: translateY(6px);
 }
 
 .workspace-tabs {

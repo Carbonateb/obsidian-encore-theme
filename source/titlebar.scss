@@ -35,3 +35,7 @@ body {
 :is(.mod-linux, .mod-windows) .titlebar-button.mod-close svg {
 	-webkit-mask-image: var(--lucide-x);
 }
+// Let the background reach the top-right corner on macOS (#31, thanks @peterdev22 in #43)
+.mod-macos.is-hidden-frameless:not(.is-popout-window) .sidebar-toggle-button.mod-right {
+	background-color: transparent;
+}

@@ -241,6 +241,7 @@ body:not(.is-mobile) .prompt {
   > .prompt-input-container {
     background-color: var(--background-secondary-alt);
     background-color: transparent;
+    order: 1;
 
     > .prompt-input {
       background-color: transparent;
@@ -248,7 +249,6 @@ body:not(.is-mobile) .prompt {
       border-bottom: none !important;
       height: auto;
     }
-    order: 1;
   }
   > .prompt-results {
     order: 3;

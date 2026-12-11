@@ -19,6 +19,11 @@ body.encore-theme-dark-flexoki {
     --accent-s: 49%;
     --accent-l: 45%;
 
+    // Restore the colour selection of the original theme
+    --workspace-background-translucent: rgba(var(--grey-700-rgb), 0.33);
+
+    background-color: rgb(var(--grey-875-rgb));
+
     &.encore-colors-colorful {
       --highlight-hue: 50;
       --italic-color: #d2e6d2;
@@ -30,11 +35,6 @@ body.encore-theme-dark-flexoki {
       --h5-color: #9482c5;
       --h6-color: #9482c5;
     }
-
-    // Restore the colour selection of the original theme
-    --workspace-background-translucent: rgba(var(--grey-700-rgb), 0.33);
-
-    background-color: rgb(var(--grey-875-rgb));
 
     .mod-root .workspace-tab-container .workspace-leaf-content {
       --en-opacity: 1;

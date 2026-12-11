@@ -185,17 +185,13 @@ body.theme-light {
   margin-top: 0;
   padding: 0;
   height: calc(var(--header-height) - 8px);
+  border-radius: var(--tab-radius);
+  background-color: $grey-800;
+  justify-content: space-around;
 
   .workspace-tab-header-container-inner {
     padding: 0;
     margin: 0;
-  }
-  border-radius: var(--tab-radius);
-  background-color: $grey-800;
-
-  justify-content: space-around;
-
-  .workspace-tab-header-container-inner {
     flex-grow: 1;
     justify-content: space-evenly;
 

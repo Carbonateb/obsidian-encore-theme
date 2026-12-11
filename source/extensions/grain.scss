@@ -2,6 +2,7 @@ body:not(.encore-disable-grain) .workspace::before {
   content: "";
   position: fixed;
   inset: 0;
+  pointer-events: none;
   background-image: var(--grain);
   -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.05));
 }

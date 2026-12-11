@@ -17,6 +17,7 @@ body.encore-theme-dark-rgb {
 		--grey-900-rgb: 3, 3, 3;
 		
 		--workspace-background-translucent: rgba(var(--grey-900-rgb), 0.4);
+		--rainbow-gradient: linear-gradient(90deg, rgba(255,0,0,1) 0%, rgba(255,222,0,1) 15%, rgba(167,255,0,1) 26%, rgba(0,255,136,1) 39%, rgba(15,245,254,1) 55%, rgba(111,0,255,1) 80%, rgba(253,45,45,1) 100%);
 
 		&.encore-colors-colorful {
 			--bold-color: var(--color-red);
@@ -37,7 +38,6 @@ body.encore-theme-dark-rgb {
 			animation: rgb-shadow 12s linear infinite forwards;
 		}
 		
-		--rainbow-gradient: linear-gradient(90deg, rgba(255,0,0,1) 0%, rgba(255,222,0,1) 15%, rgba(167,255,0,1) 26%, rgba(0,255,136,1) 39%, rgba(15,245,254,1) 55%, rgba(111,0,255,1) 80%, rgba(253,45,45,1) 100%);
 	
 		// RGB band at top of prompts
 		.prompt::before {

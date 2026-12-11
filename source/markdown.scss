@@ -42,6 +42,10 @@ body {
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
   padding: 0.5rem 1em 0;
 }
+// Bases don't end with a paragraph margin, so give them room at the bottom (thanks @jarrodlovas in #49)
+.internal-embed.bases-embed {
+  padding-bottom: 1em;
+}
 .embed-title {
   color: var(--inline-title-color);
 }
