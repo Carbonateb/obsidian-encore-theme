@@ -1,10 +1,22 @@
 // Applies colours to the workspace, transforms it into Encore's signature style
 @import "variables.scss";
 
+// Clear Obsidian's own surfaces so Encore's background shows through.
+// Obsidian 1.15 paints almost all of them through these variables.
 body {
   background-color: $grey-900;
 
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent; // Also used by the top tab bars and sidebar toggles
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
   --tab-container-background: transparent;
+  --sidebar-tab-container-background: transparent;
+  --tab-background-active: transparent; // Encore draws its own tab backgrounds
+  --tab-outline-width: 0px;
+  --file-header-background: transparent;
+  --file-header-background-focused: transparent;
+  --file-header-border: none;
 
   &.is-translucent:not(.is-fullscreen) {
     --en-opacity: 0.5;
@@ -18,6 +30,18 @@ body.theme-light {
     --en-opacity: 0.2;
     background-color: $grey-900 !important;
   }
+}
+
+// These use --background-primary/secondary directly, which menus, modals and
+// inputs share, so they're cleared by selector instead
+.workspace-split.mod-root,
+.workspace-split.mod-root .view-content,
+.workspace-tabs .workspace-leaf,
+.mod-root .workspace-tabs .workspace-leaf {
+  background-color: transparent;
+}
+.workspace-ribbon {
+  border: none;
 }
 
 // Main workspace area (under the tabs)
@@ -160,6 +184,16 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
 .mod-root .workspace-tabs .workspace-tab-header-container-inner {
   gap: 4px;
   padding: 4px 0;
+  margin: 0;
+}
+.workspace .mod-root .workspace-tab-header {
+  padding: 0;
+}
+// Floating tabs don't use Obsidian's curved corners. Hiding them rather than
+// zeroing their opacity avoids a jitter when a new tab opens.
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none;
 }
 .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
   --en-opacity: 1;
@@ -253,4 +287,9 @@ body:not(.is-mobile)
   .workspace-sidedock-vault-profile {
   background-color: transparent;
   border: none;
+}
+
+// Collapsed graph controls in a sidebar
+.workspace-split:not(.mod-root) .graph-controls.is-close {
+  background-color: var(--background-modifier-hover);
 }
