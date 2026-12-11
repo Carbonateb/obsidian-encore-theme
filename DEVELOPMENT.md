@@ -39,7 +39,10 @@ Helper scripts (Node 22+, no dependencies):
 node scripts/obsidian/eval.mjs 'app.vault.getName()'          # run JS in Obsidian, print JSON
 node scripts/obsidian/eval.mjs "$(cat my-test.js)"            # run a longer script
 node scripts/obsidian/screenshot.mjs /tmp/obsidian.png        # screenshot the main window
+node scripts/obsidian/map.mjs                                 # snapshot Obsidian's DOM, CSS variables and classes into reference/
 ```
+
+`reference/` holds those snapshots and a review of Encore against Obsidian 1.15.1. Regenerate it after Obsidian updates and diff against the previous version.
 
 The `app` global (Obsidian's API) is available. Useful calls:
 
