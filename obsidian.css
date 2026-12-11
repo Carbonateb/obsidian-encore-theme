@@ -451,83 +451,8 @@ settings:
 */
 
 @charset "UTF-8";
-body {
-  --tab-outline-width: 0px;
-  --tab-background-active: transparent;
-}
-
-body .workspace-tabs.mod-top,
-body .sidebar-toggle-button {
-  --tab-container-background: transparent;
-  --sidebar-tab-container-background: transparent;
-}
-
-body .workspace-ribbon.mod-primary::before {
+body.is-translucent:not(.is-fullscreen) .titlebar {
   background-color: transparent;
-}
-
-.view-content,
-.view-header,
-.workspace,
-.workspace-ribbon,
-.workspace-ribbon.mod-left.is-collapsed,
-.workspace-split.mod-root,
-.workspace-tabs,
-.workspace-tab-header.is-active,
-.workspace-tab-header-container,
-.workspace-tabs .workspace-leaf,
-.mod-root .workspace-tabs:not(.mod-top) .workspace-tab-header-container,
-.mod-root .workspace-tabs .workspace-leaf,
-.mod-right-split,
-.mod-left-split,
-.workspace-split.mod-root .view-content,
-.mod-root .workspace-split.mod-horizontal > div:not(:first-of-type),
-.is-focused .workspace-leaf.mod-active .view-header,
-.sidebar-toggle-button {
-  background-color: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-.titlebar {
-  background-color: transparent !important;
-}
-
-.workspace-ribbon.mod-left:before {
-  content: none;
-}
-
-.workspace-tab-header-container {
-  border: none;
-}
-
-.is-hidden-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right {
-  background-color: transparent !important;
-}
-
-.workspace-tab-header::before, .workspace-tab-header::after {
-  display: none;
-}
-
-.mod-root .workspace-tab-header-container-inner {
-  padding: 0;
-  margin: 0;
-}
-
-.workspace .mod-root .workspace-tab-header {
-  padding: 0;
-}
-
-.view-header-title-container:not(.mod-at-end):after {
-  display: none;
-}
-
-.workspace-split:not(.mod-root) .graph-controls.is-close {
-  background-color: var(--background-modifier-hover);
-}
-
-body {
-  background-color: black;
 }
 
 body {
@@ -615,7 +540,17 @@ body {
 
 body {
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
   --tab-container-background: transparent;
+  --sidebar-tab-container-background: transparent;
+  --tab-background-active: transparent;
+  --tab-outline-width: 0px;
+  --file-header-background: transparent;
+  --file-header-background-focused: transparent;
+  --file-header-border: none;
 }
 body.is-translucent:not(.is-fullscreen) {
   --en-opacity: 0.5;
@@ -628,6 +563,17 @@ body.theme-light {
 body.theme-light.is-translucent:not(.is-fullscreen) {
   --en-opacity: 0.2;
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity)) !important;
+}
+
+.workspace-split.mod-root,
+.workspace-split.mod-root .view-content,
+.workspace-tabs .workspace-leaf,
+.mod-root .workspace-tabs .workspace-leaf {
+  background-color: transparent;
+}
+
+.workspace-ribbon {
+  border: none;
 }
 
 .mod-root .workspace-tab-container .workspace-leaf-content {
@@ -655,7 +601,7 @@ body.theme-light .mod-root .workspace-tab-container .workspace-leaf-content .can
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
 
-body.theme-light .mod-root.encore-fancy-headers .workspace-tab-container .workspace-leaf-content > .view-header {
+body.theme-light.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-content > .view-header {
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
 
@@ -727,6 +673,16 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content:not([
 .mod-root .workspace-tabs .workspace-tab-header-container-inner {
   gap: 4px;
   padding: 4px 0;
+  margin: 0;
+}
+
+.workspace .mod-root .workspace-tab-header {
+  padding: 0;
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none;
 }
 
 .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
@@ -811,6 +767,10 @@ body.theme-light .mod-root .workspace-tab-header.is-active .workspace-tab-header
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
   background-color: transparent;
   border: none;
+}
+
+.workspace-split:not(.mod-root) .graph-controls.is-close {
+  background-color: var(--background-modifier-hover);
 }
 
 body {
@@ -1091,7 +1051,6 @@ body.is-mobile .workspace-drawer {
   background: none;
 }
 body.is-mobile .workspace-drawer-inner {
-  background-color: var(--background-primary);
   margin: 8px;
   border-radius: 8px;
   border: 1px solid var(--color-base-20);
@@ -1100,19 +1059,6 @@ body.is-mobile .workspace-drawer-inner {
 body.is-mobile .workspace-drawer-backdrop {
   backdrop-filter: brightness(0.75);
   background: none;
-}
-body.is-mobile .workspace-drawer-active-tab-header {
-  background-color: var(--background-secondary-alt);
-  border-radius: 4px;
-  margin: 0 8px;
-  margin-top: 8px;
-  padding: 0.8rem 1rem;
-}
-body.is-mobile .workspace-drawer-tab-option-item {
-  background-color: var(--background-secondary-alt);
-  border-radius: 4px;
-  margin: 8px;
-  padding: 0.8rem 1rem;
 }
 body.is-mobile .workspace-drawer-header {
   padding: 12px 12px 0;
@@ -1134,10 +1080,15 @@ body.is-mobile .workspace-drawer-header {
   --sidebar-filter: blur(8px);
 }
 .encore-mobile-translucency.is-mobile .workspace-drawer-inner {
+  --mobile-sidebar-background: transparent;
   background-color: rgba(var(--grey-900-rgb), 0.6);
   backdrop-filter: var(--sidebar-filter);
 }
-.encore-mobile-translucency.is-mobile .mobile-navbar {
+.encore-mobile-translucency.is-mobile .workspace-drawer-inner .nav-buttons-container,
+.encore-mobile-translucency.is-mobile .workspace-drawer-inner .workspace-leaf-content {
+  --mobile-sidebar-background: rgba(var(--grey-900-rgb), 0.9);
+}
+.encore-mobile-translucency.is-mobile:not(.is-floating-nav) .mobile-navbar {
   border-top: 1px solid var(--color-base-25);
   background-color: rgba(var(--grey-900-rgb), 0.66);
   backdrop-filter: var(--en-acrylic);
@@ -1514,16 +1465,14 @@ body:not(.encore-no-calendar) #calendar-container tr {
 body:not(.encore-no-calendar) #calendar-container td {
   height: 32px;
   padding: unset;
+  border-right: unset;
+  background-color: var(--background-primary);
 }
 body:not(.encore-no-calendar) #calendar-container td > * {
   border-radius: 0;
 }
 body:not(.encore-no-calendar) #calendar-container td:hover > .day {
   background-color: var(--background-modifier-active-hover) !important;
-}
-body:not(.encore-no-calendar) #calendar-container td.svelte-egt0yd {
-  border-right: unset;
-  background-color: var(--background-primary);
 }
 body:not(.encore-no-calendar) #calendar-container .day {
   background-color: var(--background-primary);
@@ -1569,10 +1518,6 @@ body:not(.encore-no-excalidraw) .excalidraw.theme--dark {
   --border-radius-lg: 8px;
   --input-shadow: none;
   --input-shadow-hover: none;
-}
-body:not(.encore-no-excalidraw) .excalidraw .color-picker-label-swatch,
-body:not(.encore-no-excalidraw) .excalidraw.theme--dark .color-picker-label-swatch {
-  border: 1px solid var(--color-base-100);
 }
 body:not(.encore-no-excalidraw) .excalidraw .color-picker-hash,
 body:not(.encore-no-excalidraw) .excalidraw.theme--dark .color-picker-hash {
@@ -1622,16 +1567,13 @@ body:not(.encore-no-excalidraw) .help-icon:hover {
 body:not(.encore-no-excalidraw) .help-icon > * {
   display: none;
 }
-body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Press ESC to exit fullscreen mode"] > svg, body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Open selected text as link\a(SHIFT+CLICK to open in a new pane)"] > svg, body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Save (will also update transclusions)"] > svg, body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Install or update Excalidraw Scripts"] > svg {
+body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Open selected text as link\a(SHIFT+CLICK to open in a new pane)"] > svg, body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Save (will also update transclusions)"] > svg, body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Install or update Excalidraw Scripts"] > svg {
   -webkit-mask-image: unset;
   -webkit-mask-position: center;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-size: 16px;
   background-color: var(--color-base-70);
   border-radius: 0;
-}
-body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Press ESC to exit fullscreen mode"] > svg {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' data-darkreader-inline-stroke='' style='--darkreader-inline-stroke:currentColor;'%3E%3Cpolyline points='15 3 21 3 21 9'%3E%3C/polyline%3E%3Cpolyline points='9 21 3 21 3 15'%3E%3C/polyline%3E%3Cline x1='21' y1='3' x2='14' y2='10'%3E%3C/line%3E%3Cline x1='3' y1='21' x2='10' y2='14'%3E%3C/line%3E%3C/svg%3E");
 }
 body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .clickable-icon.view-action[aria-label="Open selected text as link\a(SHIFT+CLICK to open in a new pane)"] > svg {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' data-darkreader-inline-stroke='' style='--darkreader-inline-stroke:currentColor;'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'%3E%3C/path%3E%3Cpolyline points='15 3 21 3 21 9'%3E%3C/polyline%3E%3Cline x1='10' y1='14' x2='21' y2='3'%3E%3C/line%3E%3C/svg%3E");
@@ -1649,8 +1591,7 @@ body:not(.encore-no-excalidraw) .workspace-leaf-content .excalidraw-view {
 }
 
 body.encore-fancy-headers .workspace-leaf-content[data-type=excalidraw] .layer-ui__wrapper,
-body.encore-fancy-headers .workspace-leaf-content[data-type=excalidraw] .App-top-bar,
-body.encore-fancy-headers .workspace-leaf-content[data-type=excalidraw] .layer-ui__sidebar {
+body.encore-fancy-headers .workspace-leaf-content[data-type=excalidraw] .App-top-bar {
   margin-top: var(--header-height);
 }
 body.encore-fancy-headers .excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-left,
@@ -1695,14 +1636,6 @@ body.encore-fancy-headers .excalidraw .layer-ui__wrapper .layer-ui__wrapper__foo
 .kanban-plugin .kanban-plugin__lane button.kanban-plugin__new-item-button:not(:hover) {
   background-color: var(--background-secondary-alt);
   box-shadow: unset;
-}
-
-.mod-root.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .projects-container {
-  padding-top: var(--header-height);
-}
-.mod-root.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .projects-container .container {
-  background-color: transparent;
-  border-bottom: 1px solid rgba(var(--grey-700-rgb), var(--en-opacity));
 }
 
 body:not(.encore-no-makemd) .mk-note-header {
@@ -1986,8 +1919,8 @@ body.theme-light .mk-note-header:after {
 }
 
 body {
-  --italic-color: var(--text-color);
-  --bold-color: var(--text-color);
+  --italic-color: inherit;
+  --bold-color: inherit;
   --bold-weight: 800;
   --inline-title-color: var(--color-accent-2);
   --h1-color: rgba(var(--grey-100-rgb), 0.9);
@@ -2264,9 +2197,9 @@ body.encore-theme-dark-obsidian.theme-dark {
   --accent-h: 255;
   --accent-s: 92%;
   --accent-l: 76%;
-  --inline-title-color: var(--text-color);
-  --bold-color: var(--text-color);
-  --italic-color: var(--text-color);
+  --inline-title-color: inherit;
+  --bold-color: inherit;
+  --italic-color: inherit;
   --workspace-background-translucent: rgba(var(--grey-700-rgb), 0.33);
   background-color: rgba(var(--grey-800-rgb), var(--en-opacity));
 }
@@ -2583,7 +2516,6 @@ body {
   --en-acrylic-opacity: 0.66;
   --en-modal-backdrop: blur(25px);
   --header-height: 44px;
-  --tab-height: 38px;
   --tab-radius: 6px;
   --en-opacity: 1;
   text-underline-offset: 2px;
