@@ -87,7 +87,8 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
 
   // Markdown reading view
   .markdown-reading-view > .markdown-preview-view {
-    padding-top: var(--header-height);
+    // Keep the usual top margin as well, like the edit view does (#41)
+    padding-top: calc(var(--header-height) + 32px);
   }
 
   // Graph view
@@ -119,7 +120,19 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
     padding-top: var(--header-height);
   }
 
-  &[data-type="kanban"] > .view-header {
+  // Views that don't make room for the floating header get a normal one instead,
+  // so plugins and new core views (e.g. Bases) don't end up hidden under it (#41, #48)
+  &:not(
+      [data-type="markdown"],
+      [data-type="canvas"],
+      [data-type="graph"],
+      [data-type="localgraph"],
+      [data-type="pdf"],
+      [data-type="image"],
+      [data-type="style-settings"],
+      [data-type="excalidraw"]
+    )
+    > .view-header {
     position: relative !important;
   }
 }

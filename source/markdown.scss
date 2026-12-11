@@ -24,10 +24,6 @@ body {
   padding-bottom: 0.2em;
   background-color: var(--color-base-10);
 }
-.HyperMD-quote-lazy {
-  // Fixes a bug in obsidian where text right after a quote looks bad
-  padding-left: 1.2em !important;
-}
 .markdown-rendered blockquote {
   background-color: var(--color-base-10);
 }
@@ -50,44 +46,47 @@ body {
   color: var(--inline-title-color);
 }
 
+// Heading sizes use em so they follow the text size, including Ctrl+scroll
+// "Quick font size adjustment" (#20). At the default 16px they match the old rem sizes.
+
 // Header 1
 body {
-  --h1-size: 2.25rem;
+  --h1-size: 2.25em;
   --h1-line-height: 1.111;
   --h1-weight: 800;
 }
 
 // Header 2
 body {
-  --h2-size: 1.5rem;
+  --h2-size: 1.5em;
   --h2-line-height: 1.333;
   --h2-weight: 700;
 }
 
 // Header 3
 body {
-  --h3-size: 1.25rem;
+  --h3-size: 1.25em;
   --h3-line-height: 1.6;
   --h3-weight: 600;
 }
 
 // Header 4
 body {
-  --h4-size: 1rem;
+  --h4-size: 1em;
   --h4-line-height: 1.5;
   --h4-weight: 600;
 }
 
 // Header 5
 body {
-  --h5-size: 0.95rem;
+  --h5-size: 0.95em;
   --h5-line-height: 1.6;
   --h5-weight: 600;
 }
 
 // Header 6
 body {
-  --h6-size: 0.85rem;
+  --h6-size: 0.85em;
   --h6-line-height: 1.7;
   --h6-weight: 600;
 }
