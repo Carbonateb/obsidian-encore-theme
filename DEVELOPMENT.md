@@ -55,6 +55,10 @@ The `app` global (Obsidian's API) is available. Useful calls:
 - **Forcing hover-only visuals:** inject a temporary `<style>` that applies the hover styles permanently, take a screenshot, then remove it.
 - **Before/after comparisons:** inject a `<style>` that reverts your fix (e.g. `pointer-events: auto !important`) to confirm the test really detects the bug.
 
+- **Content missing from the DOM:** when Obsidian's window isn't in front, it renders note contents lazily, so `querySelector('h1')` can come back empty. Taking a screenshot forces a frame. For CSS checks you can also add probe elements (e.g. `<h1>`) inside `.markdown-preview-view` or `.cm-content`, read their `getComputedStyle`, and remove them.
+- **Text size / Ctrl+scroll zoom:** "Quick font size adjustment" sets `--font-text-size` on `body`. Set it directly with `document.body.style.setProperty('--font-text-size', '24px')` (`app.vault.setConfig('baseFontSize', …)` didn't apply live). Sizes that should follow it need `em`, not `rem`.
+- **Fancy View Headers:** to check whether a view's content is hidden, compare the `.view-header` bottom with the top of the first visible element in `.view-content`. Views not listed in `source/workspace.scss` get a normal (non-floating) header.
+
 ### Settings is a separate window (Obsidian 1.13+)
 
 `app.setting.open()` opens Settings in a popout window, not a modal in the main window. Its DOM is at `app.setting.win.document`, and it has its own `body` and classes. Body classes you set in the main window don't carry over. The theme CSS is injected into the popout too.
