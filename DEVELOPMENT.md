@@ -7,10 +7,10 @@ Notes on working on the theme, including how to test changes in a running Obsidi
 1. `npm install` (the old instructions say pnpm, but npm works; `package-lock.json` is gitignored).
 2. In Obsidian, use **Open folder as vault** on this repo. The repo *is* the dev vault.
 3. Trust the vault and install the **Style Settings** community plugin. Leave Appearance → Themes on **Default**.
-4. Copy the Style Settings config into a snippet so Encore's options show up in dev:
-   `cp source/style-settings.yaml .obsidian/snippets/encore-dev-settings.css`
-   (repeat after editing `style-settings.yaml`; `npm run dev` doesn't do this).
-5. `npm run dev` watches `source/` and writes `.obsidian/snippets/encore-dev.css`. Obsidian hot-reloads it on every save.
+4. `npm run dev` watches `source/` and writes two snippets that Obsidian hot-reloads on every save:
+   - `.obsidian/snippets/encore-dev.css`, compiled from `source/main.scss`.
+   - `.obsidian/snippets/encore-dev-settings.css`, a copy of `source/style-settings.yaml`, so Encore's options show up in Style Settings.
+   The script is `scripts/dev.mjs`.
 
 `.obsidian/appearance.json` already enables the `encore-dev` and `encore-dev-settings` snippets. It's tracked in git even though it's listed in `.gitignore`, and Obsidian rewrites it, so don't commit changes to it by accident.
 
