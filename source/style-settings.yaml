@@ -170,6 +170,15 @@ settings:
     level: 1
     collapsed: true
   - 
+    id: encore-text-normal
+    title: Normal Text
+    description: Works with any colour theme, no need to set "Colors in Text" to Custom. Great for toning down the brightness of Blackout!
+    type: variable-themed-color
+    opacity: false
+    format: hex
+    default-light: '#222222'
+    default-dark: '#f5f5f5'
+  - 
     id: encore-custom-italic
     title: Italic Text
     type: variable-themed-color
@@ -234,6 +243,105 @@ settings:
     format: hex
     default-light: '#000000'
     default-dark: '#ffffff'
+  
+  
+  #########################################################
+  # Heading Sizes
+  
+  - 
+    id: heading-sizes
+    title: 🔠 Heading Sizes
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: heading-sizes-description
+    title: About
+    type: info-text
+    description: Sizes are relative to your text size, so they still scale with Ctrl + Scroll zooming.
+  -
+    id: encore-h1-size
+    title: Header One
+    type: variable-number-slider
+    default: 2.25
+    min: 0.5
+    max: 4
+    step: 0.05
+    format: em
+  -
+    id: encore-h2-size
+    title: Header Two
+    type: variable-number-slider
+    default: 1.5
+    min: 0.5
+    max: 4
+    step: 0.05
+    format: em
+  -
+    id: encore-h3-size
+    title: Header Three
+    type: variable-number-slider
+    default: 1.25
+    min: 0.5
+    max: 4
+    step: 0.05
+    format: em
+  -
+    id: encore-h4-size
+    title: Header Four
+    type: variable-number-slider
+    default: 1
+    min: 0.5
+    max: 4
+    step: 0.05
+    format: em
+  -
+    id: encore-h5-size
+    title: Header Five
+    type: variable-number-slider
+    default: 0.95
+    min: 0.5
+    max: 4
+    step: 0.05
+    format: em
+  -
+    id: encore-h6-size
+    title: Header Six
+    type: variable-number-slider
+    default: 0.85
+    min: 0.5
+    max: 4
+    step: 0.05
+    format: em
+  
+  
+  #########################################################
+  # Tables
+  
+  - 
+    id: tables
+    title: 📊 Tables
+    type: heading
+    level: 1
+    collapsed: true
+  - 
+    id: encore-table-border-color
+    title: Table Border Colour
+    description: Handy if your table borders are hard to see with your colour theme
+    type: variable-themed-color
+    opacity: true
+    format: hex
+    default-light: '#e0e0e0'
+    default-dark: '#363636'
+  -
+    id: encore-table-rounded
+    title: Rounded Table Corners
+    type: class-toggle
+  -
+    id: encore-table-no-inner-borders
+    title: Hide Inner Table Borders
+    description: Removes the lines between cells, keeping only the outline of the table
+    type: class-toggle
   
   
   #########################################################
@@ -319,6 +427,11 @@ settings:
     id: encore-disable-logo-on-hr
     title: Disable Logo on Horizontal Rule
     description: Encore adds the Obsidian logo to horizontal ruled lines "---". Turn this on to revert to a simple line
+    type: class-toggle
+  -
+    id: encore-disable-checklist-icons
+    title: Disable Checklist Icons
+    description: Encore gives alternate checkboxes like "- [>]", "- [!]" and "- [?]" their own icons, and makes checkboxes round. Turn this on to revert to the default checkboxes
     type: class-toggle
   -
     id: encore-no-calendar
