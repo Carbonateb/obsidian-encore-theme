@@ -21,10 +21,11 @@ body.encore-theme-dark-materialocean {
 		
 		--color-red: #bf616a;
 		--color-green: #a3be8c;
-		--color-orange: #b48ead;
+		--color-orange: #d08770;
 		--color-yellow: #ebcb8b;
 		--color-cyan: #88c0d0;
 		--color-blue: #81a1c1;
+		--color-purple: #b48ead;
 		
 		&.encore-colors-colorful {
 			--highlight-hue: 355;
@@ -35,7 +36,7 @@ body.encore-theme-dark-materialocean {
 			--h3-color: var(--color-blue);
 			--h4-color: var(--color-cyan);
 			--h5-color: var(--color-yellow);
-			--h6-color: var(--color-orange);
+			--h6-color: var(--color-purple);
 		}
 	}
 }
