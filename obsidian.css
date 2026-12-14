@@ -145,10 +145,10 @@ settings:
   -
     id: encore-translucency-image
     title: Background Image
-    description: Used when "Translucency Background" is set to "Custom Image". Must be formatted as url("YOUR URL HERE")
+    description: Used when "Translucency Background" is set to "Custom Image". Must be formatted as url("YOUR URL HERE"), for example url("https://images.unsplash.com/photo-1707494966495-a2cc8c1dac1f?w=1935")
     type: variable-text
     quotes: false
-    default: url("https://images.unsplash.com/photo-1707494966495-a2cc8c1dac1f?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+    default: none
   -
     id: encore-translucency-blur-amount
     title: Image Blur Amount
@@ -1192,7 +1192,6 @@ body:not(.encore-disable-checklist-icons) input[data-task="<"]:checked,
 body:not(.encore-disable-checklist-icons) li[data-task="<"] > input:checked,
 body:not(.encore-disable-checklist-icons) li[data-task="<"] > p > input:checked {
   color: var(--text-faint);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z' clip-rule='evenodd' /%3E%3C/svg%3E");
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z' clip-rule='evenodd' /%3E%3C/svg%3E");
 }
 body:not(.encore-disable-checklist-icons) {
@@ -2529,7 +2528,7 @@ body.theme-light {
 
 :root {
   --encore-translucency-strength: 0.25;
-  --encore-translucency-image: url("https://images.unsplash.com/photo-1707494966495-a2cc8c1dac1f?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  --encore-translucency-image: none;
 }
 
 body.encore-bright-accent {
@@ -2677,7 +2676,6 @@ body:not(.is-mobile) .prompt > * {
   width: var(--prompt-width);
 }
 body:not(.is-mobile) .prompt > .prompt-input-container {
-  background-color: var(--background-secondary-alt);
   background-color: transparent;
   order: 1;
 }
