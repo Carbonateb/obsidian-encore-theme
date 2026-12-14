@@ -1,14 +1,23 @@
+// Obsidian draws the divider as a border on the handle, with more specific
+// selectors that all use these variables, and colours the handle on hover and
+// while dragging. Encore shows its own indicator in ::after instead.
 .workspace-leaf-resize-handle {
+	--divider-width: 0px;
+	--divider-color-hover: transparent;
 	background-color: transparent;
-	border: none !important;
+	border: none;
 	overflow: visible;
+}
+
+.workspace-leaf-resize-handle.is-active {
+	background-color: transparent;
 }
 
 .workspace-leaf-resize-handle {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	background-color: transparent !important;
+	background-color: transparent;
 	min-width: 8px;
 	min-height: 8px;
 }
@@ -23,7 +32,7 @@
 }
 
 .workspace-leaf-resize-handle:hover::after {
-	background-color: var(--interactive-accent) !important;
+	background-color: var(--interactive-accent);
 }
 
 // Centre the hover indicator in the gap between panes. Only the indicator moves:

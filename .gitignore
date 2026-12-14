@@ -21,3 +21,6 @@ package-lock.json
 Context/spacesLastSync.log
 .obsidian/workspace-mobile.json
 .obsidian/types.json
+
+# npm run lint output
+build/

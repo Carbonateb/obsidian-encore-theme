@@ -204,6 +204,7 @@ body:not(.encore-disable-checklist-icons) {
     li[data-task="-"].task-list-item.is-checked,
   &:not(.tasks) li[data-task="-"].task-list-item.is-checked {
     color: var(--text-faint);
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- false positive, Chromium supports this shorthand fully */
     text-decoration: line-through solid var(--text-faint) 1px;
   }
 

@@ -1,0 +1,14 @@
+// "Custom" text colours from Style Settings. This file is loaded after the
+// themes, and the selector matches the most specific theme rules that don't
+// need .encore-colors-colorful (e.g. body.encore-theme-light-atom.theme-light),
+// so it wins on order.
+body.encore-colors-custom:is(.theme-light, .theme-dark) {
+  --italic-color: var(--encore-custom-italic);
+  --bold-color: var(--encore-custom-bold);
+  --h1-color: var(--encore-custom-h1);
+  --h2-color: var(--encore-custom-h2);
+  --h3-color: var(--encore-custom-h3);
+  --h4-color: var(--encore-custom-h4);
+  --h5-color: var(--encore-custom-h5);
+  --h6-color: var(--encore-custom-h6);
+}

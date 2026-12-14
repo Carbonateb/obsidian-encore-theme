@@ -29,6 +29,7 @@
 @use "themes/flexoki.scss";
 @use "themes/glass-royale.scss";
 @use "themes/sterling.scss";
+@use "themes/_custom-colours.scss";
 
 @import "variables.scss";
 
@@ -106,13 +107,14 @@ body:not(.is-mobile):not(.encore-disable-clickability-fix) {
 
 // Highlight button when in reading view
 .workspace-leaf-content[data-mode="preview"] {
-  .view-action:has(.lucide-edit-3) {
+  .view-action > .lucide-edit-3 {
     color: var(--interactive-accent);
   }
 }
 
 // Blurred modals
 .modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+  /* stylelint-disable-next-line declaration-no-important -- Obsidian animates this opacity inline */
   opacity: 1 !important; // Keep the blur opaque so note text doesn't show through
   backdrop-filter: var(--en-modal-backdrop);
   --en-opacity: 0.6;
@@ -160,7 +162,7 @@ body > .tooltip {
   border: 1px solid var(--tooltip-edge-colour);
   background-color: var(--background-primary);
   color: var(--text-normal);
-  animation: tooltip-appear 150ms ease-out !important;
+  animation: tooltip-appear 150ms ease-out;
   padding: 6px 8px;
   border-radius: 8px;
   > .tooltip-arrow {
@@ -198,6 +200,9 @@ body.encore-coloured-tooltip > .tooltip {
   border-bottom: 1px solid color-mix(in oklab, var(--en-highlight-color) 65%, var(--color-base-00));
 }
 
+// :has() is the only way to find the highlight segment before another one.
+// The option is off by default, and :has() only looks at the next sibling here.
+/* stylelint-disable selector-pseudo-class-disallowed-list */
 body.encore-highlight-border {
   .markdown-rendered mark,
   .cm-s-obsidian span.cm-formatting-highlight,
@@ -254,6 +259,7 @@ body.encore-highlight-border {
     }
   }
 }
+/* stylelint-enable selector-pseudo-class-disallowed-list */
 
 // Prompts
 body:not(.is-mobile) .prompt {
@@ -280,7 +286,7 @@ body:not(.is-mobile) .prompt {
     > .prompt-input {
       background-color: transparent;
       font-size: 3rem;
-      border-bottom: none !important;
+      border-bottom: none;
       height: auto;
     }
   }
@@ -329,7 +335,6 @@ body:not(.is-mobile) .prompt {
 
   .vertical-tab-header {
     background-color: rgb(var(--grey-700-rgb));
-    border-right: none !important;
 
     .vertical-tab-header-group-title {
       font-size: 1.33rem;
@@ -339,6 +344,10 @@ body:not(.is-mobile) .prompt {
   .vertical-tab-content {
     background-color: transparent;
   }
+}
+
+.modal.mod-settings .vertical-tab-header {
+  border-inline-end: none;
 }
 
 .setting-item {
@@ -359,8 +368,10 @@ body:not(.is-mobile) .prompt {
   }
 }
 
-.style-settings-container {
-  padding-left: 20px !important;
+// Style Settings indents top-level sections with a more specific selector
+.style-settings-container,
+.style-settings-heading[data-level] + .style-settings-container {
+  padding-left: 20px;
 }
 
 // Remove hover indicator
