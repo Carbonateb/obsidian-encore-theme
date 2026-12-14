@@ -113,14 +113,25 @@ body:not(.is-mobile):not(.encore-disable-clickability-fix) {
 }
 
 // Blurred modals
-.modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
-  /* stylelint-disable-next-line declaration-no-important -- Obsidian animates this opacity inline */
-  opacity: 1 !important; // Keep the blur opaque so note text doesn't show through
-  backdrop-filter: var(--en-modal-backdrop);
-  --en-opacity: 0.6;
-  background-color: $grey-900;
+// Obsidian fades .modal-bg's opacity with an inline style, which would let note
+// text show through the blur. So Encore draws the backdrop on the container
+// instead, and makes .modal-bg (which still closes the modal on click) clear.
+.modal-container.mod-dim:not(.is-being-dragged) {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    backdrop-filter: var(--en-modal-backdrop);
+    --en-opacity: 0.6;
+    background-color: $grey-900;
+  }
+
+  .modal-bg {
+    background-color: transparent;
+  }
 }
-body.is-translucent .modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+body.is-translucent .modal-container.mod-dim:not(.is-being-dragged)::before {
   --en-opacity: 0.8;
 }
 

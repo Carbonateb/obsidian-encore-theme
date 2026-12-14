@@ -263,8 +263,9 @@ body.theme-light {
     .workspace-tabs:not(.mod-top)
     .workspace-tab-header-container {
     --en-opacity: 0.66;
-    /* stylelint-disable-next-line declaration-no-important -- beats Obsidian's own transparent !important on these */
-    background-color: $grey-700 !important;
+    // Obsidian clears these with background-color: transparent !important,
+    // so paint the colour as an image instead
+    background-image: linear-gradient($grey-700, $grey-700);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 
     .workspace-tab-header.is-active {

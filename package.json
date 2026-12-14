@@ -2,7 +2,8 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "sass --no-source-map source/main.scss theme.css && node BuildScript.js",
-    "lint": "sass --no-source-map --silence-deprecation=import source/main.scss build/lint.css && stylelint --max-warnings 0 build/lint.css"
+    "lint": "sass --no-source-map --silence-deprecation=import source/main.scss build/lint.css && stylelint --max-warnings 0 build/lint.css",
+    "lint:review": "sass --no-source-map --silence-deprecation=import source/main.scss build/lint.css && stylelint --ignore-disables build/lint.css"
   },
   "devDependencies": {
     "sass": "^1.53.0",
