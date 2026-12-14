@@ -27,7 +27,7 @@ Contributors' PRs often edit `theme.css` directly. Port those changes into `sour
 
 `npm run lint` compiles `source/` to `build/lint.css` and runs the same stylelint checks as Obsidian's community directory review ([stylelint-config-obsidianmd](https://github.com/obsidianmd/stylelint-config)). The `Lint theme CSS` workflow runs it on every PR and push to `main`, and fails on any warning. `.stylelintrc.mjs` explains how it matches the review: only Obsidian's own rules, with browser support checked against `minAppVersion` in `manifest.json`.
 
-Where a warning can't be fixed sensibly, silence it on that line with a reason, e.g. `/* stylelint-disable-next-line declaration-no-important -- Obsidian sets this inline */`. Use `/* */` comments, since Sass drops `//` ones. Before 2.13.0 the remaining cases were Obsidian's own `!important` or inline styles, a false positive on the `text-decoration` shorthand, and `:has()` in the optional highlight borders.
+Where a warning can't be fixed sensibly, silence it on that line with a reason, e.g. `/* stylelint-disable-next-line declaration-no-important -- Obsidian sets this inline */`. Use `/* */` comments, since Sass drops `//` ones. As of 2.13.0 the remaining cases are Obsidian's own `!important` or inline styles, a false positive on the `text-decoration` shorthand, and `:has()` in the optional highlight borders.
 
 ## Inspecting a running Obsidian (DevTools from the terminal)
 
