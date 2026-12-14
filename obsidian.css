@@ -754,8 +754,7 @@ body.theme-light .mod-root .workspace-tab-header.is-active .workspace-tab-header
 .is-translucent:not(.is-fullscreen) .mod-left-split .workspace-tabs:not(.mod-top) .workspace-tab-header-container,
 .is-translucent:not(.is-fullscreen) .mod-right-split .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
   --en-opacity: 0.66;
-  /* stylelint-disable-next-line declaration-no-important -- beats Obsidian's own transparent !important on these */
-  background-color: rgba(var(--grey-700-rgb), var(--en-opacity)) !important;
+  background-image: linear-gradient(rgba(var(--grey-700-rgb), var(--en-opacity)), rgba(var(--grey-700-rgb), var(--en-opacity)));
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 .is-translucent:not(.is-fullscreen) .mod-left-split .workspace-tabs:not(.mod-top) .workspace-tab-header-container .workspace-tab-header.is-active,
@@ -1286,8 +1285,7 @@ body:not(.encore-disable-checklist-icons) li[data-task="-"] > p > input:checked 
 }
 body:not(.encore-disable-checklist-icons):not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is([data-task="-"]), body:not(.encore-disable-checklist-icons):not(.tasks) .markdown-preview-view ul li[data-task="-"].task-list-item.is-checked, body:not(.encore-disable-checklist-icons):not(.tasks) li[data-task="-"].task-list-item.is-checked {
   color: var(--text-faint);
-  /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- false positive, Chromium supports this shorthand fully */
-  text-decoration: line-through solid var(--text-faint) 1px;
+  text-decoration: line-through;
 }
 body:not(.encore-disable-checklist-icons) {
   /* [*] Star */
@@ -2587,15 +2585,20 @@ body:not(.is-mobile):not(.encore-disable-clickability-fix) .cm-scroller {
   color: var(--interactive-accent);
 }
 
-.modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
-  /* stylelint-disable-next-line declaration-no-important -- Obsidian animates this opacity inline */
-  opacity: 1 !important;
+.modal-container.mod-dim:not(.is-being-dragged)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   backdrop-filter: var(--en-modal-backdrop);
   --en-opacity: 0.6;
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
+.modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+  background-color: transparent;
+}
 
-body.is-translucent .modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+body.is-translucent .modal-container.mod-dim:not(.is-being-dragged)::before {
   --en-opacity: 0.8;
 }
 
