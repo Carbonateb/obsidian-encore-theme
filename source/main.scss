@@ -40,6 +40,8 @@ body {
   --checklist-done-color: var(--color-base-50);
   --hr-thickness: 1px;
   --highlight-hue: 37;
+  --highlight-background: hsla(var(--highlight-hue), 100%, 30%, 0.5);
+  --en-highlight-color: hsl(var(--highlight-hue), 90%, 50%);
   --en-acrylic: blur(8px);
   --en-acrylic-opacity: 0.66;
   --en-modal-backdrop: blur(25px);
@@ -55,6 +57,7 @@ body {
   }
   &.theme-light {
     --hr-color: #00000090;
+    --highlight-background: hsla(var(--highlight-hue), 100%, 50%, 0.35);
   }
 }
 
@@ -177,26 +180,77 @@ body.encore-coloured-tooltip > .tooltip {
 }
 
 // Highlights
+@each $color in "red", "orange", "yellow", "green", "blue", "purple" {
+  .markdown-rendered mark[data-highlight="#{$color}"],
+  .cm-s-obsidian span.cm-highlight-#{$color},
+  .cm-s-obsidian .cm-highlight-color-widget[data-highlight="#{$color}"] {
+    --en-highlight-color: var(--color-#{$color});
+  }
+}
+
 .markdown-rendered mark,
 .cm-s-obsidian span.cm-formatting-highlight,
 .cm-s-obsidian span.cm-highlight,
+.cm-s-obsidian .cm-highlight-color-widget,
 .search-result-file-matched-text {
-  background-color: hsla(var(--highlight-hue), 100%, 30%, 0.5);
-  border-top: 1px solid hsla(var(--highlight-hue), 100%, 60%, 0.15);
-  border-bottom: 1px solid hsla(var(--highlight-hue), 100%, 20%, 1);
-  color: hsla(var(--highlight-hue), 100%, 92%, 1);
+  border-top: 1px solid color-mix(in oklch, var(--en-highlight-color) 25%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--en-highlight-color) 65%, var(--color-base-00));
 }
 
 body.encore-highlight-border {
   .markdown-rendered mark,
   .cm-s-obsidian span.cm-formatting-highlight,
   .cm-s-obsidian span.cm-highlight,
+  .cm-s-obsidian .cm-highlight-color-widget,
   .search-result-file-matched-text {
-    outline: 1px solid hsla(var(--highlight-hue), 90%, 50%, 0.85);
-    box-shadow: 0 0 10px hsla(var(--highlight-hue), 90%, 50%, 0.75);
+    border: 1px solid color-mix(in oklch, var(--en-highlight-color) 85%, transparent);
+    box-shadow: 0 0 10px color-mix(in oklch, var(--en-highlight-color) 75%, transparent);
     padding: 0 0.15em;
     border-radius: 0.2em;
-    border: none;
+  }
+
+  .cm-s-obsidian {
+    $hl-open: "span.cm-formatting-highlight:not(.cm-formatting-highlight-end)";
+    $hl-close: "span.cm-formatting-highlight.cm-formatting-highlight-end";
+    $hl-widget: ".cm-highlight-color-widget";
+    $hl-hidden: ".cm-widgetBuffer + span[contenteditable=\"false\"] + .cm-widgetBuffer";
+    $hl-glow: color-mix(in oklch, var(--en-highlight-color) 75%, transparent);
+
+    #{$hl-open},
+    #{$hl-widget},
+    span.cm-highlight:has(
+      + #{$hl-close},
+      + .cm-widgetBuffer + #{$hl-close},
+      + span.cm-highlight,
+      + #{$hl-hidden} + span.cm-highlight
+    ) {
+      border-inline-end: none;
+      padding-inline-end: 0;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    #{$hl-widget},
+    #{$hl-close},
+    #{$hl-open} + span.cm-highlight,
+    #{$hl-open} + .cm-widgetBuffer + span.cm-highlight,
+    #{$hl-widget} + span.cm-highlight,
+    #{$hl-widget} + .cm-widgetBuffer + span.cm-highlight,
+    span.cm-highlight + span.cm-highlight,
+    span.cm-highlight + #{$hl-hidden} + span.cm-highlight {
+      border-inline-start: none;
+      padding-inline-start: 0;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    // Prevent horizontal shadow overlap on merged inner highlight segments
+    #{$hl-widget},
+    span.cm-highlight:has(+ span.cm-highlight, + #{$hl-hidden} + span.cm-highlight),
+    span.cm-highlight + span.cm-highlight,
+    span.cm-highlight + #{$hl-hidden} + span.cm-highlight {
+      box-shadow: 0 -3px 8px -3px $hl-glow, 0 3px 8px -3px $hl-glow;
+    }
   }
 }
 
