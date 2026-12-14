@@ -495,16 +495,22 @@ body {
 }
 
 .workspace-leaf-resize-handle {
+  --divider-width: 0px;
+  --divider-color-hover: transparent;
   background-color: transparent;
-  border: none !important;
+  border: none;
   overflow: visible;
+}
+
+.workspace-leaf-resize-handle.is-active {
+  background-color: transparent;
 }
 
 .workspace-leaf-resize-handle {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: transparent !important;
+  background-color: transparent;
   min-width: 8px;
   min-height: 8px;
 }
@@ -519,7 +525,7 @@ body {
 }
 
 .workspace-leaf-resize-handle:hover::after {
-  background-color: var(--interactive-accent) !important;
+  background-color: var(--interactive-accent);
 }
 
 .workspace-leaf-resize-handle::after {
@@ -554,7 +560,7 @@ body {
 }
 body.is-translucent:not(.is-fullscreen) {
   --en-opacity: 0.5;
-  background-color: rgba(var(--grey-900-rgb), var(--en-opacity)) !important;
+  background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
 
 body.theme-light {
@@ -562,7 +568,7 @@ body.theme-light {
 }
 body.theme-light.is-translucent:not(.is-fullscreen) {
   --en-opacity: 0.2;
-  background-color: rgba(var(--grey-900-rgb), var(--en-opacity)) !important;
+  background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
 
 .workspace-split.mod-root,
@@ -651,7 +657,7 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content:not([
 [data-type=image],
 [data-type=style-settings],
 [data-type=excalidraw]) > .view-header {
-  position: relative !important;
+  position: relative;
 }
 
 .is-translucent:not(.is-fullscreen) .mod-root .workspace-leaf {
@@ -748,6 +754,7 @@ body.theme-light .mod-root .workspace-tab-header.is-active .workspace-tab-header
 .is-translucent:not(.is-fullscreen) .mod-left-split .workspace-tabs:not(.mod-top) .workspace-tab-header-container,
 .is-translucent:not(.is-fullscreen) .mod-right-split .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
   --en-opacity: 0.66;
+  /* stylelint-disable-next-line declaration-no-important -- beats Obsidian's own transparent !important on these */
   background-color: rgba(var(--grey-700-rgb), var(--en-opacity)) !important;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
@@ -756,7 +763,7 @@ body.theme-light .mod-root .workspace-tab-header.is-active .workspace-tab-header
   background-color: rgba(var(--grey-600-rgb), var(--en-opacity));
 }
 
-.workspace-leaf-content .view-content {
+.workspace-leaf-content .view-content:where(:not(.webviewer-content)) {
   padding: var(--size-4-3);
 }
 
@@ -1069,8 +1076,11 @@ body.is-mobile .workspace-drawer-header {
   --color-base-10: rgb(var(--grey-850-rgb));
   --color-base-20: rgb(var(--grey-800-rgb));
 }
+.is-mobile.theme-dark.encore-mobile-oled-mode {
+  --background-primary: #000;
+}
 .is-mobile.theme-dark.encore-mobile-oled-mode .mod-root .workspace-tab-container .workspace-leaf-content {
-  background-color: black;
+  background-color: #000;
 }
 
 .encore-mobile-translucency.is-mobile {
@@ -1276,6 +1286,7 @@ body:not(.encore-disable-checklist-icons) li[data-task="-"] > p > input:checked 
 }
 body:not(.encore-disable-checklist-icons):not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is([data-task="-"]), body:not(.encore-disable-checklist-icons):not(.tasks) .markdown-preview-view ul li[data-task="-"].task-list-item.is-checked, body:not(.encore-disable-checklist-icons):not(.tasks) li[data-task="-"].task-list-item.is-checked {
   color: var(--text-faint);
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- false positive, Chromium supports this shorthand fully */
   text-decoration: line-through solid var(--text-faint) 1px;
 }
 body:not(.encore-disable-checklist-icons) {
@@ -1471,7 +1482,7 @@ body:not(.encore-no-calendar) #calendar-container td > * {
   border-radius: 0;
 }
 body:not(.encore-no-calendar) #calendar-container td:hover > .day {
-  background-color: var(--background-modifier-active-hover) !important;
+  background-color: var(--background-modifier-active-hover);
 }
 body:not(.encore-no-calendar) #calendar-container .day {
   background-color: var(--background-primary);
@@ -1479,12 +1490,12 @@ body:not(.encore-no-calendar) #calendar-container .day {
 body:not(.encore-no-calendar) #calendar-container .day.has-note {
   background-color: var(--background-secondary-alt);
 }
-body:not(.encore-no-calendar) #calendar-container .day.today {
-  color: var(--color-accent) !important;
-}
 body:not(.encore-no-calendar) #calendar-container .day.active {
   background-color: var(--background-modifier-active-hover);
   color: var(--text-normal);
+}
+body:not(.encore-no-calendar) #calendar-container .day.today {
+  color: var(--color-accent);
 }
 
 body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] {
@@ -1495,10 +1506,12 @@ body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .v
 }
 body:not(.encore-no-excalidraw) .workspace-leaf-content[data-type=excalidraw] .view-header {
   z-index: 10;
-  background-color: rgba(255, 255, 255, 0.5) !important;
 }
-body:not(.encore-no-excalidraw).theme-dark .workspace-leaf-content[data-type=excalidraw] .view-header {
-  background-color: rgba(18, 18, 18, 0.5) !important;
+body:not(.encore-no-excalidraw):is(.theme-light, .theme-dark) .workspace-split .workspace-tab-container .workspace-leaf-content[data-type=excalidraw] > .view-header {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+body:not(.encore-no-excalidraw).theme-dark .workspace-split .workspace-tab-container .workspace-leaf-content[data-type=excalidraw] > .view-header {
+  background-color: rgba(18, 18, 18, 0.5);
 }
 body:not(.encore-no-excalidraw) .excalidraw-wrapper {
   background-color: transparent;
@@ -1630,7 +1643,7 @@ body.encore-fancy-headers .excalidraw .layer-ui__wrapper .layer-ui__wrapper__foo
   padding-top: 0;
 }
 .kanban-plugin .kanban-plugin__lane .kanban-plugin__grow-wrap > textarea, .kanban-plugin .kanban-plugin__lane .kanban-plugin__grow-wrap:after {
-  background-color: transparent !important;
+  background-color: transparent;
 }
 .kanban-plugin .kanban-plugin__lane button.kanban-plugin__new-item-button:not(:hover) {
   background-color: var(--background-secondary-alt);
@@ -1709,10 +1722,10 @@ body:not(.encore-no-makemd) .mk-file-context-file {
   background-color: var(--color-base-10);
 }
 .dataview.table-view-table > tbody > tr:hover {
-  background-color: var(--color-base-10) !important;
+  background-color: var(--color-base-10);
 }
 .dataview.table-view-table > tbody > tr:hover:nth-child(2n), .dataview.table-view-table > tbody > tr:nth-child(2n) {
-  background-color: var(--color-base-05) !important;
+  background-color: var(--color-base-05);
 }
 .dataview.table-view-table > tbody > tr > td {
   cursor: default;
@@ -1750,22 +1763,25 @@ body:not(.encore-no-makemd) .mk-file-context-file {
   transition: none;
   text-decoration: none;
   cursor: pointer;
-}
-.dataview.task-list-item:not(:has(.contains-task-list)),
-.dataview.task-list-basic-item:not(:has(.contains-task-list)) {
   display: flex;
+  flex-wrap: wrap;
 }
-.dataview.task-list-item:not(:has(.contains-task-list)) > input,
-.dataview.task-list-basic-item:not(:has(.contains-task-list)) > input {
+.dataview.task-list-item > input,
+.dataview.task-list-basic-item > input {
   margin-top: 0.4rem;
 }
-.dataview.task-list-item input,
-.dataview.task-list-basic-item input {
-  margin-left: 0 !important;
+.dataview.task-list-item > span,
+.dataview.task-list-basic-item > span {
+  flex: 1 1 0;
 }
 .dataview.task-list-item > .contains-task-list,
 .dataview.task-list-basic-item > .contains-task-list {
-  flex-grow: 1;
+  flex-basis: 100%;
+}
+
+ul > li.dataview.task-list-item input,
+ul > li.dataview.task-list-basic-item input {
+  margin-left: 0;
 }
 
 .dataview.task-list-item:hover,
@@ -1928,17 +1944,6 @@ body {
   --h4-color: rgba(var(--grey-100-rgb), 0.975);
 }
 
-body.encore-colors-custom {
-  --italic-color: var(--encore-custom-italic) !important;
-  --bold-color: var(--encore-custom-bold) !important;
-  --h1-color: var(--encore-custom-h1) !important;
-  --h2-color: var(--encore-custom-h2) !important;
-  --h3-color: var(--encore-custom-h3) !important;
-  --h4-color: var(--encore-custom-h4) !important;
-  --h5-color: var(--encore-custom-h5) !important;
-  --h6-color: var(--encore-custom-h6) !important;
-}
-
 body.encore-theme-dark-cobalt.theme-dark {
   --grey-50-rgb: 255, 255, 255;
   --grey-100-rgb: 235, 240, 246;
@@ -2022,6 +2027,7 @@ body.encore-theme-dark-iron.theme-dark {
   --color-yellow: #abe667;
   --color-cyan: #2abbdf;
   --color-blue: #5c87ff;
+  --color-purple: #b07aff;
 }
 body.encore-theme-dark-iron.theme-dark.encore-colors-colorful {
   --highlight-hue: 30;
@@ -2137,6 +2143,7 @@ body.encore-theme-dark-atom.theme-dark {
   --color-yellow: #e5c07b;
   --color-cyan: #56b6c2;
   --color-blue: #61afef;
+  --color-purple: #c678dd;
 }
 body.encore-theme-dark-atom.theme-dark.encore-colors-colorful {
   --bold-color: var(--color-blue);
@@ -2171,6 +2178,7 @@ body.encore-theme-light-atom.theme-light {
   --color-yellow: #d3a95c;
   --color-cyan: #42abb9;
   --color-blue: #469de4;
+  --color-purple: #a626a4;
   --bold-color: var(--color-blue);
   --italic-color: var(--color-green);
   --highlight-hue: 37;
@@ -2256,7 +2264,7 @@ body.encore-theme-dark-rgb.theme-dark .prompt::before {
   left: 0;
   right: 0;
   height: 30px;
-  background-color: red;
+  background-color: #f00;
   background-image: var(--rainbow-gradient);
   animation: pan-right 5s linear infinite forwards;
   filter: blur(60px);
@@ -2268,7 +2276,7 @@ body.encore-theme-dark-rgb.theme-dark .prompt::after {
   left: 0;
   right: 0;
   height: 10px;
-  background-color: red;
+  background-color: #f00;
   background-image: var(--rainbow-gradient);
   animation: pan-right 5s linear infinite forwards;
   filter: blur(15px);
@@ -2348,10 +2356,11 @@ body.encore-theme-dark-materialocean.theme-dark {
   --accent-l: 63%;
   --color-red: #bf616a;
   --color-green: #a3be8c;
-  --color-orange: #b48ead;
+  --color-orange: #d08770;
   --color-yellow: #ebcb8b;
   --color-cyan: #88c0d0;
   --color-blue: #81a1c1;
+  --color-purple: #b48ead;
 }
 body.encore-theme-dark-materialocean.theme-dark.encore-colors-colorful {
   --highlight-hue: 355;
@@ -2362,7 +2371,7 @@ body.encore-theme-dark-materialocean.theme-dark.encore-colors-colorful {
   --h3-color: var(--color-blue);
   --h4-color: var(--color-cyan);
   --h5-color: var(--color-yellow);
-  --h6-color: var(--color-orange);
+  --h6-color: var(--color-purple);
 }
 
 body.encore-theme-dark-flexoki.theme-dark {
@@ -2487,12 +2496,13 @@ body.encore-theme-light-sterling.theme-light {
   --accent-h: 165;
   --accent-s: 74%;
   --accent-l: 52%;
-  --color-red: #df2a51;
-  --color-green: #2adfb2;
-  --color-orange: #ff9b7c;
-  --color-yellow: #abe667;
-  --color-cyan: #2abbdf;
-  --color-blue: #5c87ff;
+  --color-red: #d9264d;
+  --color-green: #0f9e7a;
+  --color-orange: #d9663d;
+  --color-yellow: #c29600;
+  --color-cyan: #0e8eb0;
+  --color-blue: #3662e8;
+  --color-purple: #7c4dff;
 }
 body.encore-theme-light-sterling.encore-colors-colorful {
   --highlight-hue: 30;
@@ -2506,11 +2516,24 @@ body.encore-theme-light-sterling.encore-colors-colorful {
   --h6-color: #f88773;
 }
 
+body.encore-colors-custom:is(.theme-light, .theme-dark) {
+  --italic-color: var(--encore-custom-italic);
+  --bold-color: var(--encore-custom-bold);
+  --h1-color: var(--encore-custom-h1);
+  --h2-color: var(--encore-custom-h2);
+  --h3-color: var(--encore-custom-h3);
+  --h4-color: var(--encore-custom-h4);
+  --h5-color: var(--encore-custom-h5);
+  --h6-color: var(--encore-custom-h6);
+}
+
 body {
   --checklist-done-decoration: none;
   --checklist-done-color: var(--color-base-50);
   --hr-thickness: 1px;
   --highlight-hue: 37;
+  --highlight-background: hsla(var(--highlight-hue), 100%, 30%, 0.5);
+  --en-highlight-color: hsl(var(--highlight-hue), 90%, 50%);
   --en-acrylic: blur(8px);
   --en-acrylic-opacity: 0.66;
   --en-modal-backdrop: blur(25px);
@@ -2524,6 +2547,7 @@ body.theme-dark {
 }
 body.theme-light {
   --hr-color: #00000090;
+  --highlight-background: hsla(var(--highlight-hue), 100%, 50%, 0.35);
 }
 
 :root {
@@ -2559,28 +2583,20 @@ body:not(.is-mobile):not(.encore-disable-clickability-fix) .cm-scroller {
   overflow-x: hidden;
 }
 
-.workspace-leaf-content[data-mode=preview] .view-action:first-child {
+.workspace-leaf-content[data-mode=preview] .view-action > .lucide-edit-3 {
   color: var(--interactive-accent);
 }
 
-body:not(.is-translucent) .modal-bg {
-  opacity: 0;
-}
-body:not(.is-translucent) .modal-container.mod-dim .modal-bg {
-  backdrop-filter: var(--en-modal-backdrop);
+.modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+  /* stylelint-disable-next-line declaration-no-important -- Obsidian animates this opacity inline */
   opacity: 1 !important;
+  backdrop-filter: var(--en-modal-backdrop);
   --en-opacity: 0.6;
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
 
-body.is-translucent .modal-bg {
-  opacity: 0;
-}
-body.is-translucent .modal-container.mod-dim .modal-bg {
-  backdrop-filter: var(--en-modal-backdrop);
-  opacity: 1 !important;
+body.is-translucent .modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
   --en-opacity: 0.8;
-  background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
 
 .empty-state::before {
@@ -2618,7 +2634,7 @@ body > .tooltip {
   border: 1px solid var(--tooltip-edge-colour);
   background-color: var(--background-primary);
   color: var(--text-normal);
-  animation: tooltip-appear 150ms ease-out !important;
+  animation: tooltip-appear 150ms ease-out;
   padding: 6px 8px;
   border-radius: 8px;
 }
@@ -2639,27 +2655,94 @@ body.encore-coloured-tooltip > .tooltip {
   --tooltip-edge-colour: var(--color-accent);
 }
 
+.markdown-rendered mark[data-highlight=red],
+.cm-s-obsidian span.cm-highlight-red,
+.cm-s-obsidian .cm-highlight-color-widget[data-highlight=red] {
+  --en-highlight-color: var(--color-red);
+}
+
+.markdown-rendered mark[data-highlight=orange],
+.cm-s-obsidian span.cm-highlight-orange,
+.cm-s-obsidian .cm-highlight-color-widget[data-highlight=orange] {
+  --en-highlight-color: var(--color-orange);
+}
+
+.markdown-rendered mark[data-highlight=yellow],
+.cm-s-obsidian span.cm-highlight-yellow,
+.cm-s-obsidian .cm-highlight-color-widget[data-highlight=yellow] {
+  --en-highlight-color: var(--color-yellow);
+}
+
+.markdown-rendered mark[data-highlight=green],
+.cm-s-obsidian span.cm-highlight-green,
+.cm-s-obsidian .cm-highlight-color-widget[data-highlight=green] {
+  --en-highlight-color: var(--color-green);
+}
+
+.markdown-rendered mark[data-highlight=blue],
+.cm-s-obsidian span.cm-highlight-blue,
+.cm-s-obsidian .cm-highlight-color-widget[data-highlight=blue] {
+  --en-highlight-color: var(--color-blue);
+}
+
+.markdown-rendered mark[data-highlight=purple],
+.cm-s-obsidian span.cm-highlight-purple,
+.cm-s-obsidian .cm-highlight-color-widget[data-highlight=purple] {
+  --en-highlight-color: var(--color-purple);
+}
+
 .markdown-rendered mark,
 .cm-s-obsidian span.cm-formatting-highlight,
 .cm-s-obsidian span.cm-highlight,
+.cm-s-obsidian .cm-highlight-color-widget,
 .search-result-file-matched-text {
-  background-color: hsla(var(--highlight-hue), 100%, 30%, 0.5);
-  border-top: 1px solid hsla(var(--highlight-hue), 100%, 60%, 0.15);
-  border-bottom: 1px solid hsla(var(--highlight-hue), 100%, 20%, 1);
-  color: hsla(var(--highlight-hue), 100%, 92%, 1);
+  border-top: 1px solid color-mix(in oklch, var(--en-highlight-color) 25%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--en-highlight-color) 65%, var(--color-base-00));
 }
 
+/* stylelint-disable selector-pseudo-class-disallowed-list */
 body.encore-highlight-border .markdown-rendered mark,
 body.encore-highlight-border .cm-s-obsidian span.cm-formatting-highlight,
 body.encore-highlight-border .cm-s-obsidian span.cm-highlight,
+body.encore-highlight-border .cm-s-obsidian .cm-highlight-color-widget,
 body.encore-highlight-border .search-result-file-matched-text {
-  outline: 1px solid hsla(var(--highlight-hue), 90%, 50%, 0.85);
-  box-shadow: 0 0 10px hsla(var(--highlight-hue), 90%, 50%, 0.75);
+  border: 1px solid color-mix(in oklch, var(--en-highlight-color) 85%, transparent);
+  box-shadow: 0 0 10px color-mix(in oklch, var(--en-highlight-color) 75%, transparent);
   padding: 0 0.15em;
   border-radius: 0.2em;
-  border: none;
+}
+body.encore-highlight-border .cm-s-obsidian span.cm-formatting-highlight:not(.cm-formatting-highlight-end),
+body.encore-highlight-border .cm-s-obsidian .cm-highlight-color-widget,
+body.encore-highlight-border .cm-s-obsidian span.cm-highlight:has(+ span.cm-formatting-highlight.cm-formatting-highlight-end,
++ .cm-widgetBuffer + span.cm-formatting-highlight.cm-formatting-highlight-end,
++ span.cm-highlight,
++ .cm-widgetBuffer + span[contenteditable=false] + .cm-widgetBuffer + span.cm-highlight) {
+  border-inline-end: none;
+  padding-inline-end: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+body.encore-highlight-border .cm-s-obsidian .cm-highlight-color-widget,
+body.encore-highlight-border .cm-s-obsidian span.cm-formatting-highlight.cm-formatting-highlight-end,
+body.encore-highlight-border .cm-s-obsidian span.cm-formatting-highlight:not(.cm-formatting-highlight-end) + span.cm-highlight,
+body.encore-highlight-border .cm-s-obsidian span.cm-formatting-highlight:not(.cm-formatting-highlight-end) + .cm-widgetBuffer + span.cm-highlight,
+body.encore-highlight-border .cm-s-obsidian .cm-highlight-color-widget + span.cm-highlight,
+body.encore-highlight-border .cm-s-obsidian .cm-highlight-color-widget + .cm-widgetBuffer + span.cm-highlight,
+body.encore-highlight-border .cm-s-obsidian span.cm-highlight + span.cm-highlight,
+body.encore-highlight-border .cm-s-obsidian span.cm-highlight + .cm-widgetBuffer + span[contenteditable=false] + .cm-widgetBuffer + span.cm-highlight {
+  border-inline-start: none;
+  padding-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+body.encore-highlight-border .cm-s-obsidian .cm-highlight-color-widget,
+body.encore-highlight-border .cm-s-obsidian span.cm-highlight:has(+ span.cm-highlight, + .cm-widgetBuffer + span[contenteditable=false] + .cm-widgetBuffer + span.cm-highlight),
+body.encore-highlight-border .cm-s-obsidian span.cm-highlight + span.cm-highlight,
+body.encore-highlight-border .cm-s-obsidian span.cm-highlight + .cm-widgetBuffer + span[contenteditable=false] + .cm-widgetBuffer + span.cm-highlight {
+  box-shadow: 0 -3px 8px -3px color-mix(in oklch, var(--en-highlight-color) 75%, transparent), 0 3px 8px -3px color-mix(in oklch, var(--en-highlight-color) 75%, transparent);
 }
 
+/* stylelint-enable selector-pseudo-class-disallowed-list */
 body:not(.is-mobile) .prompt {
   background-color: transparent;
   border: none;
@@ -2682,7 +2765,7 @@ body:not(.is-mobile) .prompt > .prompt-input-container {
 body:not(.is-mobile) .prompt > .prompt-input-container > .prompt-input {
   background-color: transparent;
   font-size: 3rem;
-  border-bottom: none !important;
+  border-bottom: none;
   height: auto;
 }
 body:not(.is-mobile) .prompt > .prompt-results {
@@ -2724,13 +2807,16 @@ body:not(.is-mobile) .prompt > .prompt-instructions {
 }
 .modal .vertical-tab-header {
   background-color: rgb(var(--grey-700-rgb));
-  border-right: none !important;
 }
 .modal .vertical-tab-header .vertical-tab-header-group-title {
   font-size: 1.33rem;
 }
 .modal .vertical-tab-content {
   background-color: transparent;
+}
+
+.modal.mod-settings .vertical-tab-header {
+  border-inline-end: none;
 }
 
 .setting-item {
@@ -2748,8 +2834,9 @@ body:not(.is-mobile) .prompt > .prompt-instructions {
   color: rgba(var(--grey-400-rgb), var(--en-opacity));
 }
 
-.style-settings-container {
-  padding-left: 20px !important;
+.style-settings-container,
+.style-settings-heading[data-level] + .style-settings-container {
+  padding-left: 20px;
 }
 
 .markdown-source-view.mod-cm6 .cm-embed-block:hover {
