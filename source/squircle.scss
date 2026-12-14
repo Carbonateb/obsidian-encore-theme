@@ -16,10 +16,32 @@
   corner-shape: squircle;
 }
 
+// Obsidian 1.15 gives these a slightly squarer corner of its own
+.menu-item,
+.clickable-icon {
+  corner-shape: squircle;
+}
+
 // Obsidian's radius scale, and the variables it sets to fixed sizes.
 // Ones Obsidian derives from these (callouts, code, menus, modals, buttons on
 // macOS...) follow automatically.
 body {
+  // ...and these, through variables
+  --corner-shape: squircle;
+  --button-corner-shape: squircle;
+  --input-corner-shape: squircle;
+  --menu-corner-shape: squircle;
+  --tab-corner-shape: squircle;
+  --notice-corner-shape: squircle;
+  --tooltip-corner-shape: squircle;
+  --embed-actions-corner-shape: squircle;
+  --metadata-property-corner-shape: squircle;
+  --metadata-property-corner-shape-hover: squircle;
+  --metadata-property-corner-shape-focus: squircle;
+  --tab-switcher-preview-corner-shape: squircle;
+  --bases-cards-corner-shape: squircle;
+  --bases-kanban-card-corner-shape: squircle;
+
   --radius-s: 7px;
   --radius-m: 14px;
   --radius-l: 22px;

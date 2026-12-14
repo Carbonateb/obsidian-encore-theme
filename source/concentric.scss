@@ -1,0 +1,100 @@
+@import "variables.scss";
+
+// Concentric corners
+// ===============================================
+// When a rounded shape sits inside another one, near its corner, the two
+// curves should run parallel, with the same gap all the way round. For
+// circles the inner radius is simply the outer one minus the gap. A squircle
+// curve is shallower, so its radius has to shrink faster: matching the 45°
+// points (see squircle.scss) gives outer - 1.84 × gap. A 29.5px panel corner
+// with a 4px gap wants a 22px corner inside it, not 25.5px.
+//
+// Where an inner shape is too short for that radius, it becomes a capsule
+// instead. A round capsule's curve is much deeper than a squircle's, so it
+// nests well with a far smaller radius (outer × 0.54 - gap, which is 12px for
+// a 4px gap in a panel corner).
+
+@function concentric($outer, $gap) {
+  @return calc(#{$outer} - #{$gap * 1.84});
+}
+
+$gap: 4px; // Space between panels, and around the status bar and tabs
+$menu-padding: 7px; // Space around Obsidian's menu items
+
+body {
+  // Menus get their radius from their items', so the two stay concentric.
+  --menu-radius: calc(var(--radius-s) + #{$menu-padding * 1.84});
+}
+
+// The status bar sits in the window's (or the right panel's) bottom-right
+// corner. It's too short for a 22px squircle corner, so it's a round capsule.
+.status-bar {
+  border-radius: 999px;
+  corner-shape: round;
+}
+
+// Floating tab bar (Fancy View Headers): the tabs sit inside the panel's top
+// edge, so they get the same gap from its side as from its top, and the tab in
+// the top-left corner follows the panel's curve.
+body.encore-fancy-headers:not(.is-phone)
+  .mod-root
+  .workspace-tabs:not(.mod-stacked)
+  > .workspace-tab-header-container {
+  padding-inline-end: $gap;
+}
+
+// Obsidian pads the top-left tab bar to make room for the window buttons
+body.encore-fancy-headers:not(.is-phone)
+  .mod-root
+  .workspace-tabs:not(.mod-stacked, .mod-top-left-space)
+  > .workspace-tab-header-container {
+  padding-inline-start: $gap;
+}
+
+body.encore-fancy-headers:not(.is-phone)
+  .mod-root
+  .workspace-tabs:not(.mod-stacked, .mod-top-left-space)
+  .workspace-tab-header:first-child {
+  &,
+  .workspace-tab-header-inner {
+    border-start-start-radius: concentric(var(--en-panel-radius), $gap);
+  }
+}
+
+// The top-left corner of the window, when the left sidebar is closed. macOS
+// puts the window buttons there, over the floating tab bar, but the ribbon
+// pushes the panel 44px to the right, so its corner used to run right through
+// the buttons. Instead the ribbon becomes part of that panel: the window
+// buttons sit inside one panel whose corner is the window's own corner.
+body.encore-fancy-headers.mod-macos:not(.is-fullscreen, .is-mobile) {
+  // The ribbon normally starts below the tab bar, leaving room for the window
+  // buttons. It reaches the top instead, and keeps its icons where they were.
+  .side-dock-ribbon.mod-primary.is-collapsed {
+    --en-opacity: 1;
+    margin-top: 0;
+    padding-top: calc(var(--header-height) + 8px);
+    // Obsidian paints this ribbon with a stronger selector, so the panel's
+    // colour goes on top as an image
+    background-image: linear-gradient($grey-800, $grey-800);
+    border-start-start-radius: var(--en-panel-radius);
+    border-end-start-radius: var(--en-panel-radius);
+  }
+
+  .side-dock-ribbon.mod-primary.is-collapsed ~ .mod-root {
+    // (the first child is a resize handle, an <hr>)
+    &.mod-vertical > div.workspace-tabs:first-of-type,
+    &.mod-vertical > div.workspace-split.mod-horizontal:first-of-type > .workspace-tabs,
+    &.mod-horizontal > .workspace-tabs {
+      .workspace-leaf,
+      .workspace-leaf-content {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+      }
+    }
+  }
+}
+
+body.theme-light.encore-fancy-headers.mod-macos:not(.is-fullscreen, .is-mobile)
+  .side-dock-ribbon.mod-primary.is-collapsed {
+  background-image: linear-gradient($grey-900, $grey-900);
+}
