@@ -27,7 +27,11 @@ Contributors' PRs often edit `theme.css` directly. Port those changes into `sour
 
 `npm run lint` compiles `source/` to `build/lint.css` and runs the same stylelint checks as Obsidian's community directory review ([stylelint-config-obsidianmd](https://github.com/obsidianmd/stylelint-config)). The `Lint theme CSS` workflow runs it on every PR and push to `main`, and fails on any warning. `.stylelintrc.mjs` explains how it matches the review: only Obsidian's own rules, with browser support checked against `minAppVersion` in `manifest.json`.
 
-Where a warning can't be fixed sensibly, silence it on that line with a reason, e.g. `/* stylelint-disable-next-line declaration-no-important -- Obsidian sets this inline */`. Use `/* */` comments, since Sass drops `//` ones. As of 2.13.0 the remaining cases are Obsidian's own `!important` or inline styles, a false positive on the `text-decoration` shorthand, and `:has()` in the optional highlight borders.
+The review ignores `stylelint-disable` comments, so a silenced warning still shows up there. `npm run lint:review` shows exactly what the review will report. Comments are fine for warnings that really can't be avoided, as long as they give a reason, e.g. `/* stylelint-disable-next-line declaration-no-important -- reason */` (use `/* */`, since Sass drops `//` comments). As of 2.13.1 the only ones left are the two `:has()` selectors for the optional highlight borders. Tricks that avoided the others:
+
+- Obsidian's own `!important` on a background colour: paint the colour as `background-image: linear-gradient(c, c)` instead.
+- An inline style set by Obsidian (the modal backdrop's opacity): style a pseudo-element on the parent instead.
+- `text-decoration` with a colour, style or thickness is flagged as only partly supported (a false positive). Plain `text-decoration: line-through` is fine.
 
 ## Inspecting a running Obsidian (DevTools from the terminal)
 
