@@ -113,6 +113,7 @@ body:not(.is-mobile):not(.encore-disable-clickability-fix) {
 
 // Blurred modals
 .modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+  opacity: 1 !important; // Keep the blur opaque so note text doesn't show through
   backdrop-filter: var(--en-modal-backdrop);
   --en-opacity: 0.6;
   background-color: $grey-900;
@@ -194,7 +195,7 @@ body.encore-coloured-tooltip > .tooltip {
 .cm-s-obsidian .cm-highlight-color-widget,
 .search-result-file-matched-text {
   border-top: 1px solid color-mix(in oklch, var(--en-highlight-color) 25%, transparent);
-  border-bottom: 1px solid color-mix(in oklch, var(--en-highlight-color) 65%, var(--color-base-00));
+  border-bottom: 1px solid color-mix(in oklab, var(--en-highlight-color) 65%, var(--color-base-00));
 }
 
 body.encore-highlight-border {
