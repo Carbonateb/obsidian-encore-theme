@@ -17,7 +17,7 @@ Notes on working on the theme, including how to test changes in a running Obsidi
 ## Releasing
 
 1. `npm run build`, and enter the new version when prompted. This compiles `theme.css`, prepends the Style Settings YAML, copies it to `obsidian.css` (legacy), and bumps `manifest.json`.
-2. Commit and push to `main`. Obsidian's theme store reads `manifest.json` and `theme.css` from `main`, so pushing *is* the release. There are no tags or GitHub releases.
+2. Commit and push to `main`. The `Release Obsidian theme` workflow (`.github/workflows/release.yml`) sees the new version in `manifest.json` and publishes a GitHub release tagged with it (no `v` prefix), with `manifest.json` and `theme.css` attached. Obsidian's community directory installs from that release, not from `main`. Since November 2026 a theme whose manifest version has no matching release is delisted. If the workflow fails, run it again from the Actions tab (it has a manual trigger), and check the listing at https://community.obsidian.md/account/themes.
 
 Before releasing, check that `git diff theme.css` only contains the changes you meant to make. Newer Sass versions emit declarations that come after nested rules into a separate block, which reorders the CSS. Keep declarations above nested rules in `.scss` files so the output stays stable. As of 2.11.1, the source compiles to exactly the released CSS with Sass 1.109.
 
