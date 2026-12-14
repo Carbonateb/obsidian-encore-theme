@@ -49,7 +49,7 @@ body:not(.encore-no-calendar) #calendar-container {
 			border-radius: 0;
 		}
 		&:hover>.day {
-			background-color: var(--background-modifier-active-hover) !important;
+			background-color: var(--background-modifier-active-hover);
 		}
 	}
 	
@@ -59,11 +59,12 @@ body:not(.encore-no-calendar) #calendar-container {
 	.day.has-note {
 		background-color: var(--background-secondary-alt);
 	}
-	.day.today {
-		color: var(--color-accent) !important;
-	}
 	.day.active {
 		background-color: var(--background-modifier-active-hover);
 		color: var(--text-normal);
+	}
+	// After .day.active, so today keeps the accent colour when it's selected
+	.day.today {
+		color: var(--color-accent);
 	}
 }

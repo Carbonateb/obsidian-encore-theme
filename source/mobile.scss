@@ -29,10 +29,10 @@ body.is-mobile {
 	--color-base-20: rgb(var(--grey-800-rgb)); // Main background
 	
 	&.encore-mobile-oled-mode {
-		--background-primary: black;
+		--background-primary: #000;
 
 		.mod-root .workspace-tab-container .workspace-leaf-content {
-			background-color: black;
+			background-color: #000;
 		}
 	}
 }

@@ -20,7 +20,7 @@ body {
 
   &.is-translucent:not(.is-fullscreen) {
     --en-opacity: 0.5;
-    background-color: $grey-900 !important;
+    background-color: $grey-900;
   }
 }
 
@@ -28,7 +28,7 @@ body.theme-light {
   background-color: $grey-600;
   &.is-translucent:not(.is-fullscreen) {
     --en-opacity: 0.2;
-    background-color: $grey-900 !important;
+    background-color: $grey-900;
   }
 }
 
@@ -157,7 +157,7 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
       [data-type="excalidraw"]
     )
     > .view-header {
-    position: relative !important;
+    position: relative;
   }
 }
 
@@ -263,6 +263,7 @@ body.theme-light {
     .workspace-tabs:not(.mod-top)
     .workspace-tab-header-container {
     --en-opacity: 0.66;
+    /* stylelint-disable-next-line declaration-no-important -- beats Obsidian's own transparent !important on these */
     background-color: $grey-700 !important;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 

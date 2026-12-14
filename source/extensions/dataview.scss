@@ -52,11 +52,11 @@
   > tbody > tr {
     background-color: var(--color-base-10);
     &:hover {
-      background-color: var(--color-base-10) !important;
+      background-color: var(--color-base-10);
     }
     &:hover:nth-child(2n),
     &:nth-child(2n) {
-      background-color: var(--color-base-05) !important;
+      background-color: var(--color-base-05);
     }
 
     > td {
@@ -103,22 +103,30 @@
   text-decoration: none;
   cursor: pointer;
   
-  // Fix for long checklist items (only works when it has no sub-items)
-  &:not(:has(.contains-task-list)) {
-    display: flex;
-    
-    >input {
-      margin-top: 0.4rem;
-    }
+  // Fix for long checklist items: the text wraps beside the checkbox instead
+  // of under it, and sub-items wrap onto their own line
+  display: flex;
+  flex-wrap: wrap;
+
+  >input {
+    margin-top: 0.4rem;
   }
-  
-  input {
-    margin-left: 0 !important;
+
+  // A zero basis keeps long text next to the checkbox rather than wrapping
+  // the whole text onto a new line
+  >span {
+    flex: 1 1 0;
   }
-  
+
   >.contains-task-list {
-    flex-grow: 1;
+    flex-basis: 100%;
   }
+}
+
+// More specific than Obsidian's own checkbox margins
+ul > li.dataview.task-list-item input,
+ul > li.dataview.task-list-basic-item input {
+  margin-left: 0;
 }
 
 // Hovered checklist items

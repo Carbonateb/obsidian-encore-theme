@@ -17,16 +17,16 @@ body:not(.encore-no-excalidraw) {
 		
 		.view-header {
 			z-index: 10;
-			background-color: rgba(255, 255, 255, 0.5) !important;
 		}
 	}
 	
-	&.theme-dark {
-		.workspace-leaf-content[data-type='excalidraw'] {
-			.view-header {
-				background-color: rgba(18, 18, 18, 0.5) !important;
-			}
-		}
+	// The selectors are long so they outrank the fancy header colours in
+	// workspace.scss and the themes
+	&:is(.theme-light, .theme-dark) .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
+		background-color: rgba(255, 255, 255, 0.5);
+	}
+	&.theme-dark .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
+		background-color: rgba(18, 18, 18, 0.5);
 	}
 	
 	.excalidraw-wrapper {
