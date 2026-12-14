@@ -1,0 +1,35 @@
+name: Release Obsidian theme
+
+# Obsidian's community directory only installs a theme version that has a
+# GitHub release tagged exactly like manifest.json's version (no "v" prefix),
+# with manifest.json and theme.css attached. This creates that release whenever
+# a push to main changes the version.
+
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create release for the manifest version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version manifest.json)
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "Release $version already exists, nothing to do."
+            exit 0
+          fi
+          gh release create "$version" manifest.json theme.css \
+            --title "$version" \
+            --target "$GITHUB_SHA" \
+            --generate-notes
