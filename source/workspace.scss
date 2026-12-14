@@ -273,7 +273,7 @@ body.theme-light {
 }
 
 // Minor tweak to padding (mostly affects plugins like calendar)
-.workspace-leaf-content .view-content {
+.workspace-leaf-content .view-content:where(:not(.webviewer-content)) {
   padding: var(--size-4-3);
 }
 

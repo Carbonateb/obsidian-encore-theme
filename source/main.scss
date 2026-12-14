@@ -103,37 +103,19 @@ body:not(.is-mobile):not(.encore-disable-clickability-fix) {
 
 // Highlight button when in reading view
 .workspace-leaf-content[data-mode="preview"] {
-  .view-action:first-child {
+  .view-action:has(.lucide-edit-3) {
     color: var(--interactive-accent);
   }
 }
 
 // Blurred modals
-body:not(.is-translucent) {
-  // Only one modal dimmer at once
-  .modal-bg {
-    opacity: 0;
-  }
-  // Blur modal background
-  .modal-container.mod-dim .modal-bg {
-    backdrop-filter: var(--en-modal-backdrop);
-    opacity: 1 !important;
-    --en-opacity: 0.6;
-    background-color: $grey-900;
-  }
+.modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+  backdrop-filter: var(--en-modal-backdrop);
+  --en-opacity: 0.6;
+  background-color: $grey-900;
 }
-body.is-translucent {
-  // Only one modal dimmer at once
-  .modal-bg {
-    opacity: 0;
-  }
-  // Blur modal background
-  .modal-container.mod-dim .modal-bg {
-    backdrop-filter: var(--en-modal-backdrop);
-    opacity: 1 !important;
-    --en-opacity: 0.8;
-    background-color: $grey-900;
-  }
+body.is-translucent .modal-container.mod-dim:not(.is-being-dragged) .modal-bg {
+  --en-opacity: 0.8;
 }
 
 // Fancy empty state
