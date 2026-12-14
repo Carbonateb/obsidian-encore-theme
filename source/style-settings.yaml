@@ -145,10 +145,10 @@ settings:
   -
     id: encore-translucency-image
     title: Background Image
-    description: Used when "Translucency Background" is set to "Custom Image". Must be formatted as url("YOUR URL HERE")
+    description: Used when "Translucency Background" is set to "Custom Image". Must be formatted as url("YOUR URL HERE"), for example url("https://images.unsplash.com/photo-1707494966495-a2cc8c1dac1f?w=1935")
     type: variable-text
     quotes: false
-    default: url("https://images.unsplash.com/photo-1707494966495-a2cc8c1dac1f?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+    default: none
   -
     id: encore-translucency-blur-amount
     title: Image Blur Amount
