@@ -48,7 +48,7 @@ body.theme-light {
 .mod-root .workspace-tab-container .workspace-leaf-content {
   --en-opacity: 1;
   background-color: $grey-800;
-  border-radius: var(--tab-radius);
+  border-radius: var(--en-panel-radius);
 
   // Canvas
   .canvas-wrapper {
@@ -64,7 +64,7 @@ body.theme-light {
   .mod-root .workspace-tab-container .workspace-leaf-content {
     --en-opacity: 1;
     background-color: $grey-900;
-    border-radius: var(--tab-radius);
+    border-radius: var(--en-panel-radius);
 
     // Canvas
     .canvas-wrapper {
@@ -164,7 +164,7 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
 .is-translucent:not(.is-fullscreen) {
   .mod-root .workspace-leaf {
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
-    // border-radius: var(--tab-radius);
+    border-radius: var(--en-panel-radius);
   }
   .mod-root .workspace-tab-container {
     overflow: visible;
