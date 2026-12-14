@@ -84,13 +84,45 @@ body.theme-light.encore-fancy-headers
     background-color: $grey-900;
   }
 }
+// Views that make room for the floating header. Others get a normal one, so
+// plugins and new core views (e.g. Bases) don't end up hidden under it (#41, #48)
+$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"], [data-type="image"], [data-type="style-settings"], [data-type="excalidraw"]';
+
+// Content also flows under the main area's tab bar. The tab bar floats over the
+// note, and the view header grows upwards behind it, so the whole top is one
+// frosted surface with a single backdrop blur. Phones have no tab bar.
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --en-tab-bar-height: var(--header-height);
+  position: relative;
+
+  > .workspace-tab-header-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    height: var(--en-tab-bar-height);
+  }
+
+  // Views without a floating header start below the tab bar instead
+  .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) {
+    padding-top: var(--en-tab-bar-height);
+  }
+}
+
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
+  // How much of the top the floating header (and tab bar, if any) covers
+  --en-fancy-header-offset: calc(var(--header-height) + var(--en-tab-bar-height, 0px));
   position: relative;
 
   > .view-header {
     position: absolute;
+    top: 0;
     left: 0;
     right: 0;
+    box-sizing: border-box;
+    height: var(--en-fancy-header-offset);
+    padding-top: var(--en-tab-bar-height, 0px);
     // right: 10px;
     --en-opacity: var(--en-acrylic-opacity);
     background-color: $grey-800; // * Should be same as .workspace-leaf-content
@@ -101,23 +133,23 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
 
   // Markdown edit view
   > .view-content > div > div > .cm-scroller {
-    padding-top: calc(var(--header-height) + 32px);
+    padding-top: calc(var(--en-fancy-header-offset) + 32px);
   }
 
   // iframes for PDF reader (and possibly other things)
   > .view-content > iframe {
-    padding-top: var(--header-height);
+    padding-top: var(--en-fancy-header-offset);
   }
 
   // Markdown reading view
   .markdown-reading-view > .markdown-preview-view {
     // Keep the usual top margin as well, like the edit view does (#41)
-    padding-top: calc(var(--header-height) + 32px);
+    padding-top: calc(var(--en-fancy-header-offset) + 32px);
   }
 
   // Graph view
   .graph-controls {
-    margin-top: var(--header-height);
+    margin-top: var(--en-fancy-header-offset);
     background-color: $grey-700;
     border: none;
     box-shadow: none;
@@ -126,7 +158,7 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
   // Canvas
   .canvas-wrapper {
     .canvas-controls {
-      margin-top: var(--header-height);
+      margin-top: var(--en-fancy-header-offset);
     }
 
     .markdown-preview-view {
@@ -136,28 +168,18 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
 
   // Media viewer
   &[data-type="image"] > .view-content {
-    padding-top: var(--header-height);
+    padding-top: var(--en-fancy-header-offset);
   }
 
   // Style settings page
   &[data-type="style-settings"] > .view-content {
-    padding-top: var(--header-height);
+    padding-top: var(--en-fancy-header-offset);
   }
 
-  // Views that don't make room for the floating header get a normal one instead,
-  // so plugins and new core views (e.g. Bases) don't end up hidden under it (#41, #48)
-  &:not(
-      [data-type="markdown"],
-      [data-type="canvas"],
-      [data-type="graph"],
-      [data-type="localgraph"],
-      [data-type="pdf"],
-      [data-type="image"],
-      [data-type="style-settings"],
-      [data-type="excalidraw"]
-    )
-    > .view-header {
+  &:not(#{$fancy-header-views}) > .view-header {
     position: relative;
+    height: var(--header-height);
+    padding-top: 0;
   }
 }
 
