@@ -23,6 +23,12 @@ Before releasing, check that `git diff theme.css` only contains the changes you 
 
 Contributors' PRs often edit `theme.css` directly. Port those changes into `source/` instead of merging, or the next build will overwrite them.
 
+## Linting
+
+`npm run lint` compiles `source/` to `build/lint.css` and runs the same stylelint checks as Obsidian's community directory review ([stylelint-config-obsidianmd](https://github.com/obsidianmd/stylelint-config)). The `Lint theme CSS` workflow runs it on every PR and push to `main`, and fails on any warning. `.stylelintrc.mjs` explains how it matches the review: only Obsidian's own rules, with browser support checked against `minAppVersion` in `manifest.json`.
+
+Where a warning can't be fixed sensibly, silence it on that line with a reason, e.g. `/* stylelint-disable-next-line declaration-no-important -- Obsidian sets this inline */`. Use `/* */` comments, since Sass drops `//` ones. Before 2.13.0 the remaining cases were Obsidian's own `!important` or inline styles, a false positive on the `text-decoration` shorthand, and `:has()` in the optional highlight borders.
+
 ## Inspecting a running Obsidian (DevTools from the terminal)
 
 Obsidian is Electron, so you can expose the Chrome DevTools Protocol. Quit Obsidian fully, then:
@@ -40,6 +46,7 @@ node scripts/obsidian/eval.mjs 'app.vault.getName()'          # run JS in Obsidi
 node scripts/obsidian/eval.mjs "$(cat my-test.js)"            # run a longer script
 node scripts/obsidian/screenshot.mjs /tmp/obsidian.png        # screenshot the main window
 node scripts/obsidian/map.mjs                                 # snapshot Obsidian's DOM, CSS variables and classes into reference/
+node scripts/obsidian/compare-css.mjs build/old.css build/new.css   # diff computed styles between two builds
 ```
 
 `reference/` holds those snapshots and a review of Encore against Obsidian 1.15.1. Regenerate it after Obsidian updates and diff against the previous version.
@@ -77,3 +84,7 @@ The `app` global (Obsidian's API) is available. Useful calls:
 ### Platform limits
 
 On macOS the window buttons are native, so Windows/Linux titlebar bugs can't be click-tested. Check what element covers `.titlebar` instead.
+
+### Checking that a refactor changes nothing
+
+`scripts/obsidian/compare-css.mjs` takes two compiled builds (e.g. `main` and your branch, see the comment at the top of the script), injects each into Obsidian in turn with the `encore-dev` snippet off, and diffs `getComputedStyle()` for every element and `::before`/`::after`. It goes through the colour schemes, translucency, fancy headers, a few Encore themes and colour options, forced `:hover` on resize handles and plugin elements, the command palette and the Settings window, then puts everything back. It adds stand-ins for Dataview and Kanban elements, since those plugins may not be installed. It turns off transitions and animations for both builds, so changes to `animation` on elements that had `!important` show up as differences.
