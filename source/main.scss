@@ -5,6 +5,7 @@
 @use "encore-translucency.scss";
 @use "mobile.scss";
 @use "checklist-icons.scss";
+@use "squircle.scss";
 
 // Extensions
 @use "extensions/grain.scss";
@@ -47,7 +48,7 @@ body {
   --en-acrylic-opacity: 0.66;
   --en-modal-backdrop: blur(25px);
   --header-height: 44px;
-  --tab-radius: 6px;
+  --tab-radius: 11px;
   --en-opacity: 1;
 
   text-underline-offset: 2px;
@@ -175,7 +176,7 @@ body > .tooltip {
   color: var(--text-normal);
   animation: tooltip-appear 150ms ease-out;
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: 14px;
   > .tooltip-arrow {
     border-bottom-color: var(--tooltip-edge-colour);
   }
@@ -223,7 +224,7 @@ body.encore-highlight-border {
     border: 1px solid color-mix(in oklch, var(--en-highlight-color) 85%, transparent);
     box-shadow: 0 0 10px color-mix(in oklch, var(--en-highlight-color) 75%, transparent);
     padding: 0 0.15em;
-    border-radius: 0.2em;
+    border-radius: 0.35em;
   }
 
   .cm-s-obsidian {

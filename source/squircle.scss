@@ -1,0 +1,89 @@
+// Squircle corners
+// ===============================================
+// Every rounded corner uses corner-shape: squircle (Chromium 139+, so Obsidian
+// 1.9.12 and later; older versions ignore it and keep normal round corners).
+// A squircle bulges out further than a circle of the same radius, so radii are
+// about 1.8x larger to give the same visual rounding. That's where the 45°
+// point of both curves sits at the same depth: 1 - 1/√2 ≈ 0.29 of the radius
+// for a circle, 1 - 2^(-1/4) ≈ 0.16 for a squircle.
+//
+// Circles and capsules stay round, since a squircle would make them look
+// lumpy. CSS can't tell when a corner is fully round, so they're listed below.
+
+*,
+::before,
+::after {
+  corner-shape: squircle;
+}
+
+// Obsidian's radius scale, and the variables it sets to fixed sizes.
+// Ones Obsidian derives from these (callouts, code, menus, modals, buttons on
+// macOS...) follow automatically.
+body {
+  --radius-s: 7px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-xl: 40px;
+  --input-radius: 9px;
+  --image-radius: 7px;
+  --metadata-property-radius: 11px;
+  --metadata-property-radius-hover: 11px;
+  --metadata-property-radius-focus: 11px;
+  --table-selection-border-radius: 7px;
+  --tab-radius-active: 18px 18px 0 0;
+  --bases-table-cell-radius-active: 4px;
+  --bases-table-cell-radius-focus: 4px;
+}
+
+// Circles and capsules: radio buttons, toggles, tags, pills, hotkeys,
+// swatches, list bullets, round icon buttons, macOS's capsule search box,
+// progress bars, and Encore's round checkboxes and resize handles.
+input[type="radio"],
+.checkbox-container,
+.checkbox-container::after,
+.list-bullet::after,
+a.tag,
+.cm-hashtag,
+.multi-select-pill,
+.multi-select-pill::after,
+.text-icon-button.mod-pill,
+.setting-group-filter,
+.setting-group-filter-badge,
+.setting-hotkey,
+.setting-hotkey-icon,
+.empty-state-hotkey,
+.suggestion-hotkey,
+.highlight-swatch,
+.search-input-container,
+.search-input-container input,
+.document-search-input,
+.document-replace-input,
+.search-input-clear-button,
+.more-options-icon,
+.sync-history-list-item-avatar,
+.canvas-node-connection-point::after,
+.progress-bar-context,
+.pull-out-action,
+.mobile-onboarding-radio-button,
+.mobile-onboarding-radio-button::after,
+button.mod-loading::after,
+.workspace-tab-header-container .workspace-tab-header::before,
+.workspace-tab-header-container .workspace-tab-header::after,
+.workspace-leaf-resize-handle::after,
+body:not(.encore-disable-checklist-icons) input[type="checkbox"] {
+  corner-shape: round;
+}
+
+// On mobile, Obsidian makes buttons, inputs and icon buttons capsules or
+// circles (their radius is their touch size).
+body.is-mobile {
+  button,
+  input,
+  select,
+  .clickable-icon,
+  .mobile-navbar,
+  .mobile-navbar-action,
+  .menu-group .menu-item:only-child {
+    corner-shape: round;
+  }
+}

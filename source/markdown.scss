@@ -31,7 +31,7 @@ body {
 // Embedded notes
 .internal-embed:not(.image-embed) {
   background-color: var(--color-base-10);
-  border-radius: 8px;
+  border-radius: 14px;
   border-left: none;
   border: 1px solid var(--color-base-25);
   border-top-color: var(--color-base-30);
@@ -94,13 +94,13 @@ body {
 // Code block
 .markdown-source-view .cm-sizer {
   .HyperMD-codeblock-begin-bg {
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
   }
 
   .HyperMD-codeblock-end-bg {
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
   }
 }
 
@@ -180,7 +180,7 @@ body.encore-disable-logo-on-hr {
 
 // Images
 .internal-embed.image-embed img {
-  border-radius: 4px;
+  border-radius: 7px;
 }
 
 // Custom normal text colour for notes, from Style Settings (#29).
