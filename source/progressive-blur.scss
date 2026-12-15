@@ -28,9 +28,17 @@
 // time. With blur turned off, or on mobile, the header keeps the single blur
 // from workspace.scss.
 
-$tail: 32px; // The bottom part of the header where the blur fades in
 $blurs: 0.5px, 1px, 2px, 3px, 4px;
-$band: math.div($tail, list.length($blurs)); // Each layer's fade-in band
+$tail: var(--en-fancy-header-offset); // The fade spans the whole header
+
+// The top of layer $n's fade-in band: the header split into equal bands
+@function band($n) {
+  @if $n == 0 {
+    @return 0px;
+  }
+
+  @return calc(#{$tail} * #{math.div($n, list.length($blurs))});
+}
 
 // Stops for an exponential ease-in from transparent at $from to opaque at $to
 // (both lengths, or calc() expressions). $color is an "r, g, b" list (or a
@@ -102,31 +110,31 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
     }
 
     // The weakest blur also carries the header's tint, which fades in over
-    // the whole tail
+    // the whole header
     &::before {
       backdrop-filter: blur(list.nth($blurs, 1));
       background-image: linear-gradient(to top, expo-fade(0px, $tail, var(--en-header-rgb), var(--en-acrylic-opacity)));
-      mask-image: linear-gradient(to top, expo-fade(0px, $band));
+      mask-image: linear-gradient(to top, expo-fade(band(0), band(1)));
     }
 
     &::after {
       backdrop-filter: blur(list.nth($blurs, 2));
-      mask-image: linear-gradient(to top, expo-fade($band, $band * 2));
+      mask-image: linear-gradient(to top, expo-fade(band(1), band(2)));
     }
 
     > .view-header::before {
       backdrop-filter: blur(list.nth($blurs, 3));
-      mask-image: linear-gradient(to top, expo-fade($band * 2, $band * 3));
+      mask-image: linear-gradient(to top, expo-fade(band(2), band(3)));
     }
 
     > .view-header > .view-header-left::before {
       backdrop-filter: blur(list.nth($blurs, 4));
-      mask-image: linear-gradient(to top, expo-fade($band * 3, $band * 4));
+      mask-image: linear-gradient(to top, expo-fade(band(3), band(4)));
     }
 
     > .view-header::after {
       backdrop-filter: blur(list.nth($blurs, 5));
-      mask-image: linear-gradient(to top, expo-fade($band * 4, $band * 5));
+      mask-image: linear-gradient(to top, expo-fade(band(4), band(5)));
     }
 
     // The note clips itself to the panel, and fades out towards the top edge
