@@ -1,28 +1,50 @@
+@use "sass:list";
+@use "sass:string";
+@use "sass:math";
 
 // Progressive blur behind the floating header (Fancy View Headers)
 // ===============================================
 // Instead of one blur that stops at a hard edge, the frosted top fades out
-// gradually. Four backdrop blurs of growing strength (1, 2, 4 and 8px) are
-// stacked over the top of the view, the weakest at the bottom. Each one fades
-// in (a linear mask) a little higher up than the one below it, and since each
-// also blurs the layers below, the blur builds up smoothly towards the top.
-//
-// Chromium drops the mask on a backdrop-filter layer when an ancestor clips
-// with a squircle corner (it then falls back to an unmasked blur that ends in a
-// hard edge). So the panel doesn't clip here: its content (.view-content)
-// clips itself to the panel's corners, and the layers get the panel's top
-// corners, so nothing pokes out of the rounded panel. The note's own
-// content also fades out towards the top edge, which calms the busy area
-// under the tabs.
+// gradually. Five gentle backdrop blurs (0.5, 1, 2, 3 and 4px) are stacked
+// over the top of the view, the weakest at the bottom. Each one fades in a
+// little higher up than the one below it, and since each also blurs what's
+// below it, the blur builds up smoothly towards the top. Every fade (the
+// blur layers, the header's tint and the note fading out under it) follows an
+// approximated exponential curve rather than a straight line, so no fade has
+// a visible start or end.
 //
 // The fade sits inside the header, never below it, so a view scrolled to the
 // top is never blurred, whatever it holds.
 //
-// The layers are the leaf's ::before and ::after, then the header's. Desktop
-// only, since every backdrop blur costs drawing time. With blur turned off, or
-// on mobile, the header keeps the single blur from workspace.scss.
+// Chromium drops the mask on a backdrop-filter layer when an ancestor clips
+// with a squircle corner (it then draws an unmasked blur that ends in a hard
+// edge). So the panel doesn't clip here: its content (.view-content) clips
+// itself to the panel's corners, and the layers take the panel's top corners,
+// so nothing pokes out of the rounded panel.
+//
+// The layers are the leaf's ::before and ::after, then the header's ::before,
+// the header's left group's ::before and the header's ::after, which is also
+// their painting order. Desktop only, since every backdrop blur costs drawing
+// time. With blur turned off, or on mobile, the header keeps the single blur
+// from workspace.scss.
 
 $tail: 32px; // The bottom part of the header where the blur fades in
+$blurs: 0.5px, 1px, 2px, 3px, 4px;
+$band: math.div($tail, list.length($blurs)); // Each layer's fade-in band
+
+// Stops for an exponential ease-in from transparent at $from to opaque at $to
+// (both lengths, or calc() expressions). $color is an "r, g, b" list (or a
+// var() holding one) and $max the alpha it ends at.
+@function expo-fade($from, $to, $color: "0, 0, 0", $max: 1, $steps: 8, $k: 4) {
+  $stops: ();
+  @for $i from 0 through $steps {
+    $t: math.div($i, $steps);
+    $a: math.div(math.pow(math.$e, $k * $t) - 1, math.pow(math.$e, $k) - 1);
+    $a: math.div(math.round($a * 1000), 1000);
+    $stops: list.append($stops, string.unquote("rgba(#{$color}, calc(#{$max} * #{$a})) calc(#{$from} + (#{$to} - #{$from}) * #{$t})"), comma);
+  }
+  @return $stops;
+}
 
 body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
   --en-header-rgb: var(--grey-800-rgb);
@@ -32,9 +54,13 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
   }
 
   .mod-root .workspace-tab-container .workspace-leaf-content {
+    // No squircle clip above the layers (see the top of this file)
+    overflow: visible;
+
     &::before,
     &::after,
     > .view-header::before,
+    > .view-header > .view-header-left::before,
     > .view-header::after {
       content: "";
       position: absolute;
@@ -43,6 +69,8 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
       right: 0;
       height: var(--en-fancy-header-offset);
       pointer-events: none;
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
     }
 
     // Above the note, but below the header (z-index 2) and its buttons
@@ -57,59 +85,55 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
       z-index: 2;
       background: none;
       backdrop-filter: none;
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
 
       &::before,
-      &::after {
+      &::after,
+      > .view-header-left::before {
         z-index: -1;
+      }
+
+      // Its layer is placed against the header, not the group
+      > .view-header-left {
+        position: static;
+        border-radius: var(--en-panel-radius) var(--en-panel-radius) 0 0;
       }
     }
 
-    // 1px, with the header's tint, which fades in over the whole tail
+    // The weakest blur also carries the header's tint, which fades in over
+    // the whole tail
     &::before {
-      backdrop-filter: blur(1px);
-      background-image: linear-gradient(
-        to top,
-        rgba(var(--en-header-rgb), 0),
-        rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) #{$tail}
-      );
-      mask-image: linear-gradient(to top, transparent, #000 #{$tail * 0.25});
+      backdrop-filter: blur(list.nth($blurs, 1));
+      background-image: linear-gradient(to top, expo-fade(0px, $tail, var(--en-header-rgb), var(--en-acrylic-opacity)));
+      mask-image: linear-gradient(to top, expo-fade(0px, $band));
     }
 
     &::after {
-      backdrop-filter: blur(2px);
-      mask-image: linear-gradient(to top, transparent #{$tail * 0.25}, #000 #{$tail * 0.5});
+      backdrop-filter: blur(list.nth($blurs, 2));
+      mask-image: linear-gradient(to top, expo-fade($band, $band * 2));
     }
 
     > .view-header::before {
-      backdrop-filter: blur(4px);
-      mask-image: linear-gradient(to top, transparent #{$tail * 0.5}, #000 #{$tail * 0.75});
+      backdrop-filter: blur(list.nth($blurs, 3));
+      mask-image: linear-gradient(to top, expo-fade($band * 2, $band * 3));
+    }
+
+    > .view-header > .view-header-left::before {
+      backdrop-filter: blur(list.nth($blurs, 4));
+      mask-image: linear-gradient(to top, expo-fade($band * 3, $band * 4));
     }
 
     > .view-header::after {
-      backdrop-filter: var(--en-acrylic);
-      mask-image: linear-gradient(to top, transparent #{$tail * 0.75}, #000 #{$tail});
+      backdrop-filter: blur(list.nth($blurs, 5));
+      mask-image: linear-gradient(to top, expo-fade($band * 4, $band * 5));
     }
 
-    // No squircle clip above the layers (see the top of this file)
-    overflow: visible;
-
+    // The note clips itself to the panel, and fades out towards the top edge
     > .view-content {
       border-radius: inherit;
       overflow: hidden;
-    }
-
-    &::before,
-    &::after,
-    > .view-header,
-    > .view-header::before,
-    > .view-header::after {
-      border-start-start-radius: inherit;
-      border-start-end-radius: inherit;
-    }
-
-    // The note fades out towards the top edge
-    > .view-content {
-      mask-image: linear-gradient(to bottom, transparent, #000 var(--en-fancy-header-offset));
+      mask-image: linear-gradient(to bottom, expo-fade(0px, var(--en-fancy-header-offset)));
     }
   }
 
