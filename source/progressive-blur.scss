@@ -5,7 +5,7 @@
 // Progressive blur behind the floating header (Fancy View Headers)
 // ===============================================
 // Instead of one blur that stops at a hard edge, the frosted top fades out
-// gradually. Five gentle backdrop blurs (0.5, 1, 2, 3 and 4px) are stacked
+// gradually. Five gentle backdrop blurs (1, 2, 3, 4 and 5px) are stacked
 // over the top of the view, the weakest at the bottom. Each one fades in a
 // little higher up than the one below it, and since each also blurs what's
 // below it, the blur builds up smoothly towards the top. Every fade (the
@@ -28,7 +28,7 @@
 // time. With blur turned off, or on mobile, the header keeps the single blur
 // from workspace.scss.
 
-$blurs: 0.5px, 1px, 2px, 3px, 4px;
+$blurs: 1px, 2px, 3px, 4px, 5px;
 $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 
 // The top of layer $n's fade-in band: the header split into equal bands
