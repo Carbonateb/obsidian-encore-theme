@@ -5,8 +5,12 @@
 // Workspaces float as rounded panels, with a gap between them and (optionally)
 // the same gap around them. The one exception is the immersive view: a single
 // workspace with both sidebars closed fills the whole window, square corners
-// and all, with its background running under the ribbon, so the window
-// buttons sit on the note itself.
+// and all.
+//
+// With the left sidebar closed, the ribbon leaves the layout and floats over
+// the workspace's left edge as a capsule, like the status bar. The workspace
+// then reaches the window's left edge, and the window buttons sit inside its
+// tab bar instead of straddling its corner.
 //
 // Obsidian's root split holds the workspaces as <div>s, with <hr> resize
 // handles in between, so :only-of-type tells a single workspace apart.
@@ -21,37 +25,90 @@ body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
   padding: var(--encore-workspace-gap);
 }
 
-// Immersive view
-body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) {
-  --en-immersive-bg: rgb(var(--grey-800-rgb));
+// Floating ribbon
+body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
+  position: fixed;
+  z-index: var(--layer-status-bar);
+  inset-inline-start: calc(var(--encore-workspace-gap) + 4px);
+  top: 50%;
+  translate: 0 -50%;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 4px;
+  gap: 2px;
+  border: none;
+  border-radius: 999px;
+  corner-shape: round;
+  --en-opacity: 0.5;
+  --ribbon-background-collapsed: #{$grey-600};
+  background-color: $grey-600;
+  backdrop-filter: var(--en-acrylic);
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.3);
 
-  > .mod-root > div.workspace-tabs:only-of-type {
-    .workspace-leaf,
-    .workspace-leaf-content {
-      border-radius: 0;
-    }
-
-    .workspace-leaf {
-      box-shadow: none;
-    }
+  // The strip Obsidian keeps above the ribbon for the window buttons
+  &::before {
+    display: none;
   }
 
-  // The ribbon (and the strip above it, under the window buttons) takes the
-  // note's background, so the note runs to the window edge
-  > .side-dock-ribbon.mod-primary {
-    --ribbon-background-collapsed: var(--en-immersive-bg);
-    background-color: var(--en-immersive-bg);
-    border-color: transparent;
-    transition: none; // switch with the note, not after it
+  .side-dock-actions,
+  .side-dock-settings {
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+  }
 
-    &::before {
-      background-color: var(--en-immersive-bg);
-    }
+  .side-dock-ribbon-action {
+    border-radius: 999px;
+    corner-shape: round;
   }
 }
 
-body.theme-light:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) {
-  --en-immersive-bg: rgb(var(--grey-900-rgb));
+// Notes in the leftmost column make room for the floating ribbon
+body:not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open)
+  > .mod-root
+  > div:first-of-type
+  .workspace-leaf-content[data-type="markdown"]
+  > .view-content {
+  padding-inline-start: 40px;
+}
+
+// The window buttons now sit over the top-left workspace, so its tab bar
+// starts after them: 80px from the window edge, as Obsidian has it
+body:not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open)
+  > .mod-root
+  .mod-top-left-space
+  > .workspace-tab-header-container {
+  padding-inline-start: calc(80px - var(--encore-workspace-gap));
+}
+
+body.encore-no-workspace-inset:not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open)
+  > .mod-root
+  .mod-top-left-space
+  > .workspace-tab-header-container {
+  padding-inline-start: 80px;
+}
+
+// Immersive view
+body:not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+  > .mod-root
+  > div.workspace-tabs:only-of-type {
+  .workspace-leaf,
+  .workspace-leaf-content {
+    border-radius: 0;
+  }
+
+  .workspace-leaf {
+    box-shadow: none;
+  }
+
+  > .workspace-tab-header-container {
+    padding-inline-start: 80px;
+  }
 }
 
 // The immersive workspace cancels the padding around it. Obsidian sizes it
