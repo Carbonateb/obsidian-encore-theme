@@ -9,7 +9,7 @@
 // over the top of the view, the weakest at the bottom. Each one fades in a
 // little higher up than the one below it, and since each also blurs what's
 // below it, the blur builds up smoothly towards the top. Every fade (the
-// blur layers, the header's tint and the note fading out under it) follows an
+// blur layers and the note fading out under it) follows an
 // approximated exponential curve rather than a straight line, so no fade has
 // a visible start or end.
 //
@@ -55,12 +55,6 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 }
 
 body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
-  --en-header-rgb: var(--grey-800-rgb);
-
-  &.theme-light {
-    --en-header-rgb: var(--grey-900-rgb);
-  }
-
   .mod-root .workspace-tab-container .workspace-leaf-content {
     // No squircle clip above the layers (see the top of this file)
     overflow: visible;
@@ -109,11 +103,8 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
       }
     }
 
-    // The weakest blur also carries the header's tint, which fades in over
-    // the whole header
     &::before {
       backdrop-filter: blur(list.nth($blurs, 1));
-      background-image: linear-gradient(to top, expo-fade(0px, $tail, var(--en-header-rgb), var(--en-acrylic-opacity)));
       mask-image: linear-gradient(to top, expo-fade(band(0), band(1)));
     }
 
