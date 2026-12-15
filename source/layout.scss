@@ -151,3 +151,58 @@ body:not(.encore-no-workspace-inset, .is-mobile)
   margin: calc(-1 * var(--encore-workspace-gap));
   height: calc(100% + 2 * var(--encore-workspace-gap));
 }
+
+// Window buttons (macOS)
+// ===============================================
+// Obsidian places the window buttons from these two variables, read off
+// <body> as plain pixels: it centres them in a bar that tall. Registered as
+// lengths, so the calc() below reaches Obsidian as a number. The buttons sit
+// in the middle of the tab bar (one gap down from the window's top edge), and
+// as far in from the panel's left edge as from its top edge. The immersive
+// view has no gap, but Obsidian only reads these now and then, so it keeps
+// the floating position.
+@property --traffic-lights-offset-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 40px;
+}
+
+@property --traffic-lights-offset-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 40px;
+}
+
+body:not(.is-mobile, .is-popout-modal) {
+  --en-traffic-lights-gap: var(--encore-workspace-gap);
+  --traffic-lights-offset-x: calc(var(--header-height) + 2 * var(--en-traffic-lights-gap) - 2px);
+  --traffic-lights-offset-y: calc(var(--header-height) + 2 * var(--en-traffic-lights-gap));
+
+  &.encore-no-workspace-inset {
+    --en-traffic-lights-gap: 0px;
+  }
+}
+
+// Drop target (dragging a tab)
+// ===============================================
+// Shows where the workspace will land: shaped like a panel, with a 4px accent
+// outline and a faint accent fill. Obsidian shrinks the target workspace into
+// the rest of the space (a clone in .workspace-fake-target-overlay). Both
+// come in by half a gap on every side, so they line up with each other and
+// leave one workspace gap between them. (Obsidian doesn't say which side the
+// new workspace goes, so the inset can't only be on the inner edge.)
+body:not(.is-mobile) .workspace-drop-overlay::before {
+  box-sizing: border-box;
+  width: calc(100% - var(--encore-workspace-gap));
+  height: calc(100% - var(--encore-workspace-gap));
+  border: 4px solid var(--interactive-accent);
+  border-radius: var(--en-panel-radius);
+  background-color: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
+  opacity: 1;
+}
+
+body:not(.is-mobile) .workspace-fake-target-overlay {
+  box-sizing: border-box;
+  padding: calc(var(--encore-workspace-gap) / 2);
+  background-color: transparent;
+}
