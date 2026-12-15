@@ -3,12 +3,15 @@
 // ===============================================
 // Instead of one blur that stops at a hard edge, the frosted top fades out
 // gradually. Four backdrop blurs of growing strength (1, 2, 4 and 8px) are
-// stacked over the top of the view. Each one stops a little higher up than
-// the one below it, and since each also blurs the layers below, the blur builds
-// up in small steps towards the top. The steps are plain heights, not masks:
-// Chromium sometimes drops a mask on a backdrop-filter layer (seen in stacked
-// workspaces), and then every layer ran to the bottom of the header and ended
-// in a hard edge. The note's own
+// stacked over the top of the view, the weakest at the bottom. Each one fades
+// in (a linear mask) a little higher up than the one below it, and since each
+// also blurs the layers below, the blur builds up smoothly towards the top.
+//
+// Chromium drops the mask on a backdrop-filter layer when an ancestor clips
+// with a squircle corner (it then falls back to an unmasked blur that ends in a
+// hard edge). So the panel doesn't clip here: its content (.view-content)
+// clips itself to the panel's corners, and the layers get the panel's top
+// corners, so nothing pokes out of the rounded panel. The note's own
 // content also fades out towards the top edge, which calms the busy area
 // under the tabs.
 //
@@ -69,26 +72,51 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
         rgba(var(--en-header-rgb), 0),
         rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) #{$tail}
       );
+      mask-image: linear-gradient(to top, transparent, #000 #{$tail * 0.25});
     }
 
     &::after {
       backdrop-filter: blur(2px);
-      height: calc(var(--en-fancy-header-offset) - #{$tail * 0.25});
+      mask-image: linear-gradient(to top, transparent #{$tail * 0.25}, #000 #{$tail * 0.5});
     }
 
     > .view-header::before {
       backdrop-filter: blur(4px);
-      height: calc(var(--en-fancy-header-offset) - #{$tail * 0.5});
+      mask-image: linear-gradient(to top, transparent #{$tail * 0.5}, #000 #{$tail * 0.75});
     }
 
     > .view-header::after {
       backdrop-filter: var(--en-acrylic);
-      height: calc(var(--en-fancy-header-offset) - #{$tail * 0.75});
+      mask-image: linear-gradient(to top, transparent #{$tail * 0.75}, #000 #{$tail});
+    }
+
+    // No squircle clip above the layers (see the top of this file)
+    overflow: visible;
+
+    > .view-content {
+      border-radius: inherit;
+      overflow: hidden;
+    }
+
+    &::before,
+    &::after,
+    > .view-header,
+    > .view-header::before,
+    > .view-header::after {
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
     }
 
     // The note fades out towards the top edge
     > .view-content {
       mask-image: linear-gradient(to bottom, transparent, #000 var(--en-fancy-header-offset));
     }
+  }
+
+  // In translucent mode the leaf itself is rounded (for its shadow), and its
+  // paint containment would clip with that squircle too
+  &.is-translucent:not(.is-fullscreen) .mod-root .workspace-leaf {
+    contain: size layout style;
+    overflow: visible;
   }
 }
