@@ -91,7 +91,7 @@ body.theme-light.encore-fancy-headers
 // scroller's padding area shows scrolled content). Where something inside
 // scrolls, the content just stops at the header's edge. No per-plugin
 // targeting either way (#41, #48).
-$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"]';
+$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"], [data-type="excalidraw"]';
 
 // Content also flows under the main area's tab bar. The tab bar floats over the
 // note, and the view header grows upwards behind it, so the whole top is one
