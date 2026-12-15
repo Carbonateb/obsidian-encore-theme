@@ -122,7 +122,7 @@ body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-con
 }
 
 // Sidebars: other views keep a normal header
-body.encore-fancy-headers .workspace-split:not(.mod-root) .workspace-leaf-content:not(#{$fancy-header-views}) > .view-header {
+body.encore-fancy-headers :is(.mod-left-split, .mod-right-split) .workspace-leaf-content:not(#{$fancy-header-views}) > .view-header {
   position: relative;
   height: var(--header-height);
   padding-top: 0;

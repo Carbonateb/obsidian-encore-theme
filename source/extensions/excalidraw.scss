@@ -21,11 +21,12 @@ body:not(.encore-no-excalidraw) {
 	}
 	
 	// The selectors are long so they outrank the fancy header colours in
-	// workspace.scss and the themes
-	&:is(.theme-light, .theme-dark) .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
+	// workspace.scss and the themes. Not with the progressive blur, which
+	// draws its own fading tint (a solid one ends in a hard edge).
+	&:is(.theme-light, .theme-dark):is(.encore-blur-off, .is-mobile, :not(.encore-fancy-headers)) .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
 		background-color: rgba(255, 255, 255, 0.5);
 	}
-	&.theme-dark .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
+	&.theme-dark:is(.encore-blur-off, .is-mobile, :not(.encore-fancy-headers)) .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
 		background-color: rgba(18, 18, 18, 0.5);
 	}
 	
