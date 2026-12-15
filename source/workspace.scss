@@ -107,6 +107,12 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
   // Views without a floating header start below the tab bar instead
   .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) {
     padding-top: var(--en-tab-bar-height);
+
+    // The new tab page's empty state is positioned over the whole view, and
+    // its logo used to show up in the tab bar
+    > .view-content {
+      position: relative;
+    }
   }
 }
 
@@ -193,9 +199,10 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
   }
 }
 
-// Gap between vertically split workspaces
-.workspace-split.mod-vertical {
-  gap: 4px;
+// Gap between split workspaces, side by side or stacked (see layout.scss)
+.mod-root.workspace-split,
+.mod-root .workspace-split {
+  gap: var(--encore-workspace-gap);
 }
 
 // Tabs
@@ -301,8 +308,10 @@ body.theme-light {
   padding: var(--size-4-3);
 }
 
-.is-translucent:not(.is-fullscreen) .workspace-tab-header-container-inner {
-  overflow: auto;
+// Obsidian clips the tab strip (overflow: clip) right at the tabs' edges,
+// which cut off the active tab's shadow. Let it spill out a little.
+body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner {
+  overflow-clip-margin: 12px;
 }
 
 // Vault switcher

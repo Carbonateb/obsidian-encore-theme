@@ -1,0 +1,54 @@
+@use "workspace.scss" as ws;
+
+// Progressive blur behind the floating header (Fancy View Headers)
+// ===============================================
+// Instead of one blur that stops at a hard edge, the frosted top fades out:
+// two backdrop blurs of different strengths, each faded with a gradient mask,
+// so the note sharpens gradually as it scrolls out from under the header.
+// Desktop only, since every extra backdrop blur costs drawing time. With blur
+// turned off, or on mobile, the header keeps the single blur from
+// workspace.scss.
+
+$tail: 28px; // How far below the header the blur fades out
+
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
+  --en-header-rgb: var(--grey-800-rgb);
+
+  &.theme-light {
+    --en-header-rgb: var(--grey-900-rgb);
+  }
+
+  .workspace-tab-container .workspace-leaf-content:is(#{ws.$fancy-header-views}) > .view-header {
+    // Above the note, and a stacking context so the layers below sit behind
+    // the header's buttons. (Not a backdrop root, so they can still blur.)
+    z-index: 2;
+    background: none;
+    backdrop-filter: none;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 (-$tail);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    // Full blur under the header, easing off through the top of the tail
+    &::before {
+      backdrop-filter: var(--en-acrylic);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - #{$tail + 8px}), transparent calc(100% - #{$tail * 0.3}));
+    }
+
+    // A light blur and the header's tint, fading out by the end of the tail
+    &::after {
+      backdrop-filter: blur(2px);
+      background-image: linear-gradient(
+        to bottom,
+        rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) calc(100% - #{$tail + 8px}),
+        rgba(var(--en-header-rgb), 0) 100%
+      );
+      mask-image: linear-gradient(to bottom, #000 calc(100% - #{$tail}), transparent 100%);
+    }
+  }
+}

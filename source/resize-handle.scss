@@ -43,11 +43,11 @@
 }
 
 :is(.mod-root, .mod-root .workspace-split).mod-vertical > .workspace-tabs > .workspace-leaf-resize-handle::after {
-	transform: translateX(6px);
+	transform: translateX(calc(var(--encore-workspace-gap) / 2 + 4px));
 }
 
 :is(.mod-root, .mod-root .workspace-split).mod-horizontal > .workspace-tabs > .workspace-leaf-resize-handle::after {
-	transform: translateY(6px);
+	transform: translateY(calc(var(--encore-workspace-gap) / 2 + 4px));
 }
 
 .workspace-tabs {

@@ -1,0 +1,41 @@
+// Workspace layout
+// ===============================================
+// The main area changes shape with what's open. A single workspace fills its
+// space edge to edge with square corners, so it reads as the window itself.
+// Once it's split, each workspace becomes a rounded panel, with a gap between
+// them and (optionally) the same gap around them.
+//
+// Obsidian's root split holds the workspaces as <div>s, with <hr> resize
+// handles in between, so :only-of-type tells a single workspace apart.
+
+:root {
+  --encore-workspace-gap: 6px;
+}
+
+// One workspace: square corners
+.mod-root > div.workspace-tabs:only-of-type {
+  .workspace-leaf,
+  .workspace-leaf-content {
+    border-radius: 0;
+  }
+}
+
+// Split workspaces: space around them, the same as between them. A root with
+// a single split inside it is split too (stacked workspaces).
+body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
+  > div.workspace-split:only-of-type {
+    margin: var(--encore-workspace-gap);
+  }
+
+  > div:not(:only-of-type) {
+    margin-block: var(--encore-workspace-gap);
+  }
+
+  > div:first-of-type:not(:only-of-type) {
+    margin-inline-start: var(--encore-workspace-gap);
+  }
+
+  > div:last-of-type:not(:only-of-type) {
+    margin-inline-end: var(--encore-workspace-gap);
+  }
+}

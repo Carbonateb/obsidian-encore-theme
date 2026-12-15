@@ -26,9 +26,12 @@ body {
   --menu-radius: calc(var(--radius-s) + #{$menu-padding * 1.84});
 }
 
-// The status bar sits in the window's (or the right panel's) bottom-right
-// corner. It's too short for a 22px squircle corner, so it's a round capsule.
+// The status bar sits in the window's bottom-right corner. It's too short for
+// a 22px squircle corner, so it's a round capsule, 26px tall. A round corner
+// of radius r nests in the 29.5px squircle at a gap of 0.54 × 29.5 - r, so 3px.
 .status-bar {
+  bottom: 3px;
+  right: 3px;
   border-radius: 999px;
   corner-shape: round;
 }
@@ -51,9 +54,15 @@ body.encore-fancy-headers:not(.is-phone)
   padding-inline-start: $gap;
 }
 
+// (A single workspace has square corners, so its tabs keep theirs.)
 body.encore-fancy-headers:not(.is-phone)
   .mod-root
+  > div.workspace-split
   .workspace-tabs:not(.mod-stacked, .mod-top-left-space)
+  .workspace-tab-header:first-child,
+body.encore-fancy-headers:not(.is-phone)
+  .mod-root
+  > div.workspace-tabs:not(:only-of-type, .mod-stacked, .mod-top-left-space)
   .workspace-tab-header:first-child {
   &,
   .workspace-tab-header-inner {
@@ -63,9 +72,10 @@ body.encore-fancy-headers:not(.is-phone)
 
 // The top-left corner of the window, when the left sidebar is closed. macOS
 // puts the window buttons there, over the floating tab bar, but the ribbon
-// pushes the panel 44px to the right, so its corner used to run right through
-// the buttons. Instead the ribbon becomes part of that panel: the window
-// buttons sit inside one panel whose corner is the window's own corner.
+// pushes the workspace 44px to the right, so a rounded corner would run right
+// through the buttons. Instead the note's background spreads across the
+// ribbon, and the workspaces next to it join it with square corners, so the
+// buttons sit inside one surface whose corner is the window's own.
 body.encore-fancy-headers.mod-macos:not(.is-fullscreen, .is-mobile) {
   // The ribbon normally starts below the tab bar, leaving room for the window
   // buttons. It reaches the top instead, and keeps its icons where they were.
@@ -76,15 +86,18 @@ body.encore-fancy-headers.mod-macos:not(.is-fullscreen, .is-mobile) {
     // Obsidian paints this ribbon with a stronger selector, so the panel's
     // colour goes on top as an image
     background-image: linear-gradient($grey-800, $grey-800);
-    border-start-start-radius: var(--en-panel-radius);
-    border-end-start-radius: var(--en-panel-radius);
   }
 
   .side-dock-ribbon.mod-primary.is-collapsed ~ .mod-root {
-    // (the first child is a resize handle, an <hr>)
-    &.mod-vertical > div.workspace-tabs:first-of-type,
-    &.mod-vertical > div.workspace-split.mod-horizontal:first-of-type > .workspace-tabs,
-    &.mod-horizontal > .workspace-tabs {
+    // The leftmost column of workspaces
+    > div.workspace-tabs:first-of-type,
+    > div.workspace-split.mod-horizontal:first-of-type {
+      margin-inline-start: 0;
+      margin-block: 0;
+    }
+
+    > div.workspace-tabs:first-of-type,
+    > div.workspace-split.mod-horizontal:first-of-type > .workspace-tabs {
       .workspace-leaf,
       .workspace-leaf-content {
         border-start-start-radius: 0;
