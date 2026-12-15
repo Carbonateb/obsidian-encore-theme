@@ -25,6 +25,19 @@ body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
   padding: var(--encore-workspace-gap);
 }
 
+// Going in and out of the immersive view, the workspace grows into the gap and
+// its corners square off smoothly
+body:not(.is-mobile) .mod-root > div.workspace-tabs {
+  transition:
+    margin var(--anim-duration-moderate) var(--anim-motion-smooth),
+    height var(--anim-duration-moderate) var(--anim-motion-smooth);
+
+  .workspace-leaf,
+  .workspace-leaf-content {
+    transition: border-radius var(--anim-duration-moderate) var(--anim-motion-smooth);
+  }
+}
+
 // Floating ribbon
 body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
   position: fixed;
@@ -62,6 +75,24 @@ body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
     border-radius: 999px;
     corner-shape: round;
   }
+}
+
+// With both sidebars closed, the ribbon is just its icons, at the top, as if
+// drawn on the note. (CSS can't tell a single workspace from a split here, so
+// this goes for both.)
+body:not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+  > .side-dock-ribbon.mod-primary.is-collapsed {
+  top: calc(2 * var(--header-height)); // below the tab bar and view header
+  inset-inline-start: 0;
+  translate: none;
+  width: var(--ribbon-width);
+  padding: var(--size-4-2) var(--size-4-1);
+  border-radius: 0;
+  --ribbon-background-collapsed: transparent;
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
 }
 
 // Notes in the leftmost column make room for the floating ribbon

@@ -638,11 +638,18 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
   z-index: 3;
   height: var(--en-tab-bar-height);
 }
-body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) {
-  padding-top: var(--en-tab-bar-height);
-}
-body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-content {
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf]) > .view-content {
   position: relative;
+}
+
+body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf]) > .view-content {
+  padding-top: var(--en-fancy-header-offset);
+}
+
+body.encore-fancy-headers .workspace-split:not(.mod-root) .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf]) > .view-header {
+  position: relative;
+  height: var(--header-height);
+  padding-top: 0;
 }
 
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
@@ -680,17 +687,6 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .canv
   margin-top: var(--en-fancy-header-offset);
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .canvas-wrapper .markdown-preview-view {
-  padding-top: 0;
-}
-body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content[data-type=image] > .view-content {
-  padding-top: var(--en-fancy-header-offset);
-}
-body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content[data-type=style-settings] > .view-content {
-  padding-top: var(--en-fancy-header-offset);
-}
-body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header {
-  position: relative;
-  height: var(--header-height);
   padding-top: 0;
 }
 
@@ -1495,7 +1491,8 @@ body {
   --tab-radius-active: 18px 18px 0 0;
   --bases-table-cell-radius-active: 4px;
   --bases-table-cell-radius-focus: 4px;
-  --en-panel-radius: 29.5px;
+  --en-window-radius: 29.5px;
+  --en-panel-radius: calc(var(--en-window-radius) - 1.84 * var(--encore-workspace-gap));
 }
 
 input[type=radio],
@@ -1548,10 +1545,10 @@ body {
   --menu-radius: calc(var(--radius-s) + 12.88px);
 }
 
-.status-bar {
-  bottom: 3px;
-  right: 3px;
-  border-radius: 999px;
+body .status-bar {
+  bottom: var(--encore-workspace-gap);
+  right: var(--encore-workspace-gap);
+  border-radius: max(4px, 0.54 * var(--en-window-radius) - var(--encore-workspace-gap));
   corner-shape: round;
 }
 
@@ -1563,9 +1560,9 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
   padding-inline-start: 4px;
 }
 
-body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked, .mod-top-left-space) .workspace-tab-header:first-child,
-body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked, .mod-top-left-space) .workspace-tab-header:first-child .workspace-tab-header-inner {
-  border-start-start-radius: calc(var(--en-panel-radius) - 7.36px);
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header,
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  border-radius: calc(var(--en-panel-radius) - 7.36px);
 }
 
 :root {
@@ -1574,6 +1571,14 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
 
 body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
   padding: var(--encore-workspace-gap);
+}
+
+body:not(.is-mobile) .mod-root > div.workspace-tabs {
+  transition: margin var(--anim-duration-moderate) var(--anim-motion-smooth), height var(--anim-duration-moderate) var(--anim-motion-smooth);
+}
+body:not(.is-mobile) .mod-root > div.workspace-tabs .workspace-leaf,
+body:not(.is-mobile) .mod-root > div.workspace-tabs .workspace-leaf-content {
+  transition: border-radius var(--anim-duration-moderate) var(--anim-motion-smooth);
 }
 
 body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
@@ -1610,6 +1615,19 @@ body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed .si
   corner-shape: round;
 }
 
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) > .side-dock-ribbon.mod-primary.is-collapsed {
+  top: calc(2 * var(--header-height));
+  inset-inline-start: 0;
+  translate: none;
+  width: var(--ribbon-width);
+  padding: var(--size-4-2) var(--size-4-1);
+  border-radius: 0;
+  --ribbon-background-collapsed: transparent;
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
 body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) > .mod-root > div:first-of-type .workspace-leaf-content[data-type=markdown] > .view-content {
   padding-inline-start: 40px;
 }
@@ -1644,46 +1662,46 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
 body.encore-fancy-headers:not(.is-mobile, .encore-blur-off).theme-light {
   --en-header-rgb: var(--grey-900-rgb);
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::after,
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::before,
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::after {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content::after,
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-header::before,
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-header::after {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: calc(var(--en-fancy-header-offset) + 40px);
+  height: var(--en-fancy-header-offset);
   pointer-events: none;
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::after {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content::after {
   z-index: 1;
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-header {
   z-index: 2;
   background: none;
   backdrop-filter: none;
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::after {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-header::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-header::after {
   z-index: -1;
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::before {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content::before {
   backdrop-filter: blur(1px);
-  background-image: linear-gradient(to top, rgba(var(--en-header-rgb), 0), rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) 40px);
-  mask-image: linear-gradient(to top, transparent, #000 10px);
+  background-image: linear-gradient(to top, rgba(var(--en-header-rgb), 0), rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) 32px);
+  mask-image: linear-gradient(to top, transparent, #000 8px);
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::after {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content::after {
   backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to top, transparent 10px, #000 20px);
+  mask-image: linear-gradient(to top, transparent 8px, #000 16px);
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::before {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-header::before {
   backdrop-filter: blur(4px);
-  mask-image: linear-gradient(to top, transparent 20px, #000 30px);
+  mask-image: linear-gradient(to top, transparent 16px, #000 24px);
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::after {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-header::after {
   backdrop-filter: var(--en-acrylic);
-  mask-image: linear-gradient(to top, transparent 30px, #000 40px);
+  mask-image: linear-gradient(to top, transparent 24px, #000 32px);
 }
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-content {
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .mod-root .workspace-tab-container .workspace-leaf-content > .view-content {
   mask-image: linear-gradient(to bottom, transparent, #000 var(--en-fancy-header-offset));
 }
 

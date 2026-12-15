@@ -26,13 +26,14 @@ body {
   --menu-radius: calc(var(--radius-s) + #{$menu-padding * 1.84});
 }
 
-// The status bar sits in the window's bottom-right corner. It's too short for
-// a 22px squircle corner, so it's a round capsule, 26px tall. A round corner
-// of radius r nests in the 29.5px squircle at a gap of 0.54 × 29.5 - r, so 3px.
-.status-bar {
-  bottom: 3px;
-  right: 3px;
-  border-radius: 999px;
+// The status bar sits in the window's bottom-right corner, one workspace gap
+// in. It's too short for a squircle corner that size, so it gets a round one:
+// a round corner of radius r nests in the window's squircle at a gap of
+// 0.54 × R - r, so r = 0.54 × 29.5 - 6 ≈ 10px for the default gap.
+body .status-bar {
+  bottom: var(--encore-workspace-gap);
+  right: var(--encore-workspace-gap);
+  border-radius: max(4px, calc(0.54 * var(--en-window-radius) - var(--encore-workspace-gap)));
   corner-shape: round;
 }
 
@@ -54,12 +55,13 @@ body.encore-fancy-headers:not(.is-phone)
   padding-inline-start: $gap;
 }
 
+// Every tab shares the corner of the tab in the panel's top-left corner
 body.encore-fancy-headers:not(.is-phone)
   .mod-root
-  .workspace-tabs:not(.mod-stacked, .mod-top-left-space)
-  .workspace-tab-header:first-child {
+  .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header {
   &,
   .workspace-tab-header-inner {
-    border-start-start-radius: concentric(var(--en-panel-radius), $gap);
+    border-radius: concentric(var(--en-panel-radius), $gap);
   }
 }

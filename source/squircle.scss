@@ -56,10 +56,12 @@ body {
   --bases-table-cell-radius-active: 4px;
   --bases-table-cell-radius-focus: 4px;
 
-  // The main workspace panels match the macOS window corner. macOS 27 draws
-  // window corners like a squircle with a 29.5px radius (fitted to a capture of
-  // Obsidian's window; the closest round corner, 16.5px, is twice as far off).
-  --en-panel-radius: 29.5px;
+  // macOS 27 draws window corners like a squircle with a 29.5px radius (fitted
+  // to a capture of Obsidian's window; the closest round corner, 16.5px, is
+  // twice as far off). The workspace panels sit one workspace gap inside it,
+  // so their corners are concentric with it (see concentric.scss).
+  --en-window-radius: 29.5px;
+  --en-panel-radius: calc(var(--en-window-radius) - 1.84 * var(--encore-workspace-gap));
 }
 
 // Circles and capsules: radio buttons, toggles, tags, pills, hotkeys,

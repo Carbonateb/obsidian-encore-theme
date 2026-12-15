@@ -84,9 +84,14 @@ body.theme-light.encore-fancy-headers
     background-color: $grey-900;
   }
 }
-// Views that make room for the floating header. Others get a normal one, so
-// plugins and new core views (e.g. Bases) don't end up hidden under it (#41, #48)
-$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"], [data-type="image"], [data-type="style-settings"], [data-type="excalidraw"]';
+// Views that scroll under the floating header on their own terms. Every other
+// view, including any plugin's, simply starts below the header: its
+// .view-content gets the header's height as top padding. Where .view-content
+// is itself the scroller, its content still scrolls up under the header (a
+// scroller's padding area shows scrolled content). Where something inside
+// scrolls, the content just stops at the header's edge. No per-plugin
+// targeting either way (#41, #48).
+$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"]';
 
 // Content also flows under the main area's tab bar. The tab bar floats over the
 // note, and the view header grows upwards behind it, so the whole top is one
@@ -104,16 +109,23 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
     height: var(--en-tab-bar-height);
   }
 
-  // Views without a floating header start below the tab bar instead
-  .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) {
-    padding-top: var(--en-tab-bar-height);
-
-    // The new tab page's empty state is positioned over the whole view, and
-    // its logo used to show up in the tab bar
-    > .view-content {
-      position: relative;
-    }
+  // The new tab page's empty state is positioned over the whole view, and
+  // its logo used to show up in the tab bar
+  .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) > .view-content {
+    position: relative;
   }
+}
+
+// Main area: any other view starts below the header
+body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) > .view-content {
+  padding-top: var(--en-fancy-header-offset);
+}
+
+// Sidebars: other views keep a normal header
+body.encore-fancy-headers .workspace-split:not(.mod-root) .workspace-leaf-content:not(#{$fancy-header-views}) > .view-header {
+  position: relative;
+  height: var(--header-height);
+  padding-top: 0;
 }
 
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
@@ -136,6 +148,7 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
   }
 
   // ! Due to the header covering the top part, view content needs to be pushed down!
+
 
   // Markdown edit view
   > .view-content > div > div > .cm-scroller {
@@ -172,21 +185,6 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
     }
   }
 
-  // Media viewer
-  &[data-type="image"] > .view-content {
-    padding-top: var(--en-fancy-header-offset);
-  }
-
-  // Style settings page
-  &[data-type="style-settings"] > .view-content {
-    padding-top: var(--en-fancy-header-offset);
-  }
-
-  &:not(#{$fancy-header-views}) > .view-header {
-    position: relative;
-    height: var(--header-height);
-    padding-top: 0;
-  }
 }
 
 .is-translucent:not(.is-fullscreen) {
