@@ -55,10 +55,12 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 }
 
 body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
-  // The panel's colour moves out to the leaf, so the blur layers only see the
-  // note. Otherwise they also blur the darker window behind the panel's
-  // rounded corners, which tinted the header's top corners. Low specificity,
-  // so immersive view can still square these corners.
+  // The leaf content is a backdrop root (below), so the blur layers only see
+  // the panel and the note, not the darker window behind the panel's rounded
+  // corners, which tinted the header's top corners. Outside its rounded
+  // corners the panel is transparent to them, so the leaf behind it carries
+  // the panel's colour too. Low specificity, so immersive view can still
+  // square these corners.
   :where(.mod-root .workspace-tab-container) .workspace-leaf {
     background-color: rgb(var(--grey-800-rgb));
     border-radius: var(--en-panel-radius);
@@ -71,7 +73,6 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
   .mod-root .workspace-tab-container .workspace-leaf-content {
     // No squircle clip above the layers (see the top of this file)
     overflow: visible;
-    background-color: transparent;
     // A backdrop root: the layers blur what the leaf draws, nothing behind it
     filter: opacity(1);
 
