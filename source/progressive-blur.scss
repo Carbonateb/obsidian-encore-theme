@@ -3,9 +3,12 @@
 // ===============================================
 // Instead of one blur that stops at a hard edge, the frosted top fades out
 // gradually. Four backdrop blurs of growing strength (1, 2, 4 and 8px) are
-// stacked over the top of the view. Each one fades in a little higher up than
+// stacked over the top of the view. Each one stops a little higher up than
 // the one below it, and since each also blurs the layers below, the blur builds
-// up smoothly to full strength at the bottom of the header. The note's own
+// up in small steps towards the top. The steps are plain heights, not masks:
+// Chromium sometimes drops a mask on a backdrop-filter layer (seen in stacked
+// workspaces), and then every layer ran to the bottom of the header and ended
+// in a hard edge. The note's own
 // content also fades out towards the top edge, which calms the busy area
 // under the tabs.
 //
@@ -66,22 +69,21 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
         rgba(var(--en-header-rgb), 0),
         rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) #{$tail}
       );
-      mask-image: linear-gradient(to top, transparent, #000 #{$tail * 0.25});
     }
 
     &::after {
       backdrop-filter: blur(2px);
-      mask-image: linear-gradient(to top, transparent #{$tail * 0.25}, #000 #{$tail * 0.5});
+      height: calc(var(--en-fancy-header-offset) - #{$tail * 0.25});
     }
 
     > .view-header::before {
       backdrop-filter: blur(4px);
-      mask-image: linear-gradient(to top, transparent #{$tail * 0.5}, #000 #{$tail * 0.75});
+      height: calc(var(--en-fancy-header-offset) - #{$tail * 0.5});
     }
 
     > .view-header::after {
       backdrop-filter: var(--en-acrylic);
-      mask-image: linear-gradient(to top, transparent #{$tail * 0.75}, #000 #{$tail});
+      height: calc(var(--en-fancy-header-offset) - #{$tail * 0.75});
     }
 
     // The note fades out towards the top edge
