@@ -2,14 +2,20 @@
 
 // Progressive blur behind the floating header (Fancy View Headers)
 // ===============================================
-// Instead of one blur that stops at a hard edge, the frosted top fades out:
-// two backdrop blurs of different strengths, each faded with a gradient mask,
-// so the note sharpens gradually as it scrolls out from under the header.
-// Desktop only, since every extra backdrop blur costs drawing time. With blur
-// turned off, or on mobile, the header keeps the single blur from
-// workspace.scss.
+// Instead of one blur that stops at a hard edge, the frosted top fades out
+// gradually. Four backdrop blurs of growing strength (1, 2, 4 and 8px) are
+// stacked over the top of the view. Each one fades in a little higher up than
+// the one below it, and since each also blurs the layers below, the blur builds
+// up smoothly to full strength at the bottom of the header. The note's own
+// content also fades out towards the top edge, which calms the busy area
+// under the tabs.
+//
+// The layers are the leaf's ::before and ::after, then the header's. Desktop
+// only, since every backdrop blur costs drawing time. With blur turned off, or
+// on mobile, the header keeps the single blur from workspace.scss.
 
-$tail: 28px; // How far below the header the blur fades out
+$tail: 40px; // How far below the header the blur fades out
+$views: ws.$fancy-header-views;
 
 body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
   --en-header-rgb: var(--grey-800-rgb);
@@ -18,37 +24,68 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
     --en-header-rgb: var(--grey-900-rgb);
   }
 
-  .workspace-tab-container .workspace-leaf-content:is(#{ws.$fancy-header-views}) > .view-header {
-    // Above the note, and a stacking context so the layers below sit behind
-    // the header's buttons. (Not a backdrop root, so they can still blur.)
-    z-index: 2;
-    background: none;
-    backdrop-filter: none;
-
+  .workspace-tab-container .workspace-leaf-content:is(#{$views}) {
     &::before,
-    &::after {
+    &::after,
+    > .view-header::before,
+    > .view-header::after {
       content: "";
       position: absolute;
-      inset: 0 0 (-$tail);
-      z-index: -1;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--en-fancy-header-offset) + #{$tail});
       pointer-events: none;
     }
 
-    // Full blur under the header, easing off through the top of the tail
-    &::before {
-      backdrop-filter: var(--en-acrylic);
-      mask-image: linear-gradient(to bottom, #000 calc(100% - #{$tail + 8px}), transparent calc(100% - #{$tail * 0.3}));
+    // Above the note, but below the header (z-index 2) and its buttons
+    &::before,
+    &::after {
+      z-index: 1;
     }
 
-    // A light blur and the header's tint, fading out by the end of the tail
+    > .view-header {
+      // A stacking context, so its layers sit behind its buttons. (Not a
+      // backdrop root, so they can still blur the note.)
+      z-index: 2;
+      background: none;
+      backdrop-filter: none;
+
+      &::before,
+      &::after {
+        z-index: -1;
+      }
+    }
+
+    // 1px, with the header's tint, which fades in over the whole tail
+    &::before {
+      backdrop-filter: blur(1px);
+      background-image: linear-gradient(
+        to top,
+        rgba(var(--en-header-rgb), 0),
+        rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) #{$tail}
+      );
+      mask-image: linear-gradient(to top, transparent, #000 #{$tail * 0.25});
+    }
+
     &::after {
       backdrop-filter: blur(2px);
-      background-image: linear-gradient(
-        to bottom,
-        rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) calc(100% - #{$tail + 8px}),
-        rgba(var(--en-header-rgb), 0) 100%
-      );
-      mask-image: linear-gradient(to bottom, #000 calc(100% - #{$tail}), transparent 100%);
+      mask-image: linear-gradient(to top, transparent #{$tail * 0.25}, #000 #{$tail * 0.5});
+    }
+
+    > .view-header::before {
+      backdrop-filter: blur(4px);
+      mask-image: linear-gradient(to top, transparent #{$tail * 0.5}, #000 #{$tail * 0.75});
+    }
+
+    > .view-header::after {
+      backdrop-filter: var(--en-acrylic);
+      mask-image: linear-gradient(to top, transparent #{$tail * 0.75}, #000 #{$tail});
+    }
+
+    // The note fades out towards the top edge
+    > .view-content {
+      mask-image: linear-gradient(to bottom, transparent, #000 var(--en-fancy-header-offset));
     }
   }
 }

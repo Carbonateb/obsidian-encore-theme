@@ -359,6 +359,21 @@ settings:
     description: Make note contents flow under note view headers, with a nice blur effect. Disabled by default as it may cause issues with some plugins.
     type: class-toggle
   -
+    id: encore-workspace-gap
+    title: Workspace Gap
+    description: Space between split workspaces, and around them
+    type: variable-number-slider
+    default: 6
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  -
+    id: encore-no-workspace-inset
+    title: Workspaces Reach The Window Edge
+    description: Removes the space around split workspaces, keeping only the gap between them
+    type: class-toggle
+  -
     id: encore-mobile-oled-mode
     title: OLED Mode For Mobile
     description: Enables true black for any color theme in Encore. If you're looking for a true black theme for all devices, try the Blackout color theme in Encore!
@@ -533,11 +548,11 @@ body {
 }
 
 :is(.mod-root, .mod-root .workspace-split).mod-vertical > .workspace-tabs > .workspace-leaf-resize-handle::after {
-  transform: translateX(6px);
+  transform: translateX(calc(var(--encore-workspace-gap) / 2 + 4px));
 }
 
 :is(.mod-root, .mod-root .workspace-split).mod-horizontal > .workspace-tabs > .workspace-leaf-resize-handle::after {
-  transform: translateY(6px);
+  transform: translateY(calc(var(--encore-workspace-gap) / 2 + 4px));
 }
 
 .workspace-tabs {
@@ -585,7 +600,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) {
 .mod-root .workspace-tab-container .workspace-leaf-content {
   --en-opacity: 1;
   background-color: rgba(var(--grey-800-rgb), var(--en-opacity));
-  border-radius: var(--tab-radius);
+  border-radius: var(--en-panel-radius);
 }
 .mod-root .workspace-tab-container .workspace-leaf-content .canvas-wrapper {
   background-color: transparent;
@@ -598,7 +613,7 @@ body.theme-light.is-translucent:not(.is-fullscreen) {
 body.theme-light .mod-root .workspace-tab-container .workspace-leaf-content {
   --en-opacity: 1;
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
-  border-radius: var(--tab-radius);
+  border-radius: var(--en-panel-radius);
 }
 body.theme-light .mod-root .workspace-tab-container .workspace-leaf-content .canvas-wrapper {
   background-color: transparent;
@@ -611,64 +626,85 @@ body.theme-light.encore-fancy-headers .mod-root .workspace-tab-container .worksp
   background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
 }
 
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --en-tab-bar-height: var(--header-height);
+  position: relative;
+}
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: var(--en-tab-bar-height);
+}
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) {
+  padding-top: var(--en-tab-bar-height);
+}
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-content {
+  position: relative;
+}
+
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
+  --en-fancy-header-offset: calc(var(--header-height) + var(--en-tab-bar-height, 0px));
   position: relative;
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content > .view-header {
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
+  box-sizing: border-box;
+  height: var(--en-fancy-header-offset);
+  padding-top: var(--en-tab-bar-height, 0px);
   --en-opacity: var(--en-acrylic-opacity);
   background-color: rgba(var(--grey-800-rgb), var(--en-opacity));
   backdrop-filter: var(--en-acrylic);
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content > .view-content > div > div > .cm-scroller {
-  padding-top: calc(var(--header-height) + 32px);
+  padding-top: calc(var(--en-fancy-header-offset) + 32px);
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content > .view-content > iframe {
-  padding-top: var(--header-height);
+  padding-top: var(--en-fancy-header-offset);
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .markdown-reading-view > .markdown-preview-view {
-  padding-top: calc(var(--header-height) + 32px);
+  padding-top: calc(var(--en-fancy-header-offset) + 32px);
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .graph-controls {
-  margin-top: var(--header-height);
+  margin-top: var(--en-fancy-header-offset);
   background-color: rgba(var(--grey-700-rgb), var(--en-opacity));
   border: none;
   box-shadow: none;
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .canvas-wrapper .canvas-controls {
-  margin-top: var(--header-height);
+  margin-top: var(--en-fancy-header-offset);
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content .canvas-wrapper .markdown-preview-view {
   padding-top: 0;
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content[data-type=image] > .view-content {
-  padding-top: var(--header-height);
+  padding-top: var(--en-fancy-header-offset);
 }
 body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content[data-type=style-settings] > .view-content {
-  padding-top: var(--header-height);
+  padding-top: var(--en-fancy-header-offset);
 }
-body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content:not([data-type=markdown],
-[data-type=canvas],
-[data-type=graph],
-[data-type=localgraph],
-[data-type=pdf],
-[data-type=image],
-[data-type=style-settings],
-[data-type=excalidraw]) > .view-header {
+body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content:not([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header {
   position: relative;
+  height: var(--header-height);
+  padding-top: 0;
 }
 
 .is-translucent:not(.is-fullscreen) .mod-root .workspace-leaf {
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  border-radius: var(--en-panel-radius);
 }
 .is-translucent:not(.is-fullscreen) .mod-root .workspace-tab-container {
   overflow: visible;
 }
 
-.workspace-split.mod-vertical {
-  gap: 4px;
+.mod-root.workspace-split,
+.mod-root .workspace-split {
+  gap: var(--encore-workspace-gap);
 }
 
 .workspace-tab-header-container {
@@ -766,8 +802,8 @@ body.theme-light .mod-root .workspace-tab-header.is-active .workspace-tab-header
   padding: var(--size-4-3);
 }
 
-.is-translucent:not(.is-fullscreen) .workspace-tab-header-container-inner {
-  overflow: auto;
+body .workspace .mod-root .workspace-tabs .workspace-tab-header-container-inner {
+  overflow-clip-margin: 12px;
 }
 
 body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
@@ -806,7 +842,7 @@ body {
 
 .internal-embed:not(.image-embed) {
   background-color: var(--color-base-10);
-  border-radius: 8px;
+  border-radius: 14px;
   border-left: none;
   border: 1px solid var(--color-base-25);
   border-top-color: var(--color-base-30);
@@ -859,12 +895,12 @@ body {
 }
 
 .markdown-source-view .cm-sizer .HyperMD-codeblock-begin-bg {
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
 }
 .markdown-source-view .cm-sizer .HyperMD-codeblock-end-bg {
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
 }
 
 body:not(.encore-disable-logo-on-hr) .markdown-rendered hr,
@@ -913,7 +949,7 @@ body.encore-disable-logo-on-hr .cm-line.hr hr {
 }
 
 .internal-embed.image-embed img {
-  border-radius: 4px;
+  border-radius: 7px;
 }
 
 .markdown-rendered,
@@ -1058,7 +1094,7 @@ body.is-mobile .workspace-drawer {
 }
 body.is-mobile .workspace-drawer-inner {
   margin: 8px;
-  border-radius: 8px;
+  border-radius: 14px;
   border: 1px solid var(--color-base-20);
   border-top: 1px solid var(--color-base-25);
 }
@@ -1420,6 +1456,204 @@ body:not(.encore-disable-checklist-icons) li[data-task=b] > p > input:checked {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath d='M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z' /%3E%3C/svg%3E");
 }
 
+*,
+::before,
+::after {
+  corner-shape: squircle;
+}
+
+.menu-item,
+.clickable-icon {
+  corner-shape: squircle;
+}
+
+body {
+  --corner-shape: squircle;
+  --button-corner-shape: squircle;
+  --input-corner-shape: squircle;
+  --menu-corner-shape: squircle;
+  --tab-corner-shape: squircle;
+  --notice-corner-shape: squircle;
+  --tooltip-corner-shape: squircle;
+  --embed-actions-corner-shape: squircle;
+  --metadata-property-corner-shape: squircle;
+  --metadata-property-corner-shape-hover: squircle;
+  --metadata-property-corner-shape-focus: squircle;
+  --tab-switcher-preview-corner-shape: squircle;
+  --bases-cards-corner-shape: squircle;
+  --bases-kanban-card-corner-shape: squircle;
+  --radius-s: 7px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-xl: 40px;
+  --input-radius: 9px;
+  --image-radius: 7px;
+  --metadata-property-radius: 11px;
+  --metadata-property-radius-hover: 11px;
+  --metadata-property-radius-focus: 11px;
+  --table-selection-border-radius: 7px;
+  --tab-radius-active: 18px 18px 0 0;
+  --bases-table-cell-radius-active: 4px;
+  --bases-table-cell-radius-focus: 4px;
+  --en-panel-radius: 29.5px;
+}
+
+input[type=radio],
+.checkbox-container,
+.checkbox-container::after,
+.list-bullet::after,
+a.tag,
+.cm-hashtag,
+.multi-select-pill,
+.multi-select-pill::after,
+.text-icon-button.mod-pill,
+.setting-group-filter,
+.setting-group-filter-badge,
+.setting-hotkey,
+.setting-hotkey-icon,
+.empty-state-hotkey,
+.suggestion-hotkey,
+.highlight-swatch,
+.search-input-container,
+.search-input-container input,
+.document-search-input,
+.document-replace-input,
+.search-input-clear-button,
+.more-options-icon,
+.sync-history-list-item-avatar,
+.canvas-node-connection-point::after,
+.progress-bar-context,
+.pull-out-action,
+.mobile-onboarding-radio-button,
+.mobile-onboarding-radio-button::after,
+button.mod-loading::after,
+.workspace-tab-header-container .workspace-tab-header::before,
+.workspace-tab-header-container .workspace-tab-header::after,
+.workspace-leaf-resize-handle::after,
+body:not(.encore-disable-checklist-icons) input[type=checkbox] {
+  corner-shape: round;
+}
+
+body.is-mobile button,
+body.is-mobile input,
+body.is-mobile select,
+body.is-mobile .clickable-icon,
+body.is-mobile .mobile-navbar,
+body.is-mobile .mobile-navbar-action,
+body.is-mobile .menu-group .menu-item:only-child {
+  corner-shape: round;
+}
+
+body {
+  --menu-radius: calc(var(--radius-s) + 12.88px);
+}
+
+.status-bar {
+  bottom: 3px;
+  right: 3px;
+  border-radius: 999px;
+  corner-shape: round;
+}
+
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  padding-inline-end: 4px;
+}
+
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked, .mod-top-left-space) > .workspace-tab-header-container {
+  padding-inline-start: 4px;
+}
+
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked, .mod-top-left-space) .workspace-tab-header:first-child,
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked, .mod-top-left-space) .workspace-tab-header:first-child .workspace-tab-header-inner {
+  border-start-start-radius: calc(var(--en-panel-radius) - 7.36px);
+}
+
+:root {
+  --encore-workspace-gap: 6px;
+}
+
+body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
+  padding: var(--encore-workspace-gap);
+}
+
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) {
+  --en-immersive-bg: rgb(var(--grey-800-rgb));
+}
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) > .mod-root > div.workspace-tabs:only-of-type .workspace-leaf,
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) > .mod-root > div.workspace-tabs:only-of-type .workspace-leaf-content {
+  border-radius: 0;
+}
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) > .mod-root > div.workspace-tabs:only-of-type .workspace-leaf {
+  box-shadow: none;
+}
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) > .side-dock-ribbon.mod-primary {
+  --ribbon-background-collapsed: var(--en-immersive-bg);
+  background-color: var(--en-immersive-bg);
+  border-color: transparent;
+  transition: none;
+}
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) > .side-dock-ribbon.mod-primary::before {
+  background-color: var(--en-immersive-bg);
+}
+
+body.theme-light:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) {
+  --en-immersive-bg: rgb(var(--grey-900-rgb));
+}
+
+body:not(.encore-no-workspace-inset, .is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) > .mod-root > div.workspace-tabs:only-of-type {
+  margin: calc(-1 * var(--encore-workspace-gap));
+  height: calc(100% + 2 * var(--encore-workspace-gap));
+}
+
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
+  --en-header-rgb: var(--grey-800-rgb);
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off).theme-light {
+  --en-header-rgb: var(--grey-900-rgb);
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::after,
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::before,
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--en-fancy-header-offset) + 40px);
+  pointer-events: none;
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::after {
+  z-index: 1;
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header {
+  z-index: 2;
+  background: none;
+  backdrop-filter: none;
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::before, body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::after {
+  z-index: -1;
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::before {
+  backdrop-filter: blur(1px);
+  background-image: linear-gradient(to top, rgba(var(--en-header-rgb), 0), rgba(var(--en-header-rgb), var(--en-acrylic-opacity)) 40px);
+  mask-image: linear-gradient(to top, transparent, #000 10px);
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw])::after {
+  backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to top, transparent 10px, #000 20px);
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::before {
+  backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to top, transparent 20px, #000 30px);
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-header::after {
+  backdrop-filter: var(--en-acrylic);
+  mask-image: linear-gradient(to top, transparent 30px, #000 40px);
+}
+body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) .workspace-tab-container .workspace-leaf-content:is([data-type=markdown], [data-type=canvas], [data-type=graph], [data-type=localgraph], [data-type=pdf], [data-type=image], [data-type=style-settings], [data-type=excalidraw]) > .view-content {
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--en-fancy-header-offset));
+}
+
 body:not(.encore-disable-grain) .workspace::before {
   content: "";
   position: fixed;
@@ -1458,7 +1692,7 @@ body:not(.encore-no-calendar) #calendar-container .arrow {
   -webkit-mask-size: 18px;
 }
 body:not(.encore-no-calendar) #calendar-container table {
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
   table-layout: fixed;
   border-width: 0;
@@ -1524,8 +1758,8 @@ body:not(.encore-no-excalidraw) .excalidraw.theme--dark {
   --color-primary: var(--color-accent);
   --color-primary-darker: var(--color-accent-1);
   --color-primary-darkest: var(--color-accent-2);
-  --border-radius-md: 4px;
-  --border-radius-lg: 8px;
+  --border-radius-md: 7px;
+  --border-radius-lg: 14px;
   --input-shadow: none;
   --input-shadow-hover: none;
 }
@@ -1602,7 +1836,7 @@ body:not(.encore-no-excalidraw) .workspace-leaf-content .excalidraw-view {
 
 body.encore-fancy-headers .workspace-leaf-content[data-type=excalidraw] .layer-ui__wrapper,
 body.encore-fancy-headers .workspace-leaf-content[data-type=excalidraw] .App-top-bar {
-  margin-top: var(--header-height);
+  margin-top: calc(var(--header-height) + var(--en-tab-bar-height, 0px));
 }
 body.encore-fancy-headers .excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-left,
 body.encore-fancy-headers .excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-right {
@@ -1678,7 +1912,7 @@ body:not(.encore-no-makemd) .mk-file-context-file {
 
 .block-language-dataview {
   background-color: var(--color-base-05);
-  border-radius: 8px;
+  border-radius: 14px;
   border-left: none;
 }
 
@@ -2536,7 +2770,7 @@ body {
   --en-acrylic-opacity: 0.66;
   --en-modal-backdrop: blur(25px);
   --header-height: 44px;
-  --tab-radius: 6px;
+  --tab-radius: 11px;
   --en-opacity: 1;
   text-underline-offset: 2px;
 }
@@ -2639,7 +2873,7 @@ body > .tooltip {
   color: var(--text-normal);
   animation: tooltip-appear 150ms ease-out;
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: 14px;
 }
 body > .tooltip > .tooltip-arrow {
   border-bottom-color: var(--tooltip-edge-colour);
@@ -2712,7 +2946,7 @@ body.encore-highlight-border .search-result-file-matched-text {
   border: 1px solid color-mix(in oklch, var(--en-highlight-color) 85%, transparent);
   box-shadow: 0 0 10px color-mix(in oklch, var(--en-highlight-color) 75%, transparent);
   padding: 0 0.15em;
-  border-radius: 0.2em;
+  border-radius: 0.35em;
 }
 body.encore-highlight-border .cm-s-obsidian span.cm-formatting-highlight:not(.cm-formatting-highlight-end),
 body.encore-highlight-border .cm-s-obsidian .cm-highlight-color-widget,

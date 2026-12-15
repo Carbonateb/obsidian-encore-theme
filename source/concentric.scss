@@ -54,60 +54,12 @@ body.encore-fancy-headers:not(.is-phone)
   padding-inline-start: $gap;
 }
 
-// (A single workspace has square corners, so its tabs keep theirs.)
 body.encore-fancy-headers:not(.is-phone)
   .mod-root
-  > div.workspace-split
   .workspace-tabs:not(.mod-stacked, .mod-top-left-space)
-  .workspace-tab-header:first-child,
-body.encore-fancy-headers:not(.is-phone)
-  .mod-root
-  > div.workspace-tabs:not(:only-of-type, .mod-stacked, .mod-top-left-space)
   .workspace-tab-header:first-child {
   &,
   .workspace-tab-header-inner {
     border-start-start-radius: concentric(var(--en-panel-radius), $gap);
   }
-}
-
-// The top-left corner of the window, when the left sidebar is closed. macOS
-// puts the window buttons there, over the floating tab bar, but the ribbon
-// pushes the workspace 44px to the right, so a rounded corner would run right
-// through the buttons. Instead the note's background spreads across the
-// ribbon, and the workspaces next to it join it with square corners, so the
-// buttons sit inside one surface whose corner is the window's own.
-body.encore-fancy-headers.mod-macos:not(.is-fullscreen, .is-mobile) {
-  // The ribbon normally starts below the tab bar, leaving room for the window
-  // buttons. It reaches the top instead, and keeps its icons where they were.
-  .side-dock-ribbon.mod-primary.is-collapsed {
-    --en-opacity: 1;
-    margin-top: 0;
-    padding-top: calc(var(--header-height) + 8px);
-    // Obsidian paints this ribbon with a stronger selector, so the panel's
-    // colour goes on top as an image
-    background-image: linear-gradient($grey-800, $grey-800);
-  }
-
-  .side-dock-ribbon.mod-primary.is-collapsed ~ .mod-root {
-    // The leftmost column of workspaces
-    > div.workspace-tabs:first-of-type,
-    > div.workspace-split.mod-horizontal:first-of-type {
-      margin-inline-start: 0;
-      margin-block: 0;
-    }
-
-    > div.workspace-tabs:first-of-type,
-    > div.workspace-split.mod-horizontal:first-of-type > .workspace-tabs {
-      .workspace-leaf,
-      .workspace-leaf-content {
-        border-start-start-radius: 0;
-        border-end-start-radius: 0;
-      }
-    }
-  }
-}
-
-body.theme-light.encore-fancy-headers.mod-macos:not(.is-fullscreen, .is-mobile)
-  .side-dock-ribbon.mod-primary.is-collapsed {
-  background-image: linear-gradient($grey-900, $grey-900);
 }

@@ -1,9 +1,12 @@
+@import "variables.scss";
+
 // Workspace layout
 // ===============================================
-// The main area changes shape with what's open. A single workspace fills its
-// space edge to edge with square corners, so it reads as the window itself.
-// Once it's split, each workspace becomes a rounded panel, with a gap between
-// them and (optionally) the same gap around them.
+// Workspaces float as rounded panels, with a gap between them and (optionally)
+// the same gap around them. The one exception is the immersive view: a single
+// workspace with both sidebars closed fills the whole window, square corners
+// and all, with its background running under the ribbon, so the window
+// buttons sit on the note itself.
 //
 // Obsidian's root split holds the workspaces as <div>s, with <hr> resize
 // handles in between, so :only-of-type tells a single workspace apart.
@@ -12,30 +15,51 @@
   --encore-workspace-gap: 6px;
 }
 
-// One workspace: square corners
-.mod-root > div.workspace-tabs:only-of-type {
-  .workspace-leaf,
-  .workspace-leaf-content {
-    border-radius: 0;
+// Space around the workspaces. Padding rather than margin, so the root keeps
+// its size.
+body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
+  padding: var(--encore-workspace-gap);
+}
+
+// Immersive view
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) {
+  --en-immersive-bg: rgb(var(--grey-800-rgb));
+
+  > .mod-root > div.workspace-tabs:only-of-type {
+    .workspace-leaf,
+    .workspace-leaf-content {
+      border-radius: 0;
+    }
+
+    .workspace-leaf {
+      box-shadow: none;
+    }
+  }
+
+  // The ribbon (and the strip above it, under the window buttons) takes the
+  // note's background, so the note runs to the window edge
+  > .side-dock-ribbon.mod-primary {
+    --ribbon-background-collapsed: var(--en-immersive-bg);
+    background-color: var(--en-immersive-bg);
+    border-color: transparent;
+    transition: none; // switch with the note, not after it
+
+    &::before {
+      background-color: var(--en-immersive-bg);
+    }
   }
 }
 
-// Split workspaces: space around them, the same as between them. A root with
-// a single split inside it is split too (stacked workspaces).
-body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
-  > div.workspace-split:only-of-type {
-    margin: var(--encore-workspace-gap);
-  }
+body.theme-light:not(.is-mobile) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) {
+  --en-immersive-bg: rgb(var(--grey-900-rgb));
+}
 
-  > div:not(:only-of-type) {
-    margin-block: var(--encore-workspace-gap);
-  }
-
-  > div:first-of-type:not(:only-of-type) {
-    margin-inline-start: var(--encore-workspace-gap);
-  }
-
-  > div:last-of-type:not(:only-of-type) {
-    margin-inline-end: var(--encore-workspace-gap);
-  }
+// The immersive workspace cancels the padding around it. Obsidian sizes it
+// at 100% of the root's content box, so it grows by the padding too.
+body:not(.encore-no-workspace-inset, .is-mobile)
+  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+  > .mod-root
+  > div.workspace-tabs:only-of-type {
+  margin: calc(-1 * var(--encore-workspace-gap));
+  height: calc(100% + 2 * var(--encore-workspace-gap));
 }
