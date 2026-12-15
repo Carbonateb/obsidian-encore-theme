@@ -28,7 +28,7 @@
 // time. With blur turned off, or on mobile, the header keeps the single blur
 // from workspace.scss.
 
-$blurs: 1px, 2px, 3px, 4px, 5px;
+$blurs: 1px, 3px, 3px, 3px, 3px;
 $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 
 // The top of layer $n's fade-in band: the header split into equal bands
@@ -43,7 +43,7 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 // Stops for an exponential ease-in from transparent at $from to opaque at $to
 // (both lengths, or calc() expressions). $color is an "r, g, b" list (or a
 // var() holding one) and $max the alpha it ends at.
-@function expo-fade($from, $to, $color: "0, 0, 0", $max: 1, $steps: 8, $k: 4) {
+@function expo-fade($from, $to, $color: "0, 0, 0", $max: 1, $steps: 8, $k: 0.1) {
   $stops: ();
   @for $i from 0 through $steps {
     $t: math.div($i, $steps);
@@ -55,9 +55,25 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 }
 
 body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
+  // The panel's colour moves out to the leaf, so the blur layers only see the
+  // note. Otherwise they also blur the darker window behind the panel's
+  // rounded corners, which tinted the header's top corners. Low specificity,
+  // so immersive view can still square these corners.
+  :where(.mod-root .workspace-tab-container) .workspace-leaf {
+    background-color: rgb(var(--grey-800-rgb));
+    border-radius: var(--en-panel-radius);
+  }
+
+  &.theme-light :where(.mod-root .workspace-tab-container) .workspace-leaf {
+    background-color: rgb(var(--grey-900-rgb));
+  }
+
   .mod-root .workspace-tab-container .workspace-leaf-content {
     // No squircle clip above the layers (see the top of this file)
     overflow: visible;
+    background-color: transparent;
+    // A backdrop root: the layers blur what the leaf draws, nothing behind it
+    filter: opacity(1);
 
     &::before,
     &::after,
@@ -110,22 +126,22 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
 
     &::after {
       backdrop-filter: blur(list.nth($blurs, 2));
-      mask-image: linear-gradient(to top, expo-fade(band(1), band(2)));
+      mask-image: linear-gradient(to top, transparent band(1), #000 band(2));
     }
 
     > .view-header::before {
       backdrop-filter: blur(list.nth($blurs, 3));
-      mask-image: linear-gradient(to top, expo-fade(band(2), band(3)));
+      mask-image: linear-gradient(to top, transparent band(2), #000 band(3));
     }
 
     > .view-header > .view-header-left::before {
       backdrop-filter: blur(list.nth($blurs, 4));
-      mask-image: linear-gradient(to top, expo-fade(band(3), band(4)));
+      mask-image: linear-gradient(to top, transparent band(3), #000 band(4));
     }
 
     > .view-header::after {
       backdrop-filter: blur(list.nth($blurs, 5));
-      mask-image: linear-gradient(to top, expo-fade(band(4), band(5)));
+      mask-image: linear-gradient(to top, transparent band(4), #000 band(5));
     }
 
     // The note clips itself to the panel, and fades out towards the top edge
