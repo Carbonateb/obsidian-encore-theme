@@ -145,11 +145,16 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
       mask-image: linear-gradient(to top, transparent band(4), #000 band(5));
     }
 
-    // The note clips itself to the panel, and fades out towards the top edge
+    // The note clips itself to the panel, and fades out towards the top edge.
+    // It's fully gone above --en-content-fade-start (from the panel's top
+    // edge), and fully visible from the bottom of the header down. Tune the
+    // start here: 0px fades across the whole header, the tab bar's height
+    // fades only behind the breadcrumb strip.
+    --en-content-fade-start: calc(var(--en-fancy-header-offset) * 0.4);
     > .view-content {
       border-radius: inherit;
       overflow: hidden;
-      mask-image: linear-gradient(to bottom, expo-fade(0px, var(--en-fancy-header-offset)));
+      mask-image: linear-gradient(to bottom, transparent var(--en-content-fade-start), expo-fade(var(--en-content-fade-start), var(--en-fancy-header-offset)));
     }
   }
 
