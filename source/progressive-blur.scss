@@ -148,8 +148,8 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
     // The note clips itself to the panel, and fades out right at the top edge:
     // transparent at the panel's top edge, fully visible from
     // --en-content-fade-end down. Tune it here: 0px turns the fade off,
-    // var(--en-fancy-header-offset) fades across the whole header.
-    --en-content-fade-end: calc(var(--en-fancy-header-offset) * 0.4);
+    // var(--en-fancy-header-offset) fades across the header, more reaches below.
+    --en-content-fade-end: calc(var(--en-fancy-header-offset) * 1.5);
     > .view-content {
       border-radius: inherit;
       overflow: hidden;
