@@ -54,15 +54,16 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
   @return $stops;
 }
 
-// Stops for a smootherstep fade (6t^5 - 15t^4 + 10t^3) from transparent at
-// $from to opaque at $to. Its slope and curvature are zero at both ends, so it
-// eases out of transparent and into opaque with no visible start or end (G2
-// continuous). The more steps, the closer the gradient follows the curve.
+// Stops for a smooth fade from transparent at $from to opaque at $to, along
+// 1 - (1 - t)^3. Its slope and curvature are zero at the opaque end, so it
+// eases into the content with no visible end (G2 continuous there). The
+// transparent end starts at full slope: it sits at the window's edge, so it
+// needs no easing. The more steps, the closer the gradient follows the curve.
 @function smooth-fade($from, $to, $steps: 16) {
   $stops: ();
   @for $i from 0 through $steps {
     $t: math.div($i, $steps);
-    $a: $t * $t * $t * ($t * ($t * 6 - 15) + 10);
+    $a: 1 - math.pow(1 - $t, 3);
     $a: math.div(math.round($a * 1000), 1000);
     $stops: list.append($stops, string.unquote("rgba(0, 0, 0, #{$a}) calc(#{$from} + (#{$to} - #{$from}) * #{$t})"), comma);
   }
