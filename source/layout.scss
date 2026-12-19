@@ -95,12 +95,13 @@ body:not(.is-mobile)
   box-shadow: none;
 }
 
-// Notes in the leftmost column make room for the floating ribbon
+// Views in the leftmost column make room for the floating ribbon. Not the
+// canvas-like views, which draw right up to the edge.
 body:not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   > div:first-of-type
-  .workspace-leaf-content[data-type="markdown"]
+  .workspace-leaf-content:not([data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"], [data-type="excalidraw"])
   > .view-content {
   padding-inline-start: 40px;
 }
