@@ -366,15 +366,17 @@ body:not(.is-mobile) .prompt {
   border-inline-end: none;
 }
 
-// Settings window (a popout). No window title: the settings run right up to
-// the top edge, sidebar and all, and a strip along the top stays draggable.
-// The window buttons sit as far in as in the main window (see layout.scss).
+// Popout windows for modals (settings, the theme and plugin browsers). No
+// window title: the modal runs right up to the top edge, sidebar and all, and
+// a strip along the top stays draggable. The window buttons sit as far in as
+// in the main window (see layout.scss).
 body.is-popout-modal.is-frameless {
   --traffic-lights-offset-x: calc(var(--header-height) + 10px);
   --traffic-lights-offset-y: calc(var(--header-height) + 12px);
 
   .titlebar {
     border-bottom: none;
+    background: none;
   }
 
   .titlebar-text {
@@ -382,7 +384,7 @@ body.is-popout-modal.is-frameless {
   }
 }
 
-body.is-popout-modal.is-frameless:not(.is-fullscreen) .modal.mod-settings {
+body.is-popout-modal.is-frameless:not(.is-fullscreen) > .modal {
   position: relative;
   height: calc(100% + var(--titlebar-height));
   margin-top: calc(-1 * var(--titlebar-height));
@@ -400,11 +402,12 @@ body.is-popout-modal.is-frameless:not(.is-fullscreen) .modal.mod-settings {
   }
 
   // Room for the window buttons above the sidebar's search
-  .vertical-tab-header {
+  .vertical-tab-header,
+  .modal-sidebar {
     padding-top: var(--header-height);
   }
 
-  // As much space above the first card as beside it
+  // As much space above the first settings card as beside it
   .vertical-tab-content {
     padding-top: var(--size-4-8);
   }
