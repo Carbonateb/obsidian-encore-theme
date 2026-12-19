@@ -38,26 +38,24 @@ body:not(.is-mobile) .mod-root > div.workspace-tabs {
   }
 }
 
-// Floating ribbon
+// Ribbon with the left sidebar closed: just its icons, top aligned below the
+// tab bar and view header, as if drawn on the note. No capsule.
 body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
   position: fixed;
   z-index: var(--layer-status-bar);
-  inset-inline-start: calc(var(--encore-workspace-gap) + 4px);
-  top: 50%;
-  translate: 0 -50%;
-  width: auto;
+  top: calc(2 * var(--header-height) + var(--en-top-row-shift));
+  inset-inline-start: var(--en-top-row-shift);
+  width: var(--ribbon-width);
   height: auto;
   margin: 0;
-  padding: 4px;
+  padding: var(--size-4-2) var(--size-4-1);
   gap: 2px;
   border: none;
-  border-radius: 999px;
-  corner-shape: round;
-  --en-opacity: 0.5;
-  --ribbon-background-collapsed: #{$grey-600};
-  background-color: $grey-600;
-  backdrop-filter: var(--en-acrylic);
-  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.3);
+  border-radius: 0;
+  --ribbon-background-collapsed: transparent;
+  background-color: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
 
   // The strip Obsidian keeps above the ribbon for the window buttons
   &::before {
@@ -70,29 +68,13 @@ body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
     margin: 0;
     padding: 0;
   }
-
-  .side-dock-ribbon-action {
-    border-radius: 999px;
-    corner-shape: round;
-  }
 }
 
-// With both sidebars closed, the ribbon is just its icons, at the top, as if
-// drawn on the note. (CSS can't tell a single workspace from a split here, so
-// this goes for both.)
+// In the immersive view the workspace reaches the window edge
 body:not(.is-mobile)
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
   > .side-dock-ribbon.mod-primary.is-collapsed {
-  top: calc(2 * var(--header-height)); // below the tab bar and view header
   inset-inline-start: 0;
-  translate: none;
-  width: var(--ribbon-width);
-  padding: var(--size-4-2) var(--size-4-1);
-  border-radius: 0;
-  --ribbon-background-collapsed: transparent;
-  background-color: transparent;
-  backdrop-filter: none;
-  box-shadow: none;
 }
 
 // Views in the leftmost column make room for the floating ribbon. Not the
@@ -151,6 +133,49 @@ body:not(.encore-no-workspace-inset, .is-mobile)
   > div.workspace-tabs:only-of-type {
   margin: calc(-1 * var(--encore-workspace-gap));
   height: calc(100% + 2 * var(--encore-workspace-gap));
+}
+
+// Top row
+// ===============================================
+// The window buttons sit one gap below the window's top edge (see below), so
+// everything else in the top row comes down by the same amount. A floating
+// workspace already starts one gap down; the sidebars and the immersive view
+// don't, so they get it as padding.
+body:not(.is-mobile, .is-popout-modal) {
+  --en-top-row-shift: var(--en-traffic-lights-gap);
+
+  :is(.mod-left-split, .mod-right-split) > .workspace-tabs.mod-top > .workspace-tab-header-container {
+    height: calc(var(--header-height) + var(--en-top-row-shift));
+    padding-top: var(--en-top-row-shift);
+  }
+
+  // The ribbon next to an open left sidebar starts level with its content
+  .workspace > .side-dock-ribbon.mod-primary:not(.is-collapsed) > .side-dock-actions {
+    margin-top: var(--en-top-row-shift);
+  }
+
+  // The right sidebar button. Obsidian pins it to the window's top-right
+  // corner, so the padding above doesn't move it. Over a floating workspace
+  // it also comes in by a gap. (With both sidebars closed, CSS can't tell the
+  // immersive view from a split, so it stays at the edge.)
+  .workspace .sidebar-toggle-button.mod-right {
+    translate: 0 var(--en-top-row-shift);
+  }
+
+  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
+    translate: calc(-1 * var(--en-top-row-shift)) var(--en-top-row-shift);
+  }
+
+  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+    > .mod-root
+    > div.workspace-tabs:only-of-type {
+    --en-tab-bar-height: calc(var(--header-height) + var(--en-top-row-shift));
+
+    > .workspace-tab-header-container {
+      height: calc(var(--header-height) + var(--en-top-row-shift));
+      padding-top: var(--en-top-row-shift);
+    }
+  }
 }
 
 // Window buttons (macOS)
