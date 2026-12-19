@@ -28,7 +28,7 @@
 // time. With blur turned off, or on mobile, the header keeps the single blur
 // from workspace.scss.
 
-$blurs: 1px, 3px, 3px, 3px, 3px;
+$blurs: 1px, 1.2px, 1.4px, 1.5px, 1.6px;
 $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 
 // The top of layer $n's fade-in band: the header split into equal bands
@@ -50,6 +50,21 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
     $a: math.div(math.pow(math.$e, $k * $t) - 1, math.pow(math.$e, $k) - 1);
     $a: math.div(math.round($a * 1000), 1000);
     $stops: list.append($stops, string.unquote("rgba(#{$color}, calc(#{$max} * #{$a})) calc(#{$from} + (#{$to} - #{$from}) * #{$t})"), comma);
+  }
+  @return $stops;
+}
+
+// Stops for a smootherstep fade (6t^5 - 15t^4 + 10t^3) from transparent at
+// $from to opaque at $to. Its slope and curvature are zero at both ends, so it
+// eases out of transparent and into opaque with no visible start or end (G2
+// continuous). The more steps, the closer the gradient follows the curve.
+@function smooth-fade($from, $to, $steps: 16) {
+  $stops: ();
+  @for $i from 0 through $steps {
+    $t: math.div($i, $steps);
+    $a: $t * $t * $t * ($t * ($t * 6 - 15) + 10);
+    $a: math.div(math.round($a * 1000), 1000);
+    $stops: list.append($stops, string.unquote("rgba(0, 0, 0, #{$a}) calc(#{$from} + (#{$to} - #{$from}) * #{$t})"), comma);
   }
   @return $stops;
 }
@@ -145,15 +160,16 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
       mask-image: linear-gradient(to top, transparent band(4), #000 band(5));
     }
 
-    // The note clips itself to the panel, and fades out right at the top edge:
+    // The note clips itself to the panel, and fades out (smoothly, see
+    // smooth-fade) towards the top edge:
     // transparent at the panel's top edge, fully visible from
     // --en-content-fade-end down. Tune it here: 0px turns the fade off,
     // var(--en-fancy-header-offset) fades across the header, more reaches below.
-    --en-content-fade-end: calc(var(--en-fancy-header-offset) * 1.5);
+    --en-content-fade-end: calc(var(--en-fancy-header-offset) * 1.33);
     > .view-content {
       border-radius: inherit;
       overflow: hidden;
-      mask-image: linear-gradient(to bottom, expo-fade(0px, var(--en-content-fade-end)));
+      mask-image: linear-gradient(to bottom, smooth-fade(0px, var(--en-content-fade-end)));
     }
   }
 
