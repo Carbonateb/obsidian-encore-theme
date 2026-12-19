@@ -55,15 +55,20 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 }
 
 // Stops for a smooth fade from transparent at $from to opaque at $to, along
-// 1 - (1 - t)^3. Its slope and curvature are zero at the opaque end, so it
+// 1 - (1 - t^p)^3. Its slope and curvature are zero at the opaque end, so it
 // eases into the content with no visible end (G2 continuous there). The
-// transparent end starts at full slope: it sits at the window's edge, so it
-// needs no easing. The more steps, the closer the gradient follows the curve.
-@function smooth-fade($from, $to, $steps: 16) {
+// transparent end sits at the window's edge, so it needs no easing.
+// $content-fade-curve is p: 1 is the plain curve, higher values keep the
+// middle more transparent (and soften the top a little), lower ones make it
+// more opaque. Both ends stay put. The more steps, the closer the gradient
+// follows the curve.
+$content-fade-curve: 1.4;
+
+@function smooth-fade($from, $to, $p: $content-fade-curve, $steps: 16) {
   $stops: ();
   @for $i from 0 through $steps {
     $t: math.div($i, $steps);
-    $a: 1 - math.pow(1 - $t, 3);
+    $a: 1 - math.pow(1 - math.pow($t, $p), 3);
     $a: math.div(math.round($a * 1000), 1000);
     $stops: list.append($stops, string.unquote("rgba(0, 0, 0, #{$a}) calc(#{$from} + (#{$to} - #{$from}) * #{$t})"), comma);
   }
