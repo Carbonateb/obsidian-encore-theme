@@ -1,36 +1,38 @@
-// Style Settings, opened as a pane in the workspace
+// Style Settings
 // ===============================================
-// Laid out like Obsidian's own settings: a plain search row with real
-// buttons, each group's settings merged into one card with dividers, and the
-// controls on the right when there's room. (The plugin's settings tab, inside
-// the settings window, is left alone.)
+// Laid out like Obsidian's own settings, both as a pane in the workspace and
+// as its tab in the settings window: a plain search row with real buttons,
+// each group's settings merged into one card with dividers, no indenting for
+// subgroups, headings lined up with the text in the cards, and the controls
+// on the right.
 //
 // Obsidian 1.15 draws every .setting-item as its own card, which suits its
 // .setting-items groups but not Style Settings, which has none. In a group
 // (.style-settings-container) the settings always come before any
 // subheadings, so the first and last setting of a group are easy to find.
 
-.workspace-leaf-content[data-type="style-settings"] > .view-content {
-  // For the controls-on-the-right layout below
-  container-type: inline-size;
+// Squircle corners look smaller than round ones of the same radius, so the
+// cards get a larger one than Obsidian's
+$card-radius: calc(var(--setting-items-radius) * 1.6);
 
-  // Search row: no card, the field takes the room, buttons on the right
-  > .setting-item:first-child {
-    align-items: center;
-    margin: var(--size-4-4) 0 var(--size-4-8);
-    padding: 0;
-    background: none;
+@mixin search-row {
+  align-items: center;
+  margin: var(--size-4-4) 0 var(--size-4-8);
+  padding: 0;
+  border-radius: 0;
+  background: none;
 
-    .setting-item-info {
-      flex: 1 1 auto;
-    }
-
-    .setting-item-control {
-      flex: 0 0 auto;
-      gap: var(--size-4-2);
-    }
+  .setting-item-info {
+    flex: 1 1 auto;
   }
 
+  .setting-item-control {
+    flex: 0 0 auto;
+    gap: var(--size-4-2);
+  }
+}
+
+@mixin layout {
   // Import and Export are links in the plugin; make them buttons
   .style-settings-import,
   .style-settings-export {
@@ -52,6 +54,22 @@
       background-color: var(--interactive-hover);
       color: var(--text-normal);
     }
+  }
+
+  // No indenting for subgroups (the plugin's and Encore's own, in main.scss)
+  .style-settings-container,
+  .style-settings-heading[data-level] + .style-settings-container {
+    padding-left: 0;
+  }
+
+  // Headings line up with the text in the cards. A subgroup's collapse arrow
+  // sits in the space before it.
+  .style-settings-heading {
+    padding-inline: var(--setting-items-padding-x);
+  }
+
+  .style-settings-heading .style-settings-collapse-indicator {
+    margin-left: -17px;
   }
 
   // The top section is always open (collapsed: false in style-settings.yaml),
@@ -80,21 +98,43 @@
 
     &:first-child {
       padding-top: var(--setting-items-padding-y);
-      border-start-start-radius: var(--setting-items-radius);
-      border-start-end-radius: var(--setting-items-radius);
+      border-start-start-radius: $card-radius;
+      border-start-end-radius: $card-radius;
     }
 
     &:nth-last-child(1 of .setting-item:not(.setting-item-heading)) {
       margin-bottom: var(--size-4-6);
       padding-bottom: var(--setting-items-padding-y);
-      border-end-start-radius: var(--setting-items-radius);
-      border-end-end-radius: var(--setting-items-radius);
+      border-end-start-radius: $card-radius;
+      border-end-end-radius: $card-radius;
     }
   }
 }
 
-// Controls on the right, as in Obsidian's settings, once the pane is wide
-// enough. The plugin stacks them under the name in panes.
+// As a pane
+.workspace-leaf-content[data-type="style-settings"] > .view-content {
+  // For the controls-on-the-right layout below
+  container-type: inline-size;
+
+  > .setting-item:first-child {
+    @include search-row;
+  }
+
+  @include layout;
+}
+
+// As its tab in the settings window. The tab has no class of its own: it
+// holds just the search row and the sections, which no Obsidian tab does.
+.vertical-tab-content {
+  > .setting-item:first-child:nth-last-child(2) {
+    @include search-row;
+  }
+
+  @include layout;
+}
+
+// Controls on the right once the pane is wide enough. In panes, the plugin
+// stacks them under the name (its settings tab already has them on the right).
 @container (min-width: 600px) {
   .workspace-leaf-content[data-type="style-settings"] .style-settings-container > .setting-item:not(.setting-item-heading) {
     flex-direction: row;
