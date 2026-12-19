@@ -62,7 +62,7 @@ $tail: var(--en-fancy-header-offset); // The fade spans the whole header
 // middle more transparent (and soften the top a little), lower ones make it
 // more opaque. Both ends stay put. The more steps, the closer the gradient
 // follows the curve.
-$content-fade-curve: 1.4;
+$content-fade-curve: 2.2;
 
 @function smooth-fade($from, $to, $p: $content-fade-curve, $steps: 16) {
   $stops: ();
@@ -171,10 +171,12 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
     // transparent at the panel's top edge, fully visible from
     // --en-content-fade-end down. Tune it here: 0px turns the fade off,
     // var(--en-fancy-header-offset) fades across the header, more reaches below.
-    --en-content-fade-end: calc(var(--en-fancy-header-offset) * 1.33);
+    --en-content-fade-end: calc(var(--en-fancy-header-offset) * 1.5);
+    // No overflow here: views that scroll .view-content itself (Style
+    // Settings, the file explorer in the main area...) must keep their
+    // scrolling, and a scroller clips to its rounded corners anyway.
     > .view-content {
       border-radius: inherit;
-      overflow: hidden;
       mask-image: linear-gradient(to bottom, smooth-fade(0px, var(--en-content-fade-end)));
     }
   }
