@@ -366,6 +366,26 @@ body:not(.is-mobile) .prompt {
   border-inline-end: none;
 }
 
+// Settings popout window: run the tinted sidebar up under the titlebar
+// instead of starting below it, and drop the titlebar's divider.
+body.is-popout-modal.is-frameless .titlebar {
+  border-bottom: none;
+}
+
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen):has(.modal.mod-settings.mod-sidebar-layout) {
+  padding-top: 0;
+
+  .modal.mod-settings.mod-sidebar-layout {
+    .vertical-tab-header {
+      padding-top: var(--titlebar-height);
+    }
+
+    .vertical-tab-content-container {
+      margin-top: var(--titlebar-height);
+    }
+  }
+}
+
 .setting-item {
   border-top: none;
   padding: 0.5em 0;
