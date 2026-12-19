@@ -66,6 +66,7 @@ $card-radius: calc(var(--setting-items-radius) * 1.6);
   // sits in the space before it.
   .style-settings-heading {
     padding-inline: var(--setting-items-padding-x);
+    border-bottom: none;
   }
 
   .style-settings-heading .style-settings-collapse-indicator {

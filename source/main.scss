@@ -366,6 +366,45 @@ body:not(.is-mobile) .prompt {
   border-inline-end: none;
 }
 
+// Settings window (a popout). No window title: the settings run right up to
+// the top edge, sidebar and all, and a strip along the top stays draggable.
+// The window buttons sit as far in as in the main window (see layout.scss).
+body.is-popout-modal.is-frameless {
+  --traffic-lights-offset-x: calc(var(--header-height) + 10px);
+  --traffic-lights-offset-y: calc(var(--header-height) + 12px);
+
+  .titlebar {
+    border-bottom: none;
+  }
+
+  .titlebar-text {
+    display: none;
+  }
+}
+
+body.is-popout-modal.is-frameless:not(.is-fullscreen) .modal.mod-settings {
+  position: relative;
+  height: calc(100% + var(--titlebar-height));
+  margin-top: calc(-1 * var(--titlebar-height));
+
+  // The modal sits over the titlebar, so it takes over dragging the window
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--titlebar-height);
+    z-index: var(--layer-cover);
+    -webkit-app-region: drag;
+  }
+
+  // Room for the window buttons above the sidebar's search
+  .vertical-tab-header {
+    padding-top: var(--header-height);
+  }
+}
+
 .setting-item {
   border-top: none;
   padding: 0.5em 0;
