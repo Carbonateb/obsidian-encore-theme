@@ -403,6 +403,11 @@ body.is-popout-modal.is-frameless:not(.is-fullscreen) .modal.mod-settings {
   .vertical-tab-header {
     padding-top: var(--header-height);
   }
+
+  // As much space above the first card as beside it
+  .vertical-tab-content {
+    padding-top: var(--size-4-8);
+  }
 }
 
 .setting-item {
