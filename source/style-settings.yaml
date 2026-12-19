@@ -2,6 +2,7 @@
 
 name: Encore
 id: encore-settings
+collapsed: false
 settings:
   - 
     id: theme-dark

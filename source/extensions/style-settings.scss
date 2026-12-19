@@ -1,0 +1,108 @@
+// Style Settings, opened as a pane in the workspace
+// ===============================================
+// Laid out like Obsidian's own settings: a plain search row with real
+// buttons, each group's settings merged into one card with dividers, and the
+// controls on the right when there's room. (The plugin's settings tab, inside
+// the settings window, is left alone.)
+//
+// Obsidian 1.15 draws every .setting-item as its own card, which suits its
+// .setting-items groups but not Style Settings, which has none. In a group
+// (.style-settings-container) the settings always come before any
+// subheadings, so the first and last setting of a group are easy to find.
+
+.workspace-leaf-content[data-type="style-settings"] > .view-content {
+  // For the controls-on-the-right layout below
+  container-type: inline-size;
+
+  // Search row: no card, the field takes the room, buttons on the right
+  > .setting-item:first-child {
+    align-items: center;
+    margin: var(--size-4-4) 0 var(--size-4-8);
+    padding: 0;
+    background: none;
+
+    .setting-item-info {
+      flex: 1 1 auto;
+    }
+
+    .setting-item-control {
+      flex: 0 0 auto;
+      gap: var(--size-4-2);
+    }
+  }
+
+  // Import and Export are links in the plugin; make them buttons
+  .style-settings-import,
+  .style-settings-export {
+    display: inline-flex;
+    align-items: center;
+    height: var(--input-height);
+    margin: 0;
+    padding: 0 var(--size-4-4);
+    border-radius: var(--button-radius);
+    background-color: var(--interactive-normal);
+    box-shadow: var(--input-shadow);
+    color: var(--text-normal);
+    font-size: var(--font-ui-small);
+    font-weight: var(--input-font-weight);
+    text-decoration: none;
+    cursor: var(--cursor);
+
+    &:hover {
+      background-color: var(--interactive-hover);
+      color: var(--text-normal);
+    }
+  }
+
+  // The top section is always open (collapsed: false in style-settings.yaml),
+  // so it doesn't show a collapse arrow
+  .style-settings-heading[data-level="0"] .style-settings-collapse-indicator {
+    display: none;
+  }
+
+  // A group's settings form one card
+  .style-settings-container > .setting-item:not(.setting-item-heading) {
+    position: relative;
+    margin: 0;
+    padding: var(--size-4-4) var(--setting-items-padding-x);
+    border-radius: 0;
+    background-color: var(--setting-items-background);
+
+    // Divider between settings, inset like the text
+    + .setting-item:not(.setting-item-heading)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: var(--setting-items-padding-x);
+      right: var(--setting-items-padding-x);
+      border-top: var(--setting-items-divider-width) solid var(--setting-items-divider-color);
+    }
+
+    &:first-child {
+      padding-top: var(--setting-items-padding-y);
+      border-start-start-radius: var(--setting-items-radius);
+      border-start-end-radius: var(--setting-items-radius);
+    }
+
+    &:nth-last-child(1 of .setting-item:not(.setting-item-heading)) {
+      margin-bottom: var(--size-4-6);
+      padding-bottom: var(--setting-items-padding-y);
+      border-end-start-radius: var(--setting-items-radius);
+      border-end-end-radius: var(--setting-items-radius);
+    }
+  }
+}
+
+// Controls on the right, as in Obsidian's settings, once the pane is wide
+// enough. The plugin stacks them under the name in panes.
+@container (min-width: 600px) {
+  .workspace-leaf-content[data-type="style-settings"] .style-settings-container > .setting-item:not(.setting-item-heading) {
+    flex-direction: row;
+    align-items: center;
+
+    .setting-item-control {
+      flex: 0 0 auto;
+      padding-top: 0;
+    }
+  }
+}
