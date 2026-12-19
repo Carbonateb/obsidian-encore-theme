@@ -181,6 +181,53 @@ body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
     }
   }
 
+  // The theme and plugin browsers: the details (.community-modal-info, which
+  // scrolls) run under the bar holding the back button, which floats over
+  // them with a short progressive blur (Lucas's 1px then 3px layers) instead
+  // of its solid background. The details fade out under it like notes do.
+  .community-modal-details {
+    --en-community-bar: calc(var(--header-height) + var(--size-4-4));
+    position: relative;
+
+    > .setting-page-titlebar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--en-community-bar);
+      border: none;
+      background: none;
+      box-shadow: none;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: -1;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      &::before {
+        backdrop-filter: blur(list.nth($blurs, 1));
+        mask-image: linear-gradient(to top, expo-fade(0px, 50%));
+      }
+
+      &::after {
+        backdrop-filter: blur(list.nth($blurs, 2));
+        mask-image: linear-gradient(to top, transparent 50%, #000 100%);
+      }
+    }
+
+    > .community-modal-info {
+      padding-top: calc(var(--en-community-bar) + var(--size-4-4));
+      mask-image: linear-gradient(to bottom, smooth-fade(0px, calc(var(--en-community-bar) * 1.5)));
+    }
+  }
+
   // In translucent mode the leaf itself is rounded (for its shadow), and its
   // paint containment would clip with that squircle too
   &.is-translucent:not(.is-fullscreen) .mod-root .workspace-leaf {
