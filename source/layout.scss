@@ -89,13 +89,14 @@ body:not(.is-mobile)
 }
 
 // The window buttons now sit over the top-left workspace, so its tab bar
-// starts after them: 80px from the window edge, as Obsidian has it
+// starts after them. Obsidian leaves 80px; the buttons sit further in here,
+// so the room grows with them (tune --en-traffic-lights-room)
 body:not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   .mod-top-left-space
   > .workspace-tab-header-container {
-  padding-inline-start: calc(80px - var(--encore-workspace-gap));
+  padding-inline-start: calc(var(--en-traffic-lights-room) - var(--encore-workspace-gap));
 }
 
 body.encore-no-workspace-inset:not(.is-mobile)
@@ -103,7 +104,7 @@ body.encore-no-workspace-inset:not(.is-mobile)
   > .mod-root
   .mod-top-left-space
   > .workspace-tab-header-container {
-  padding-inline-start: 80px;
+  padding-inline-start: var(--en-traffic-lights-room);
 }
 
 // Immersive view
@@ -121,7 +122,7 @@ body:not(.is-mobile)
   }
 
   > .workspace-tab-header-container {
-    padding-inline-start: 80px;
+    padding-inline-start: var(--en-traffic-lights-room);
   }
 }
 
@@ -203,6 +204,8 @@ body:not(.is-mobile, .is-popout-modal) {
   --en-traffic-lights-gap: var(--encore-workspace-gap);
   --traffic-lights-offset-x: calc(var(--header-height) + 2 * var(--en-traffic-lights-gap) - 2px);
   --traffic-lights-offset-y: calc(var(--header-height) + 2 * var(--en-traffic-lights-gap));
+  // Room the tab bar leaves for the buttons, up to the sidebar button
+  --en-traffic-lights-room: calc(80px + 2 * var(--en-traffic-lights-gap) + 4px);
 
   &.encore-no-workspace-inset {
     --en-traffic-lights-gap: 0px;
