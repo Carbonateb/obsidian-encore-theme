@@ -25,12 +25,21 @@ body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
   padding: var(--encore-workspace-gap);
 }
 
-// Going in and out of the immersive view, the workspace grows into the gap and
-// its corners square off smoothly
+// Going in and out of the immersive view, the workspace grows into the gap,
+// its corners square off and its tab bar takes the room above the tabs, all
+// smoothly. The tab bar height is registered as a length so it animates, and
+// the header, blur and content offsets that follow it animate along.
+@property --en-tab-bar-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 body:not(.is-mobile) .mod-root > div.workspace-tabs {
   transition:
     margin var(--anim-duration-moderate) var(--anim-motion-smooth),
-    height var(--anim-duration-moderate) var(--anim-motion-smooth);
+    height var(--anim-duration-moderate) var(--anim-motion-smooth),
+    --en-tab-bar-height var(--anim-duration-moderate) var(--anim-motion-smooth);
 
   .workspace-leaf,
   .workspace-leaf-content {
@@ -173,9 +182,14 @@ body:not(.is-mobile, .is-popout-modal) {
     --en-tab-bar-height: calc(var(--header-height) + var(--en-top-row-shift));
 
     > .workspace-tab-header-container {
-      height: calc(var(--header-height) + var(--en-top-row-shift));
-      padding-top: var(--en-top-row-shift);
+      height: max(var(--header-height), var(--en-tab-bar-height));
     }
+  }
+
+  // The room above the tabs follows the (animated) tab bar height, so it
+  // also eases back out when leaving the immersive view
+  .mod-root > div.workspace-tabs > .workspace-tab-header-container {
+    padding-top: max(0px, calc(var(--en-tab-bar-height) - var(--header-height)));
   }
 }
 
@@ -205,7 +219,7 @@ body:not(.is-mobile, .is-popout-modal) {
   --traffic-lights-offset-x: calc(var(--header-height) + 2 * var(--en-traffic-lights-gap) - 2px);
   --traffic-lights-offset-y: calc(var(--header-height) + 2 * var(--en-traffic-lights-gap));
   // Room the tab bar leaves for the buttons, up to the sidebar button
-  --en-traffic-lights-room: calc(80px + 2 * var(--en-traffic-lights-gap) + 4px);
+  --en-traffic-lights-room: calc(80px + 2 * var(--en-traffic-lights-gap));
 
   &.encore-no-workspace-inset {
     --en-traffic-lights-gap: 0px;
