@@ -110,6 +110,19 @@ $card-radius: calc(var(--setting-items-radius) * 1.6);
       border-end-end-radius: $card-radius;
     }
   }
+
+  // Round corners on Windows (see squircle.scss), so Obsidian's own radius
+  body.mod-windows & .style-settings-container > .setting-item:not(.setting-item-heading) {
+    &:first-child {
+      border-start-start-radius: var(--setting-items-radius);
+      border-start-end-radius: var(--setting-items-radius);
+    }
+
+    &:nth-last-child(1 of .setting-item:not(.setting-item-heading)) {
+      border-end-start-radius: var(--setting-items-radius);
+      border-end-end-radius: var(--setting-items-radius);
+    }
+  }
 }
 
 // As a pane

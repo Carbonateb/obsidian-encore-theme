@@ -1,5 +1,7 @@
 @import "variables.scss";
 
+$tab-gap: 4px; // Space around the tabs in a tab bar (see workspace.scss)
+
 // Workspace layout
 // ===============================================
 // Workspaces float as rounded panels, with a gap between them and (optionally)
@@ -223,6 +225,94 @@ body:not(.is-mobile, .is-popout-modal) {
 
   &.encore-no-workspace-inset {
     --en-traffic-lights-gap: 0px;
+  }
+}
+
+// Window buttons (Windows and Linux)
+// ===============================================
+// No traffic lights here: the minimise, maximise and close buttons are part
+// of the page (.titlebar-button-container.mod-right), so Encore places them
+// itself. They sit in the top row like the tabs: as tall as a tab, level
+// with the tabs, and as far in from the window's right edge as the tabs are
+// from a floating panel's top. Their hover takes the tabs' corner, and Close
+// still turns red. Whichever tab bar runs under them (.mod-top-right-space)
+// leaves room for them, and the right sidebar button sits just before them.
+//
+// On the left there's nothing to make room for, so the tab bar starts one
+// gap in, like at the other edges. With the left sidebar closed, its button
+// leaves the ribbon for the top row (like on macOS), in line with the ribbon
+// icons below it, and the tabs start after it.
+body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout-window, .is-fullscreen) {
+  --en-window-button-width: 40px;
+  --en-window-buttons-width: calc(3 * var(--en-window-button-width));
+  // From the window's right edge to the end of the tab bar's own content
+  --en-window-buttons-room: calc(var(--en-top-row-shift) + var(--en-window-buttons-width) + 2 * #{$tab-gap});
+
+  .titlebar-button-container.mod-right {
+    top: calc(var(--en-top-row-shift) + #{$tab-gap});
+    inset-inline-end: calc(var(--en-top-row-shift) + #{$tab-gap});
+    height: calc(var(--header-height) - 2 * #{$tab-gap});
+  }
+
+  .titlebar-button:not(.mod-logo) {
+    justify-content: center;
+    width: var(--en-window-button-width);
+    padding: 0;
+    border-radius: calc(var(--en-panel-radius) - #{$tab-gap});
+  }
+
+  .titlebar-button.mod-close:hover {
+    --icon-color: #fff;
+  }
+
+  // A floating workspace's right edge is one gap in already. The sidebar's
+  // tab bar and the immersive view's reach the window's edge (below).
+  .workspace .mod-root .workspace-tabs.mod-top-right-space > .workspace-tab-header-container {
+    padding-inline-end: calc(var(--en-window-buttons-room) - var(--en-top-row-shift));
+  }
+
+  .workspace .mod-right-split .workspace-tabs.mod-top-right-space > .workspace-tab-header-container,
+  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+    > .mod-root
+    > div.workspace-tabs.mod-top-right-space:only-of-type
+    > .workspace-tab-header-container {
+    padding-inline-end: var(--en-window-buttons-room);
+  }
+
+  // Obsidian keeps the right sidebar button in the tab bar here, so the room
+  // above moves it along. It needs none of the macOS nudging.
+  .workspace .sidebar-toggle-button.mod-right,
+  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
+    translate: none;
+  }
+
+  // The left sidebar button, with the sidebar open: level with the top row
+  .workspace > .side-dock-ribbon.mod-primary:not(.is-collapsed) > .sidebar-toggle-button {
+    translate: 0 var(--en-top-row-shift);
+  }
+
+  // ...and with it closed, in the top row above the ribbon icons. (The
+  // ribbon clips, so the button is placed against the window instead.)
+  .workspace > .side-dock-ribbon.mod-primary.is-collapsed > .sidebar-toggle-button {
+    position: fixed;
+    top: var(--en-top-row-shift);
+    inset-inline-start: var(--en-top-row-shift);
+  }
+
+  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+    > .side-dock-ribbon.mod-primary.is-collapsed
+    > .sidebar-toggle-button {
+    inset-inline-start: 0;
+  }
+
+  // The top-left tab bar starts after that button, wherever the workspace
+  // starts
+  .workspace:not(.is-left-sidedock-open) > .mod-root .mod-top-left-space > .workspace-tab-header-container,
+  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+    > .mod-root
+    > div.workspace-tabs:only-of-type
+    > .workspace-tab-header-container {
+    padding-inline-start: var(--ribbon-width);
   }
 }
 

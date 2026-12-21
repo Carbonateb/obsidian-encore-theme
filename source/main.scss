@@ -413,6 +413,22 @@ body.is-popout-modal.is-frameless:not(.is-fullscreen) > .modal {
   }
 }
 
+// On Windows and Linux the window buttons are part of the page, in the top
+// right corner, and the modal would cover them. They come above it, along
+// with the rest of the titlebar, which is just as draggable as the modal's
+// strip. The sidebar needs no room for them, so its search box lines up with
+// the first settings card (the box has 12px of padding above it).
+body.is-popout-modal.is-frameless:is(.mod-windows, .mod-linux):not(.is-fullscreen) {
+  .titlebar {
+    z-index: calc(var(--layer-cover) + 1);
+  }
+
+  > .modal .vertical-tab-header,
+  > .modal .modal-sidebar {
+    padding-top: calc(var(--size-4-8) - var(--size-4-3));
+  }
+}
+
 .setting-item {
   border-top: none;
   padding: 0.5em 0;

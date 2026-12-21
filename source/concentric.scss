@@ -65,3 +65,23 @@ body.encore-fancy-headers:not(.is-phone)
     border-radius: concentric(var(--en-panel-radius), $gap);
   }
 }
+
+// Windows has round corners (see squircle.scss), and round curves nest at
+// plain outer - gap
+body.mod-windows {
+  --menu-radius: calc(var(--radius-s) + #{$menu-padding});
+
+  .status-bar {
+    border-radius: max(4px, calc(var(--en-window-radius) - var(--encore-workspace-gap)));
+  }
+
+  &.encore-fancy-headers:not(.is-phone)
+    .mod-root
+    .workspace-tabs:not(.mod-stacked)
+    .workspace-tab-header {
+    &,
+    .workspace-tab-header-inner {
+      border-radius: calc(var(--en-panel-radius) - #{$gap});
+    }
+  }
+}

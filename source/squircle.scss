@@ -116,3 +116,73 @@ body.is-mobile {
     corner-shape: round;
   }
 }
+
+// Windows
+// ===============================================
+// Windows 11 draws everything with round corners, and much less rounded
+// ones: 8px windows, 4px controls. So no squircles there, and Obsidian's own
+// radius scale instead of Encore's larger one. The workspace panels get a
+// modest 8px corner of their own. Windows rounds the window itself by 8px
+// too (square when maximised), but a panel one gap inside it would then be
+// barely rounded at all, so the two aren't concentric.
+body.mod-windows {
+  --corner-shape: round;
+  --button-corner-shape: round;
+  --input-corner-shape: round;
+  --menu-corner-shape: round;
+  --tab-corner-shape: round;
+  --notice-corner-shape: round;
+  --tooltip-corner-shape: round;
+  --embed-actions-corner-shape: round;
+  --metadata-property-corner-shape: round;
+  --metadata-property-corner-shape-hover: round;
+  --metadata-property-corner-shape-focus: round;
+  --tab-switcher-preview-corner-shape: round;
+  --bases-cards-corner-shape: round;
+  --bases-kanban-card-corner-shape: round;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 24px;
+  --input-radius: 5px;
+  --image-radius: 4px;
+  --metadata-property-radius: 6px;
+  --metadata-property-radius-hover: 6px;
+  --metadata-property-radius-focus: 6px;
+  --table-selection-border-radius: 4px;
+  --tab-radius-active: 10px 10px 0 0;
+  --tab-radius: 6px;
+  --bases-table-cell-radius-active: 2px;
+  --bases-table-cell-radius-focus: 2px;
+
+  --en-window-radius: 8px;
+  --en-panel-radius: 8px;
+
+  &,
+  *,
+  ::before,
+  ::after {
+    corner-shape: round;
+  }
+}
+
+// Encore's own fixed radii, sized for squircles
+body.mod-windows {
+  > .tooltip,
+  .internal-embed:not(.image-embed) {
+    border-radius: var(--radius-m);
+  }
+
+  .markdown-source-view .cm-sizer {
+    .HyperMD-codeblock-begin-bg {
+      border-start-start-radius: var(--radius-m);
+      border-start-end-radius: var(--radius-m);
+    }
+
+    .HyperMD-codeblock-end-bg {
+      border-end-start-radius: var(--radius-m);
+      border-end-end-radius: var(--radius-m);
+    }
+  }
+}
