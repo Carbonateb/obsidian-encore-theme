@@ -14,8 +14,12 @@ $tab-gap: 4px; // Space around the tabs in a tab bar (see workspace.scss)
 // then reaches the window's left edge, and the window buttons sit inside its
 // tab bar instead of straddling its corner.
 //
-// Obsidian's root split holds the workspaces as <div>s, with <hr> resize
-// handles in between, so :only-of-type tells a single workspace apart.
+// $only-workspace tells a single workspace apart. It counts workspaces and
+// splits rather than using :only-of-type, because plugins put elements of
+// their own in Obsidian's root split (Claudian's floating message box).
+
+$workspaces: ":where(.workspace-tabs, .workspace-split)";
+$only-workspace: ":nth-child(1 of #{$workspaces}):where(:nth-last-child(1 of #{$workspaces}))";
 
 :root {
   --encore-workspace-gap: 6px;
@@ -122,7 +126,7 @@ body.encore-no-workspace-inset:not(.is-mobile)
 body:not(.is-mobile)
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
   > .mod-root
-  > div.workspace-tabs:only-of-type {
+  > div.workspace-tabs#{$only-workspace} {
   .workspace-leaf,
   .workspace-leaf-content {
     border-radius: 0;
@@ -142,7 +146,7 @@ body:not(.is-mobile)
 body:not(.encore-no-workspace-inset, .is-mobile)
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
   > .mod-root
-  > div.workspace-tabs:only-of-type {
+  > div.workspace-tabs#{$only-workspace} {
   margin: calc(-1 * var(--encore-workspace-gap));
   height: calc(100% + 2 * var(--encore-workspace-gap));
 }
@@ -180,7 +184,7 @@ body:not(.is-mobile, .is-popout-modal) {
 
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .mod-root
-    > div.workspace-tabs:only-of-type {
+    > div.workspace-tabs#{$only-workspace} {
     --en-tab-bar-height: calc(var(--header-height) + var(--en-top-row-shift));
 
     > .workspace-tab-header-container {
@@ -274,7 +278,7 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
   .workspace .mod-right-split .workspace-tabs.mod-top-right-space > .workspace-tab-header-container,
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .mod-root
-    > div.workspace-tabs.mod-top-right-space:only-of-type
+    > div.workspace-tabs.mod-top-right-space#{$only-workspace}
     > .workspace-tab-header-container {
     padding-inline-end: var(--en-window-buttons-room);
   }
@@ -312,7 +316,7 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
   .workspace:not(.is-left-sidedock-open) > .mod-root .mod-top-left-space > .workspace-tab-header-container,
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .mod-root
-    > div.workspace-tabs:only-of-type
+    > div.workspace-tabs#{$only-workspace}
     > .workspace-tab-header-container {
     padding-inline-start: var(--ribbon-width);
 
