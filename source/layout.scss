@@ -306,13 +306,25 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
   }
 
   // The top-left tab bar starts after that button, wherever the workspace
-  // starts
+  // starts. Its padding still runs under the button, and the tab bar is a
+  // window drag region that comes later on the page, so it would take the
+  // button's clicks: the ::after cuts the padding out of the drag region.
   .workspace:not(.is-left-sidedock-open) > .mod-root .mod-top-left-space > .workspace-tab-header-container,
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .mod-root
     > div.workspace-tabs:only-of-type
     > .workspace-tab-header-container {
     padding-inline-start: var(--ribbon-width);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: var(--ribbon-width);
+      pointer-events: none;
+      -webkit-app-region: no-drag;
+    }
   }
 }
 
