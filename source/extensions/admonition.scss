@@ -1,0 +1,15 @@
+// Admonition
+// ===============================================
+// Match Obsidian's callouts: icon and title on one line, and no shadow
+.admonition {
+  box-shadow: none;
+
+  > .admonition-title {
+    align-items: center;
+  }
+
+  // As inline elements, icons sit on the text's baseline instead of centred
+  > .admonition-title .admonition-title-icon svg {
+    display: block;
+  }
+}

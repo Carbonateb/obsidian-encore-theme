@@ -1,0 +1,168 @@
+// Tasks
+// ===============================================
+// Query results get a normal search box and quiet icon buttons instead of
+// emoji, and the edit dialog lines up its rows.
+
+@mixin lucide($icon) {
+  content: "";
+  display: block;
+  width: var(--icon-s);
+  height: var(--icon-s);
+  background-color: currentColor;
+  mask: $icon center / contain no-repeat;
+}
+
+// Toolbar above the results
+.plugin-tasks-toolbar {
+  align-items: center;
+  margin-bottom: var(--size-4-4);
+
+  label {
+    position: relative;
+
+    svg {
+      inset-inline-start: var(--size-4-2);
+      transform: none;
+      color: var(--text-faint);
+      pointer-events: none;
+    }
+
+    input {
+      width: 240px;
+      height: var(--input-height);
+      padding: 0 var(--size-4-3) 0 28px;
+      border: var(--input-border-width) solid var(--background-modifier-border);
+      border-radius: var(--input-radius);
+      background-color: var(--background-modifier-form-field);
+      color: var(--text-normal);
+      font-family: inherit;
+      font-size: var(--font-ui-small);
+
+      &::placeholder {
+        color: var(--text-faint);
+      }
+
+      &:focus {
+        border-color: var(--background-modifier-border-focus);
+      }
+    }
+  }
+
+  > button {
+    padding: 0 var(--size-4-2);
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--text-muted);
+
+    &:hover {
+      background-color: var(--background-modifier-hover);
+      color: var(--text-normal);
+    }
+  }
+}
+
+// While editing, Obsidian's "Edit this block" button takes that corner
+.markdown-source-view .plugin-tasks-toolbar {
+  padding-inline-end: var(--size-4-8);
+}
+
+// Edit and postpone: icons that stay quiet until you point at the task
+a.tasks-edit,
+a.tasks-postpone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  margin-inline-start: var(--size-2-1);
+  padding: var(--size-2-2);
+  border-radius: var(--radius-s);
+  color: var(--text-faint);
+  vertical-align: -2px;
+
+  &:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+  }
+}
+
+a.tasks-edit::after {
+  @include lucide(
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4'/%3E%3C/svg%3E")
+  );
+}
+
+a.tasks-postpone::after {
+  @include lucide(
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 17 5-5-5-5M13 17l5-5-5-5'/%3E%3C/svg%3E")
+  );
+}
+
+// Group headings and the count are labels, so they step back
+.tasks-group-heading {
+  margin-bottom: var(--size-4-2);
+}
+
+.tasks-count {
+  padding-inline-start: 0;
+  font-size: var(--font-ui-small);
+}
+
+// Results as columns, like Encore's Kanban lanes
+.tasks-columns-column {
+  border-color: transparent;
+  border-radius: var(--radius-m);
+}
+
+.tasks-columns-column-card {
+  border-color: transparent;
+  border-radius: var(--radius-s);
+}
+
+// Edit dialog
+.tasks-modal {
+  hr {
+    margin: var(--size-4-3) 0;
+  }
+
+  section + section {
+    margin-top: var(--size-4-3);
+  }
+
+  .tasks-modal-parsed-date {
+    color: var(--text-muted);
+    font-family: inherit;
+  }
+}
+
+.tasks-modal-priority-section {
+  row-gap: var(--size-4-1);
+
+  .task-modal-priority-option-container {
+    display: flex;
+    align-items: center;
+
+    input {
+      margin-block: 0;
+    }
+  }
+}
+
+.tasks-modal-button-section {
+  grid-template-columns: 1fr auto auto;
+  gap: var(--size-4-2);
+
+  // Apply is as wide as its text, on the right like in Obsidian's dialogs
+  > button {
+    padding-inline: var(--size-4-5);
+  }
+
+  > button:first-child {
+    grid-column: 2;
+  }
+}
+
+// Checkboxes in results sit a touch above the middle of their text
+.plugin-tasks-list-item > .task-list-item-checkbox {
+  top: 1.5px;
+}

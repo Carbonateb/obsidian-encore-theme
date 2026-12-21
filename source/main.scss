@@ -18,6 +18,13 @@
 @use "extensions/MAKE.md.scss";
 @use "extensions/dataview.scss";
 @use "extensions/style-settings.scss";
+@use "extensions/tasks.scss";
+@use "extensions/git.scss";
+@use "extensions/editing-toolbar.scss";
+@use "extensions/livesync.scss";
+@use "extensions/claudian.scss";
+@use "extensions/notebook-navigator.scss";
+@use "extensions/admonition.scss";
 
 // Themes
 @use "themes/_default.scss";
@@ -162,6 +169,14 @@ body.is-translucent .modal-container.mod-dim:not(.is-being-dragged)::before {
 // Make sidebar toggles your chosen colour
 .sidebar-toggle-button > .clickable-icon {
   color: var(--interactive-accent);
+}
+
+// Tags in properties: Obsidian gives their text a line exactly as tall as the
+// font size and clips it, which cuts the descenders off in Segoe UI, Windows'
+// default font. The padding makes room for them, and the margin takes it back.
+.mod-windows .multi-select-pill-content {
+  margin-block: -4px;
+  padding-block: 4px;
 }
 
 // Tooltip
@@ -345,6 +360,10 @@ body:not(.is-mobile) .prompt {
 
 // Modals
 .modal {
+  // Plugins paint parts of their dialogs (sticky button rows, for one) with
+  // this variable, so it has to match
+  --modal-background: rgb(var(--grey-850-rgb));
+  --hr-color: var(--background-modifier-border);
   border: none;
   background-color: rgb(var(--grey-850-rgb));
   --en-opacity: 1;
@@ -429,9 +448,11 @@ body.is-popout-modal.is-frameless:is(.mod-windows, .mod-linux):not(.is-fullscree
   }
 }
 
+// Setting groups set their own padding. This is for plugins that don't use
+// groups, where every setting is a card of its own.
 .setting-item {
   border-top: none;
-  padding: 0.5em 0;
+  padding: var(--size-4-3) var(--setting-items-padding-x);
 
   &.setting-item-heading {
     margin-top: 2rem;

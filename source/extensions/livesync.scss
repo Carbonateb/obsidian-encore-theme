@@ -1,0 +1,52 @@
+// Self-hosted LiveSync
+// ===============================================
+
+// The sync status in the note's top-right corner. The plugin places it one
+// header down, which with Fancy View Headers is on top of the header's
+// buttons: the header is taller there, as it includes the tab bar.
+body.encore-fancy-headers:not(.is-mobile) .workspace-tab-container .workspace-leaf-content {
+  > .livesync-status {
+    top: var(--en-fancy-header-offset);
+  }
+
+  // Below Editing Toolbar's floating bar (see editing-toolbar.scss)
+  &.has-editing-toolbar > .livesync-status {
+    top: calc(var(--en-fancy-header-offset) + 40px);
+  }
+
+  &[data-type="bases"] > .livesync-status {
+    top: calc(var(--en-fancy-header-offset) + var(--bases-header-height));
+  }
+}
+
+// Its panes draw right up to the edge, without the space other views have
+.workspace-leaf-content:is([data-type="p2p-replicator"], [data-type="p2p-server-status"], [data-type="log-log"], [data-type="global-history"]) > .view-content > * {
+  // The sync status floats over the top right corner, so they start below it
+  margin: var(--size-4-10) var(--size-4-3) var(--size-4-3);
+}
+
+// Vault history: room between the filter rows and around the table
+.workspace-leaf-content[data-type="global-history"] .globalhistory {
+  .control {
+    margin-block: var(--size-4-4);
+  }
+
+  .row {
+    align-items: center;
+    margin-block: var(--size-4-2);
+  }
+
+  th {
+    padding-block: var(--size-4-2);
+    color: var(--text-muted);
+    font-weight: var(--font-medium);
+    text-align: start;
+  }
+}
+
+// P2P status: its Refresh button is sized for touch on desktop too
+body:not(.is-mobile) .workspace-leaf-content[data-type="p2p-replicator"] .peers-section button {
+  height: var(--input-height);
+  min-height: 0;
+  padding-block: 0;
+}

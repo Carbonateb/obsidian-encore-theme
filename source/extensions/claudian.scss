@@ -1,0 +1,42 @@
+// Claudian
+// ===============================================
+// The greeting takes Encore's heading style instead of the plugin's own serif
+.claudian-welcome-text {
+  color: var(--inline-title-color);
+  font-family: var(--font-interface);
+  font-weight: var(--bold-weight);
+  letter-spacing: normal;
+}
+
+.claudian-input-wrapper {
+  --claudian-input-wrapper-radius: var(--radius-m);
+  background-color: var(--color-base-25);
+
+  .theme-light & {
+    background-color: var(--color-base-20);
+  }
+}
+
+// Settings: Encore's filled cards instead of outlined ones
+.claudian-settings .claudian-settings-group,
+.claudian-settings .claudian-settings-general > .setting-item {
+  border: none;
+  border-radius: var(--setting-items-radius);
+  background-color: var(--setting-items-background);
+}
+
+// The message box sits at the bottom of the pane, where the status bar floats
+body:not(.is-mobile) :is(.mod-root, .mod-right-split) .view-content.claudian-container {
+  padding-bottom: calc(var(--encore-workspace-gap) + var(--size-4-8) + var(--size-4-1));
+}
+
+// Zen mode floats a second message box over the notes. It goes above the
+// status bar, which would cover its right end...
+body:not(.is-mobile) .mod-root > .claudian-zen {
+  margin-bottom: var(--size-4-8);
+}
+
+// ...and Claudian's own view, when opened as a tab, makes room for both
+body:not(.is-mobile) .mod-root.claudian-zen-host .view-content.claudian-container {
+  padding-bottom: calc(var(--size-4-8) + var(--size-4-18));
+}

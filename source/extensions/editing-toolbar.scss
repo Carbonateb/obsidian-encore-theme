@@ -1,0 +1,50 @@
+// Editing Toolbar
+// ===============================================
+// Docked at the top of a note, the toolbar is a row of the editor. Encore
+// makes it a floating bar like the status bar. (Only the plugin's default
+// style; its glass, tiny and custom styles keep their own look.)
+
+$gap: 4px;
+$bar-height: 36px;
+
+#editingToolbarModalBar.top.editingToolbarDefaultAesthetic {
+  margin: $gap;
+  border: none;
+  border-radius: var(--en-panel-radius);
+  background-color: var(--color-base-25);
+
+  .theme-light & {
+    background-color: var(--color-base-20);
+  }
+}
+
+// Fancy View Headers: the editor runs up under the header, so the toolbar
+// would hide behind the tabs. It floats just below the header instead, and
+// the note starts below it and scrolls under both.
+body.encore-fancy-headers:not(.is-mobile) {
+  .mod-root .workspace-tab-container .workspace-leaf-content.has-editing-toolbar {
+    // The fade ends at the header's edge, or it would dim the toolbar
+    --en-content-fade-end: var(--en-fancy-header-offset);
+  }
+
+  .workspace-tab-container .workspace-leaf-content > .view-content > .markdown-source-view {
+    position: relative;
+
+    > .editingToolbarModalBar.top {
+      position: absolute;
+      top: var(--en-fancy-header-offset);
+      inset-inline: 0;
+      width: auto;
+    }
+
+    // Scrolled text fades out behind the toolbar. Without this, a sliver of
+    // it shows in the gap between the header and the toolbar.
+    > .editingToolbarModalBar.top ~ .cm-editor {
+      mask-image: linear-gradient(to bottom, transparent var(--en-fancy-header-offset), #000 calc(var(--en-fancy-header-offset) + #{$bar-height + 2 * $gap + 16px}));
+    }
+
+    > .editingToolbarModalBar.top ~ .cm-editor > .cm-scroller {
+      padding-top: calc(var(--en-fancy-header-offset) + #{$bar-height + 2 * $gap} + 32px);
+    }
+  }
+}

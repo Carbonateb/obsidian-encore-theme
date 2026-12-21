@@ -1,0 +1,36 @@
+// Notebook Navigator
+// ===============================================
+// The plugin paints its two panes in solid primary and secondary colours,
+// which leaves a dark block inside Encore's panels. Both panes take the
+// colour of whatever they sit on instead. (html body outranks the plugin's
+// own body rule, but not Style Settings, where users can pick these colours.)
+html body {
+  --nn-theme-nav-bg: transparent;
+  --nn-theme-list-bg: transparent;
+  --nn-theme-file-border-radius: var(--radius-m);
+  --nn-theme-navitem-border-radius: var(--radius-s);
+  --nn-theme-file-selected-bg: var(--background-modifier-active-hover);
+}
+
+.workspace-leaf-content > .view-content.notebook-navigator {
+  background: none;
+}
+
+// The pinned group heading passes over the list, so it needs a background
+.workspace-leaf-content .nn-list-sticky-header {
+  --en-opacity: var(--en-acrylic-opacity);
+  background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
+  backdrop-filter: var(--en-acrylic);
+}
+
+.mod-root .workspace-leaf-content .nn-list-sticky-header {
+  background-color: rgba(var(--grey-800-rgb), var(--en-opacity));
+}
+
+body.theme-light .mod-root .workspace-leaf-content .nn-list-sticky-header {
+  background-color: rgba(var(--grey-900-rgb), var(--en-opacity));
+}
+
+.workspace-leaf-content .nn-list-sticky-header > * {
+  background: none;
+}

@@ -1,0 +1,11 @@
+// Git
+// ===============================================
+// Source control: the buttons on each file sat right against each other, and
+// against the letter that says what changed
+:is([data-type="git-view"], [data-type="git-history-view"]) .git-tools {
+  gap: var(--size-4-1);
+
+  .buttons {
+    gap: var(--size-2-1);
+  }
+}
