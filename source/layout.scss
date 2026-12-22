@@ -104,13 +104,14 @@ body:not(.is-mobile)
 }
 
 // Stacked tabs: the first tab's spine would sit under the ribbon, so the whole
-// stack moves over instead of each view
+// stack moves over instead of each view. A margin, not padding: Obsidian sizes
+// the views from the container's full width.
 body:not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   > div:first-of-type.mod-stacked
   > .workspace-tab-container {
-  padding-inline-start: 40px;
+  margin-inline-start: 40px;
 }
 
 // The window buttons now sit over the top-left workspace, so its tab bar
