@@ -357,8 +357,9 @@ settings:
   -
     id: encore-fancy-headers
     title: ✨ Fancy View Headers
-    description: Make note contents flow under note view headers, with a nice blur effect. Disabled by default as it may cause issues with some plugins.
+    description: Make note contents flow under note view headers, with a nice blur effect.
     type: class-toggle
+    default: true
   -
     id: encore-workspace-gap
     title: Workspace Gap

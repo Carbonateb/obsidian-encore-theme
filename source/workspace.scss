@@ -128,8 +128,15 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
   }
 }
 
-// Main area: any other view starts below the header
-body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) > .view-content {
+// Stacked tabs: the tab bar isn't floating, so views don't need room for it
+// (in the immersive view its height is set either way)
+body.encore-fancy-headers .mod-root .workspace-tabs.mod-stacked > .workspace-tab-container {
+  --en-tab-bar-height: 0px;
+}
+
+// Main area: any other view starts below the header. Not on phones, where
+// Obsidian floats the header itself and already moves .view-content below it.
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) > .view-content {
   padding-top: var(--en-fancy-header-offset);
 }
 
@@ -140,7 +147,7 @@ body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-con
 // which now follows both, needs no room of its own.
 $own-top: ":first-child:not(.view-header, .view-content)";
 
-body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-content {
+body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tab-container .workspace-leaf-content {
   > #{$own-top} {
     flex-shrink: 0;
     margin-top: var(--en-tab-bar-height, 0px);
@@ -155,7 +162,7 @@ body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-con
   > #{$own-top},
   > #{$own-top} ~ :not(.view-header, .view-content) {
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
   > #{$own-top} ~ .view-header {

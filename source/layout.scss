@@ -97,9 +97,19 @@ body:not(.is-mobile)
 body:not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
-  > div:first-of-type
+  > div:first-of-type:not(.mod-stacked)
   .workspace-leaf-content:not([data-type="canvas"], [data-type="graph"], [data-type="localgraph"])
   > :not(.view-header) {
+  padding-inline-start: 40px;
+}
+
+// Stacked tabs: the first tab's spine would sit under the ribbon, so the whole
+// stack moves over instead of each view
+body:not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open)
+  > .mod-root
+  > div:first-of-type.mod-stacked
+  > .workspace-tab-container {
   padding-inline-start: 40px;
 }
 
