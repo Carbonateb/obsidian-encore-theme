@@ -14,9 +14,9 @@ $tab-gap: 4px; // Space around the tabs in a tab bar (see workspace.scss)
 // then reaches the window's left edge, and the window buttons sit inside its
 // tab bar instead of straddling its corner.
 //
-// The immersive view and the floating ribbon belong to Fancy View Headers.
-// Without those, the ribbon keeps its own column and a single workspace stays
-// a panel next to it, like in Encore 2.
+// The gap around the workspaces, the immersive view and the floating ribbon
+// belong to Fancy View Headers. Without those, workspaces always reach the
+// window's edges and the ribbon keeps its own column, like in Encore 2.
 //
 // $only-workspace tells a single workspace apart. It counts workspaces and
 // splits rather than using :only-of-type, because plugins put elements of
@@ -31,7 +31,7 @@ $only-workspace: ":nth-child(1 of #{$workspaces}):where(:nth-last-child(1 of #{$
 
 // Space around the workspaces. Padding rather than margin, so the root keeps
 // its size.
-body:not(.encore-no-workspace-inset, .is-mobile) .mod-root {
+body:where(#{$fancy}):not(.encore-no-workspace-inset, .is-mobile) .mod-root {
   padding: var(--encore-workspace-gap);
 }
 
@@ -143,14 +143,6 @@ body:where(#{$no-fancy}):not(.is-mobile)
   > .mod-root
   .mod-top-left-space
   > .workspace-tab-header-container {
-  padding-inline-start: calc(var(--en-traffic-lights-room) - var(--ribbon-width) - var(--encore-workspace-gap));
-}
-
-body.encore-no-workspace-inset:where(#{$no-fancy}):not(.is-mobile)
-  .workspace:not(.is-left-sidedock-open)
-  > .mod-root
-  .mod-top-left-space
-  > .workspace-tab-header-container {
   padding-inline-start: calc(var(--en-traffic-lights-room) - var(--ribbon-width));
 }
 
@@ -202,22 +194,15 @@ body:not(.is-mobile, .is-popout-modal) {
     margin-top: var(--en-top-row-shift);
   }
 
-  // ...and next to the workspace, without fancy headers
-  &:where(#{$no-fancy}) .workspace > .side-dock-ribbon.mod-primary.is-collapsed > .side-dock-actions {
-    margin-top: var(--en-top-row-shift);
-  }
-
   // The right sidebar button. Obsidian pins it to the window's top-right
   // corner, so the padding above doesn't move it. Over a floating workspace
   // it also comes in by a gap. (With both sidebars closed, CSS can't tell the
-  // immersive view from a split, so it stays at the edge. Without fancy
-  // headers there is no immersive view, so it always comes in.)
+  // immersive view from a split, so it stays at the edge.)
   .workspace .sidebar-toggle-button.mod-right {
     translate: 0 var(--en-top-row-shift);
   }
 
-  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right,
-  &:where(#{$no-fancy}) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) .sidebar-toggle-button.mod-right {
+  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
     translate: calc(-1 * var(--en-top-row-shift)) var(--en-top-row-shift);
   }
 
@@ -267,7 +252,8 @@ body:not(.is-mobile, .is-popout-modal) {
   // Room the tab bar leaves for the buttons, up to the sidebar button
   --en-traffic-lights-room: calc(80px + 2 * var(--en-traffic-lights-gap));
 
-  &.encore-no-workspace-inset {
+  // No gap around the workspaces, so nothing to come in by
+  &:is(.encore-no-workspace-inset, #{$no-fancy}) {
     --en-traffic-lights-gap: 0px;
   }
 }
@@ -327,14 +313,12 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
   // Obsidian keeps the right sidebar button in the tab bar here, so the room
   // above moves it along. It needs none of the macOS nudging.
   .workspace .sidebar-toggle-button.mod-right,
-  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right,
-  &:where(#{$no-fancy}) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) .sidebar-toggle-button.mod-right {
+  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
     translate: none;
   }
 
   // The left sidebar button, when it's in the ribbon's own column: level with the top row
-  .workspace > .side-dock-ribbon.mod-primary:not(.is-collapsed) > .sidebar-toggle-button,
-  &:where(#{$no-fancy}) .workspace > .side-dock-ribbon.mod-primary.is-collapsed > .sidebar-toggle-button {
+  .workspace > .side-dock-ribbon.mod-primary:not(.is-collapsed) > .sidebar-toggle-button {
     translate: 0 var(--en-top-row-shift);
   }
 

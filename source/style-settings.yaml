@@ -363,7 +363,7 @@ settings:
   -
     id: encore-workspace-gap
     title: Workspace Gap
-    description: Space between split workspaces, and around them
+    description: Space between split workspaces, and around them with Fancy View Headers on
     type: variable-number-slider
     default: 6
     min: 0
@@ -373,7 +373,7 @@ settings:
   -
     id: encore-no-workspace-inset
     title: Workspaces Reach The Window Edge
-    description: Removes the space around split workspaces, keeping only the gap between them
+    description: Removes the space around split workspaces, keeping only the gap between them. Always the case with Fancy View Headers off.
     type: class-toggle
   -
     id: encore-mobile-oled-mode
