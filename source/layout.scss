@@ -14,6 +14,10 @@ $tab-gap: 4px; // Space around the tabs in a tab bar (see workspace.scss)
 // then reaches the window's left edge, and the window buttons sit inside its
 // tab bar instead of straddling its corner.
 //
+// The immersive view and the floating ribbon belong to Fancy View Headers.
+// Without those, the ribbon keeps its own column and a single workspace stays
+// a panel next to it, like in Encore 2.
+//
 // $only-workspace tells a single workspace apart. It counts workspaces and
 // splits rather than using :only-of-type, because plugins put elements of
 // their own in Obsidian's root split (Claudian's floating message box).
@@ -55,7 +59,7 @@ body:not(.is-mobile) .mod-root > div.workspace-tabs {
 
 // Ribbon with the left sidebar closed: just its icons, top aligned below the
 // tab bar and view header, as if drawn on the note. No capsule.
-body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
+body:where(#{$fancy}):not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
   position: fixed;
   z-index: var(--layer-status-bar);
   top: calc(2 * var(--header-height) + var(--en-top-row-shift));
@@ -86,7 +90,7 @@ body:not(.is-mobile) .workspace > .side-dock-ribbon.mod-primary.is-collapsed {
 }
 
 // In the immersive view the workspace reaches the window edge
-body:not(.is-mobile)
+body:where(#{$fancy}):not(.is-mobile)
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
   > .side-dock-ribbon.mod-primary.is-collapsed {
   inset-inline-start: 0;
@@ -94,7 +98,7 @@ body:not(.is-mobile)
 
 // Views in the leftmost column make room for the floating ribbon. Not the
 // canvas-like views, which draw right up to the edge.
-body:not(.is-mobile)
+body:where(#{$fancy}):not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   > div:first-of-type:not(.mod-stacked)
@@ -106,7 +110,7 @@ body:not(.is-mobile)
 // Stacked tabs: the first tab's spine would sit under the ribbon, so the whole
 // stack moves over instead of each view. A margin, not padding: Obsidian sizes
 // the views from the container's full width.
-body:not(.is-mobile)
+body:where(#{$fancy}):not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   > div:first-of-type.mod-stacked
@@ -117,7 +121,7 @@ body:not(.is-mobile)
 // The window buttons now sit over the top-left workspace, so its tab bar
 // starts after them. Obsidian leaves 80px; the buttons sit further in here,
 // so the room grows with them (tune --en-traffic-lights-room)
-body:not(.is-mobile)
+body:where(#{$fancy}):not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   .mod-top-left-space
@@ -125,7 +129,7 @@ body:not(.is-mobile)
   padding-inline-start: calc(var(--en-traffic-lights-room) - var(--encore-workspace-gap));
 }
 
-body.encore-no-workspace-inset:not(.is-mobile)
+body.encore-no-workspace-inset:where(#{$fancy}):not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   .mod-top-left-space
@@ -133,8 +137,25 @@ body.encore-no-workspace-inset:not(.is-mobile)
   padding-inline-start: var(--en-traffic-lights-room);
 }
 
+// Without fancy headers, the ribbon's column already takes some of that room
+body:where(#{$no-fancy}):not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open)
+  > .mod-root
+  .mod-top-left-space
+  > .workspace-tab-header-container {
+  padding-inline-start: calc(var(--en-traffic-lights-room) - var(--ribbon-width) - var(--encore-workspace-gap));
+}
+
+body.encore-no-workspace-inset:where(#{$no-fancy}):not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open)
+  > .mod-root
+  .mod-top-left-space
+  > .workspace-tab-header-container {
+  padding-inline-start: calc(var(--en-traffic-lights-room) - var(--ribbon-width));
+}
+
 // Immersive view
-body:not(.is-mobile)
+body:where(#{$fancy}):not(.is-mobile)
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
   > .mod-root
   > div.workspace-tabs#{$only-workspace} {
@@ -154,7 +175,7 @@ body:not(.is-mobile)
 
 // The immersive workspace cancels the padding around it. Obsidian sizes it
 // at 100% of the root's content box, so it grows by the padding too.
-body:not(.encore-no-workspace-inset, .is-mobile)
+body:where(#{$fancy}):not(.encore-no-workspace-inset, .is-mobile)
   .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
   > .mod-root
   > div.workspace-tabs#{$only-workspace} {
@@ -181,19 +202,27 @@ body:not(.is-mobile, .is-popout-modal) {
     margin-top: var(--en-top-row-shift);
   }
 
+  // ...and next to the workspace, without fancy headers
+  &:where(#{$no-fancy}) .workspace > .side-dock-ribbon.mod-primary.is-collapsed > .side-dock-actions {
+    margin-top: var(--en-top-row-shift);
+  }
+
   // The right sidebar button. Obsidian pins it to the window's top-right
   // corner, so the padding above doesn't move it. Over a floating workspace
   // it also comes in by a gap. (With both sidebars closed, CSS can't tell the
-  // immersive view from a split, so it stays at the edge.)
+  // immersive view from a split, so it stays at the edge. Without fancy
+  // headers there is no immersive view, so it always comes in.)
   .workspace .sidebar-toggle-button.mod-right {
     translate: 0 var(--en-top-row-shift);
   }
 
-  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
+  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right,
+  &:where(#{$no-fancy}) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) .sidebar-toggle-button.mod-right {
     translate: calc(-1 * var(--en-top-row-shift)) var(--en-top-row-shift);
   }
 
-  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+  &:where(#{$fancy})
+    .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .mod-root
     > div.workspace-tabs#{$only-workspace} {
     --en-tab-bar-height: calc(var(--header-height) + var(--en-top-row-shift));
@@ -287,7 +316,8 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
   }
 
   .workspace .mod-right-split .workspace-tabs.mod-top-right-space > .workspace-tab-header-container,
-  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+  &:where(#{$fancy})
+    .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .mod-root
     > div.workspace-tabs.mod-top-right-space#{$only-workspace}
     > .workspace-tab-header-container {
@@ -297,24 +327,27 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
   // Obsidian keeps the right sidebar button in the tab bar here, so the room
   // above moves it along. It needs none of the macOS nudging.
   .workspace .sidebar-toggle-button.mod-right,
-  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
+  .workspace.is-left-sidedock-open:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right,
+  &:where(#{$no-fancy}) .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open) .sidebar-toggle-button.mod-right {
     translate: none;
   }
 
-  // The left sidebar button, with the sidebar open: level with the top row
-  .workspace > .side-dock-ribbon.mod-primary:not(.is-collapsed) > .sidebar-toggle-button {
+  // The left sidebar button, when it's in the ribbon's own column: level with the top row
+  .workspace > .side-dock-ribbon.mod-primary:not(.is-collapsed) > .sidebar-toggle-button,
+  &:where(#{$no-fancy}) .workspace > .side-dock-ribbon.mod-primary.is-collapsed > .sidebar-toggle-button {
     translate: 0 var(--en-top-row-shift);
   }
 
-  // ...and with it closed, in the top row above the ribbon icons. (The
+  // ...and with the ribbon floating, in the top row above the ribbon icons. (The
   // ribbon clips, so the button is placed against the window instead.)
-  .workspace > .side-dock-ribbon.mod-primary.is-collapsed > .sidebar-toggle-button {
+  &:where(#{$fancy}) .workspace > .side-dock-ribbon.mod-primary.is-collapsed > .sidebar-toggle-button {
     position: fixed;
     top: var(--en-top-row-shift);
     inset-inline-start: var(--en-top-row-shift);
   }
 
-  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+  &:where(#{$fancy})
+    .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .side-dock-ribbon.mod-primary.is-collapsed
     > .sidebar-toggle-button {
     inset-inline-start: 0;
@@ -324,8 +357,9 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
   // starts. Its padding still runs under the button, and the tab bar is a
   // window drag region that comes later on the page, so it would take the
   // button's clicks: the ::after cuts the padding out of the drag region.
-  .workspace:not(.is-left-sidedock-open) > .mod-root .mod-top-left-space > .workspace-tab-header-container,
-  .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
+  &:where(#{$fancy}) .workspace:not(.is-left-sidedock-open) > .mod-root .mod-top-left-space > .workspace-tab-header-container,
+  &:where(#{$fancy})
+    .workspace:not(.is-left-sidedock-open, .is-right-sidedock-open)
     > .mod-root
     > div.workspace-tabs#{$only-workspace}
     > .workspace-tab-header-container {
@@ -340,6 +374,12 @@ body:is(.mod-windows, .mod-linux).is-hidden-frameless:not(.is-mobile, .is-popout
       pointer-events: none;
       -webkit-app-region: no-drag;
     }
+  }
+
+  // Without fancy headers the button is in the ribbon's column, and the tabs
+  // start right after it
+  &:where(#{$no-fancy}) .workspace:not(.is-left-sidedock-open) > .mod-root .mod-top-left-space > .workspace-tab-header-container {
+    padding-inline-start: 0;
   }
 }
 

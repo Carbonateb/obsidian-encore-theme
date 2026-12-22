@@ -40,7 +40,7 @@ body .status-bar {
 // Floating tab bar (Fancy View Headers): the tabs sit inside the panel's top
 // edge, so they get the same gap from its side as from its top, and the tab in
 // the top-left corner follows the panel's curve.
-body.encore-fancy-headers:not(.is-phone)
+body#{$fancy}:not(.is-phone)
   .mod-root
   .workspace-tabs:not(.mod-stacked)
   > .workspace-tab-header-container {
@@ -48,7 +48,7 @@ body.encore-fancy-headers:not(.is-phone)
 }
 
 // Obsidian pads the top-left tab bar to make room for the window buttons
-body.encore-fancy-headers:not(.is-phone)
+body#{$fancy}:not(.is-phone)
   .mod-root
   .workspace-tabs:not(.mod-stacked, .mod-top-left-space)
   > .workspace-tab-header-container {
@@ -56,7 +56,7 @@ body.encore-fancy-headers:not(.is-phone)
 }
 
 // Every tab shares the corner of the tab in the panel's top-left corner
-body.encore-fancy-headers:not(.is-phone)
+body#{$fancy}:not(.is-phone)
   .mod-root
   .workspace-tabs:not(.mod-stacked)
   .workspace-tab-header {
@@ -75,7 +75,7 @@ body.mod-windows {
     border-radius: max(4px, calc(var(--en-window-radius) - var(--encore-workspace-gap)));
   }
 
-  &.encore-fancy-headers:not(.is-phone)
+  &#{$fancy}:not(.is-phone)
     .mod-root
     .workspace-tabs:not(.mod-stacked)
     .workspace-tab-header {

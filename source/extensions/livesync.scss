@@ -1,10 +1,12 @@
+@import "../variables.scss";
+
 // Self-hosted LiveSync
 // ===============================================
 
 // The sync status in the note's top-right corner. The plugin places it one
 // header down, which with Fancy View Headers is on top of the header's
 // buttons: the header is taller there, as it includes the tab bar.
-body.encore-fancy-headers:not(.is-mobile) .workspace-tab-container .workspace-leaf-content {
+body#{$fancy}:not(.is-mobile) .workspace-tab-container .workspace-leaf-content {
   > .livesync-status {
     top: var(--en-fancy-header-offset);
   }

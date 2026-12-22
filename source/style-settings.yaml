@@ -357,7 +357,7 @@ settings:
   -
     id: encore-fancy-headers
     title: ✨ Fancy View Headers
-    description: Make note contents flow under note view headers, with a nice blur effect.
+    description: Make note contents flow under note view headers, with a nice blur effect. Turn off for the classic layout, with solid headers and the ribbon in its own column.
     type: class-toggle
     default: true
   -

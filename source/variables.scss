@@ -8,3 +8,9 @@ $grey-300: rgba(var(--grey-300-rgb), var(--en-opacity));
 $grey-200: rgba(var(--grey-200-rgb), var(--en-opacity));
 $grey-100: rgba(var(--grey-100-rgb), var(--en-opacity));
 $grey-50: rgba(var(--grey-50-rgb), var(--en-opacity));
+
+// Fancy View Headers are on unless they're switched off in the Style Settings
+// plugin. The class comes from that plugin, so without it (its own class on
+// <body> says if it's there) they're on. Use #{$fancy} rather than the class.
+$fancy: ":is(.encore-fancy-headers, :not(.css-settings-manager))";
+$no-fancy: ":not(#{$fancy})";

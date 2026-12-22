@@ -1,3 +1,5 @@
+@import "../variables.scss";
+
 body.encore-theme-dark-flexoki {
   &.theme-dark {
     --grey-50-rgb: 242, 240, 229;
@@ -54,7 +56,7 @@ body.encore-theme-dark-flexoki {
     }
   }
   // Fancy headers need to be changed, due to .workspace-leaf-content being changed
-  &.theme-dark.encore-fancy-headers
+  &.theme-dark#{$fancy}
     .workspace-tab-container
     .workspace-leaf-content
     > .view-header {

@@ -21,10 +21,10 @@ body:not(.encore-no-excalidraw) {
 	}
 	
 	// Without fancy headers, the header matches the canvas
-	&:not(.encore-fancy-headers) .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
+	&#{$no-fancy} .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
 		background-color: rgba(255, 255, 255, 0.5);
 	}
-	&.theme-dark:not(.encore-fancy-headers) .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
+	&.theme-dark#{$no-fancy} .workspace-split .workspace-tab-container .workspace-leaf-content[data-type='excalidraw'] > .view-header {
 		background-color: rgba(18, 18, 18, 0.5);
 	}
 	
@@ -152,7 +152,7 @@ body:not(.encore-no-excalidraw) {
 }
 
 // Fancy header support
-body.encore-fancy-headers {
+body#{$fancy} {
 	.excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-left,
 	.excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-right {
 		margin-bottom: var(--header-height);

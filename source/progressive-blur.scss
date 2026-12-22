@@ -1,6 +1,7 @@
 @use "sass:list";
 @use "sass:string";
 @use "sass:math";
+@import "variables.scss";
 
 // Progressive blur behind the floating header (Fancy View Headers)
 // ===============================================
@@ -75,7 +76,7 @@ $content-fade-curve: 2.2;
   @return $stops;
 }
 
-body.encore-fancy-headers:not(.is-mobile, .encore-blur-off) {
+body#{$fancy}:not(.is-mobile, .encore-blur-off) {
   // The leaf content is a backdrop root (below), so the blur layers only see
   // the panel and the note, not the darker window behind the panel's rounded
   // corners, which tinted the header's top corners. Outside its rounded

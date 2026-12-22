@@ -85,7 +85,7 @@ body.theme-light {
   }
 }
 
-body.theme-light.encore-fancy-headers
+body.theme-light#{$fancy}
   .mod-root
   .workspace-tab-container
   .workspace-leaf-content {
@@ -108,7 +108,7 @@ $fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="
 // Content also flows under the main area's tab bar. The tab bar floats over the
 // note, and the view header grows upwards behind it, so the whole top is one
 // frosted surface with a single backdrop blur. Phones have no tab bar.
-body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) {
+body#{$fancy}:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) {
   --en-tab-bar-height: var(--header-height);
   position: relative;
 
@@ -130,13 +130,13 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
 
 // Stacked tabs: the tab bar isn't floating, so views don't need room for it
 // (in the immersive view its height is set either way)
-body.encore-fancy-headers .mod-root .workspace-tabs.mod-stacked > .workspace-tab-container {
+body#{$fancy} .mod-root .workspace-tabs.mod-stacked > .workspace-tab-container {
   --en-tab-bar-height: 0px;
 }
 
 // Main area: any other view starts below the header. Not on phones, where
 // Obsidian floats the header itself and already moves .view-content below it.
-body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) > .view-content {
+body#{$fancy}:not(.is-phone) .mod-root .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) > .view-content {
   padding-top: var(--en-fancy-header-offset);
 }
 
@@ -147,7 +147,7 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tab-container .wor
 // which now follows both, needs no room of its own.
 $own-top: ":first-child:not(.view-header, .view-content)";
 
-body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tab-container .workspace-leaf-content {
+body#{$fancy}:not(.is-phone) .mod-root .workspace-tab-container .workspace-leaf-content {
   > #{$own-top} {
     flex-shrink: 0;
     margin-top: var(--en-tab-bar-height, 0px);
@@ -179,13 +179,13 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tab-container .wor
 }
 
 // Sidebars: other views keep a normal header
-body.encore-fancy-headers :is(.mod-left-split, .mod-right-split) .workspace-leaf-content:not(#{$fancy-header-views}) > .view-header {
+body#{$fancy} :is(.mod-left-split, .mod-right-split) .workspace-leaf-content:not(#{$fancy-header-views}) > .view-header {
   position: relative;
   height: var(--header-height);
   padding-top: 0;
 }
 
-body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
+body#{$fancy} .workspace-tab-container .workspace-leaf-content {
   // How much of the top the floating header (and tab bar, if any) covers
   --en-fancy-header-offset: calc(var(--header-height) + var(--en-tab-bar-height, 0px));
   position: relative;
