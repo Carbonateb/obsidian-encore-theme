@@ -1,0 +1,71 @@
+// TaskNotes
+// ===============================================
+// Its calendars, board and timer paint Obsidian's darker background, which
+// makes a dark box inside the workspace panel. In the main area they take the
+// panel's colour. (The calendar needs a solid one: its headers stick to the
+// top while the days scroll under them.)
+.mod-root {
+  .advanced-calendar-view .tnc {
+    --tnc-theme-bg: rgb(var(--grey-800-rgb));
+  }
+
+  .tasknotes-plugin .kanban-view__board,
+  .tasknotes-plugin .tnc-toolbar .tnc-btn {
+    background: transparent;
+
+    &.tnc-btn:hover {
+      background: var(--background-modifier-hover);
+    }
+  }
+
+  // The agenda's dates. Its narrow column cut "Wednesday" off.
+  .tasknotes-plugin .tnc-list-section > .tnc-list-day {
+    background: transparent;
+
+    .tn-calendar-day-weekday {
+      font-size: 11px;
+    }
+  }
+}
+
+.theme-light .mod-root .advanced-calendar-view .tnc {
+  --tnc-theme-bg: rgb(var(--grey-900-rgb));
+}
+
+.tasknotes-plugin.pomodoro-view {
+  background: transparent;
+}
+
+// Dots, day numbers, badges and progress bars are circles and capsules (see
+// squircle.scss)
+.tasknotes-plugin :is(
+  .tn-modal__swatch,
+  .task-card__progress-bar,
+  .task-card__status-dot,
+  .task-card__priority-dot,
+  .note-indicator,
+  .mini-calendar-view__external-event-dot,
+  .mini-calendar-view__number,
+  .tn-calendar-day-number,
+  .tnc-strip-num
+),
+.tasknotes-plugin .mini-calendar-view__day::before,
+.tasknotes-plugin .mini-calendar-view__day::after,
+.tasknotes-plugin .calendar-view__day::after,
+.tasknotes-plugin .task-card::after,
+.tnc :is(
+  .tnc-item-dot,
+  .tnc-item--indicator,
+  .tnc-dh-num,
+  .tnc-dg-num,
+  .tnc-ym-num,
+  .tnc-ym-dots i,
+  .tnc-strip-num,
+  .tnc-strip-dot,
+  .tnc-strip-today
+),
+.tnc-now::before,
+.tnc-port::after,
+.tasknotes-settings__card-color-indicator {
+  corner-shape: round;
+}

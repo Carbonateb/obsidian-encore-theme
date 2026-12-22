@@ -1,0 +1,44 @@
+// Smart Connections
+// ===============================================
+// Its notices: a plain card like Obsidian's own notices, without the coloured
+// stripe down one side (the icon carries the accent already).
+.smart-env-default-notice__surface {
+  border-inline-start: 1px solid var(--background-modifier-border);
+  border-radius: inherit;
+}
+
+.smart-env-default-notice__eyebrow {
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+// Badges, dots and progress bars are capsules and circles (see squircle.scss)
+.smart-env-stats__progress,
+.smart-env-stats__memory-utilization,
+.smart-env-stats__inspector-badge,
+.smart-env-stats__inspector-spinner,
+.smart-env-status-view__progress,
+.smart-env-status-progress,
+.smart-env-status-indicator,
+.smart-env-notifications-filter__dot,
+.smart-env-notifications-filter__count,
+.smart-env-notification__accent,
+.smart-env-notification__collection,
+.smart-env-notification__level,
+.smart-env-notification__feed-only,
+.smart-env-notification__muted,
+.smart-env-notification__event-count,
+.sc-events-checklist__summary,
+.sc-events-checklist__progress,
+.sc-events-checklist__group-name::after,
+.sc-context-item-remove::after,
+.smart-plugin-pro-badge,
+.smart-plugin-track-badge,
+.smart-badge::after,
+.source-inspector__badge,
+.source-inspector__spinner,
+.source-inspector__filters button {
+  corner-shape: round;
+}

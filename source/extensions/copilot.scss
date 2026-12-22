@@ -1,0 +1,12 @@
+// Copilot
+// ===============================================
+// The status bar floats over the bottom right corner, right where the chat's
+// send button is, so the chat ends above it.
+.mod-root .workspace-leaf-content:is([data-type="copilot-chat-view"], [data-type="copilot-agent-chat-view"]) > .view-content {
+  padding-bottom: calc(var(--size-4-8) + var(--size-4-2));
+}
+
+// Its radio buttons, whose outline was all but invisible until picked
+[data-type="copilot-agent-chat-view"] .tw-size-4.tw-rounded-full.tw-border-border {
+  border-color: var(--text-faint);
+}

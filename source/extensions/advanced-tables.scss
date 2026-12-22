@@ -1,0 +1,25 @@
+// Advanced Tables: its toolbar panel
+// ===============================================
+// Rows of icons with a plain label each. The labels line up in a column, the
+// panel's title reads as a title, and the icons take Obsidian's icon colours.
+.advanced-tables-buttons > div > .title {
+  margin-bottom: var(--size-4-2);
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+}
+
+[data-type="advanced-tables-toolbar"] .nav-buttons-container {
+  gap: var(--size-2-1);
+  margin: 0 0 var(--size-2-2);
+
+  &::before {
+    min-width: 4rem;
+    color: var(--text-muted);
+  }
+
+  .nav-action-button .widget-icon {
+    width: 18px;
+    height: 18px;
+  }
+}

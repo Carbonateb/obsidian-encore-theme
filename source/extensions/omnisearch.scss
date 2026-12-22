@@ -1,0 +1,44 @@
+// Omnisearch
+// ===============================================
+// Its window is a prompt with its own markup, so it missed Encore's command
+// palette look: the same large search field, and matches in the accent colour
+// instead of a thick underline that ran through the text.
+body:not(.is-mobile) .omnisearch-modal.prompt {
+  .omnisearch-input-container .prompt-input {
+    height: auto;
+    border-bottom: none;
+    background-color: transparent;
+    font-size: 3rem;
+  }
+
+  // One text column: title, folder and excerpt start on the same line
+  .omnisearch-result {
+    padding: var(--size-4-2) var(--size-4-3);
+  }
+
+  .omnisearch-result__title {
+    color: var(--text-normal);
+    font-weight: var(--font-medium);
+  }
+
+  .omnisearch-result__title-container,
+  .omnisearch-result__folder-path {
+    margin-bottom: var(--size-2-1);
+  }
+
+  .omnisearch-result__extension,
+  .omnisearch-result__counter,
+  .omnisearch-result__folder-path {
+    color: var(--text-faint);
+  }
+
+  .omnisearch-result__body {
+    margin-inline-start: calc(16px + 4px + 5px); // Icon, its margin, the gap
+  }
+}
+
+.omnisearch-default-highlight {
+  color: var(--text-accent);
+  font-weight: inherit;
+  text-decoration: none;
+}

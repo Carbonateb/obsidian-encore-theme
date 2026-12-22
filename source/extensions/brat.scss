@@ -1,0 +1,36 @@
+// BRAT: its "add plugin" and "add theme" dialogs
+// ===============================================
+// The credits are a quiet footer on one line, and the validation text lines
+// up with the fields above it.
+.brat-modal {
+  .setting-item {
+    padding-inline: 0;
+  }
+
+  .brat-modal-divider {
+    margin-top: var(--size-4-6);
+  }
+
+  .brat-credits,
+  .brat-promotional-links,
+  .brat-promotional-links-modal {
+    padding: var(--size-4-3) 0 0;
+    color: var(--text-faint);
+    font-size: var(--font-ui-smaller);
+    font-style: normal;
+
+    a {
+      color: var(--text-muted);
+    }
+  }
+}
+
+// Status by colour alone, without a stripe down the side
+.brat-token-info {
+  border-radius: var(--radius-s);
+
+  &.valid,
+  &.invalid {
+    border-inline-start: none;
+  }
+}

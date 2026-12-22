@@ -100,8 +100,10 @@ body.theme-light.encore-fancy-headers
 // scroller's padding area shows scrolled content). Where something inside
 // scrolls, the content just stops at the header's edge. No per-plugin
 // targeting either way (#41, #48). PDFs take this path too: their own toolbar
-// is at the top of .view-content, so it can't go under the header.
-$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="excalidraw"]';
+// is at the top of .view-content, so it can't go under the header. So do
+// Excalidraw drawings: their canvas is often white in dark mode, which made the
+// header unreadable.
+$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"]';
 
 // Content also flows under the main area's tab bar. The tab bar floats over the
 // note, and the view header grows upwards behind it, so the whole top is one

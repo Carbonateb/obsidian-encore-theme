@@ -99,7 +99,8 @@ button.mod-loading::after,
 .workspace-tab-header-container .workspace-tab-header::before,
 .workspace-tab-header-container .workspace-tab-header::after,
 .workspace-leaf-resize-handle::after,
-body:not(.encore-disable-checklist-icons) input[type="checkbox"] {
+body:not(.encore-disable-checklist-icons) input[type="checkbox"],
+[class*="rounded-full"] { // Tailwind's circles and capsules, in any plugin
   corner-shape: round;
 }
 

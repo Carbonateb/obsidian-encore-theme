@@ -4,9 +4,16 @@
   border-left: none;
   // border: 1px solid var(--color-base-25);
   // border-top-color: var(--color-base-30);
+  overflow: hidden; // The table's square corners
+}
+
+// Queries one after the other used to run together into one box
+.el-pre + .el-pre > .block-language-dataview {
+  margin-top: var(--size-4-4);
 }
 
 .dataview.table-view-table {
+  margin-top: 0;
   margin-bottom: 0;
   table-layout: fixed;
 

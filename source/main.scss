@@ -25,6 +25,12 @@
 @use "extensions/claudian.scss";
 @use "extensions/notebook-navigator.scss";
 @use "extensions/admonition.scss";
+@use "extensions/advanced-tables.scss";
+@use "extensions/brat.scss";
+@use "extensions/copilot.scss";
+@use "extensions/smart-connections.scss";
+@use "extensions/tasknotes.scss";
+@use "extensions/omnisearch.scss";
 
 // Themes
 @use "themes/_default.scss";
@@ -351,7 +357,8 @@ body:not(.is-mobile) .prompt {
   bottom: 4px;
   right: 4px;
   border: none;
-  --en-opacity: 0.5;
+  // Opaque enough to read over white content, like PDFs and drawings
+  --en-opacity: 0.85;
   background-color: $grey-600;
   border-radius: var(--tab-radius);
   backdrop-filter: var(--en-acrylic);
