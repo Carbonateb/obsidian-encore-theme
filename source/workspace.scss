@@ -44,6 +44,15 @@ body.theme-light {
   border: none;
 }
 
+// PDFs: the page sits on the panel itself, not on a darker box
+.mod-root .workspace-leaf-content[data-type="pdf"] {
+  --pdf-background: transparent;
+
+  .pdf-toolbar {
+    background-color: transparent;
+  }
+}
+
 // Main workspace area (under the tabs)
 .mod-root .workspace-tab-container .workspace-leaf-content {
   --en-opacity: 1;
@@ -90,8 +99,9 @@ body.theme-light.encore-fancy-headers
 // is itself the scroller, its content still scrolls up under the header (a
 // scroller's padding area shows scrolled content). Where something inside
 // scrolls, the content just stops at the header's edge. No per-plugin
-// targeting either way (#41, #48).
-$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"], [data-type="excalidraw"]';
+// targeting either way (#41, #48). PDFs take this path too: their own toolbar
+// is at the top of .view-content, so it can't go under the header.
+$fancy-header-views: '[data-type="markdown"], [data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="excalidraw"]';
 
 // Content also flows under the main area's tab bar. The tab bar floats over the
 // note, and the view header grows upwards behind it, so the whole top is one
@@ -119,6 +129,44 @@ body.encore-fancy-headers:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stac
 // Main area: any other view starts below the header
 body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-content:not(#{$fancy-header-views}) > .view-content {
   padding-top: var(--en-fancy-header-offset);
+}
+
+// Main area: views that put a toolbar of their own before the header (Bookmarks,
+// Outline, All properties), or have no header or .view-content at all (Files,
+// Search, Tags). The first element starts below the tab bar. If there's a view
+// header too, it goes back in the flow above that element, and .view-content,
+// which now follows both, needs no room of its own.
+$own-top: ":first-child:not(.view-header, .view-content)";
+
+body.encore-fancy-headers .mod-root .workspace-tab-container .workspace-leaf-content {
+  > #{$own-top} {
+    flex-shrink: 0;
+    margin-top: var(--en-tab-bar-height, 0px);
+  }
+
+  // The search box has no padding of its own, unlike the toolbars
+  > .search-row:first-child {
+    margin-top: calc(var(--en-tab-bar-height, 0px) + var(--size-4-2));
+  }
+
+  // Above the blur layers, which cover the space a header would take
+  > #{$own-top},
+  > #{$own-top} ~ :not(.view-header, .view-content) {
+    position: relative;
+    z-index: 1;
+  }
+
+  > #{$own-top} ~ .view-header {
+    position: relative;
+    flex-shrink: 0;
+    order: -1;
+    margin-bottom: calc(-1 * var(--en-tab-bar-height, 0px));
+  }
+
+  > #{$own-top} ~ .view-content {
+    padding-top: 0;
+    mask-image: none;
+  }
 }
 
 // Sidebars: other views keep a normal header
@@ -153,11 +201,6 @@ body.encore-fancy-headers .workspace-tab-container .workspace-leaf-content {
   // Markdown edit view
   > .view-content > div > div > .cm-scroller {
     padding-top: calc(var(--en-fancy-header-offset) + 32px);
-  }
-
-  // iframes for PDF reader (and possibly other things)
-  > .view-content > iframe {
-    padding-top: var(--en-fancy-header-offset);
   }
 
   // Markdown reading view

@@ -98,8 +98,8 @@ body:not(.is-mobile)
   .workspace:not(.is-left-sidedock-open)
   > .mod-root
   > div:first-of-type
-  .workspace-leaf-content:not([data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="pdf"], [data-type="excalidraw"])
-  > .view-content {
+  .workspace-leaf-content:not([data-type="canvas"], [data-type="graph"], [data-type="localgraph"], [data-type="excalidraw"])
+  > :not(.view-header) {
   padding-inline-start: 40px;
 }
 
