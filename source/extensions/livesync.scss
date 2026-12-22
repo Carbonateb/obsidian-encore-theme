@@ -14,6 +14,11 @@ body.encore-fancy-headers:not(.is-mobile) .workspace-tab-container .workspace-le
     top: calc(var(--en-fancy-header-offset) + 40px);
   }
 
+  // Beside the canvas controls, not on top of them
+  &[data-type="canvas"] > .livesync-status {
+    padding-inline-end: 56px;
+  }
+
   &[data-type="bases"] > .livesync-status {
     top: calc(var(--en-fancy-header-offset) + var(--bases-header-height));
   }

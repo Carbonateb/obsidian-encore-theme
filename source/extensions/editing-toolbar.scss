@@ -48,3 +48,30 @@ body.encore-fancy-headers:not(.is-mobile) {
     }
   }
 }
+
+// On a canvas the toolbar comes before the view instead of inside it, and took
+// the tab bar's place. It floats below the header there as well.
+body.encore-fancy-headers:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="canvas"] {
+  > #editingToolbarModalBar.top {
+    position: absolute;
+    top: var(--en-fancy-header-offset);
+    inset-inline: 0;
+    width: auto;
+  }
+
+  // The canvas controls start below the toolbar
+  &.has-editing-toolbar > .view-content .canvas-controls {
+    margin-top: calc(var(--en-fancy-header-offset) + #{$bar-height + 2 * $gap});
+  }
+}
+
+// With the left sidebar closed, the ribbon floats over the first workspace's
+// left edge. Views make room for it (see layout.scss), but a canvas doesn't.
+body.encore-fancy-headers:not(.is-mobile)
+  .workspace:not(.is-left-sidedock-open)
+  > .mod-root
+  > div:first-of-type:not(.mod-stacked)
+  .workspace-leaf-content[data-type="canvas"]
+  > #editingToolbarModalBar.top {
+  inset-inline-start: 40px;
+}
